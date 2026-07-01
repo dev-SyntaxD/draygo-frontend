@@ -74,7 +74,7 @@ docker-compose up dev
 docker-compose up app
 ```
 
-For detailed Docker instructions, see [DOCKER.md](./DOCKER.md).
+For detailed Docker instructions, see [docs/DOCKER.md](./docs/DOCKER.md).
 
 ### Quick Docker Commands
 
@@ -104,7 +104,7 @@ This project uses GitHub Actions for automated testing and deployment:
   - Docker image build and push to Docker Hub
   - Automatic GitHub Release creation
 
-For setup and configuration details, see [CI_CD.md](./CI_CD.md).
+For setup and configuration details, see [docs/CI_CD.md](./docs/CI_CD.md).
 
 ### Workflow Status
 
@@ -196,12 +196,12 @@ docker build -t draygo-frontend:latest .
 docker run -d -p 3000:3000 draygo-frontend:latest
 ```
 
-See [DOCKER.md](./DOCKER.md) for more deployment options.
+See [docs/DOCKER.md](./docs/DOCKER.md) for more deployment options.
 
 ## Documentation
 
-- [Docker Setup](./DOCKER.md) - Docker configuration and usage
-- [CI/CD Pipeline](./CI_CD.md) - GitHub Actions workflows and deployment
+- [Docker Setup](./docs/DOCKER.md) - Docker configuration and usage
+- [CI/CD Pipeline](./docs/CI_CD.md) - GitHub Actions workflows and deployment
 - [Next.js Documentation](https://nextjs.org/docs)
 - [React Documentation](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com/docs)
