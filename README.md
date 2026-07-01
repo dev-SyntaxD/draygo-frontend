@@ -62,6 +62,54 @@ npm run build
 npm start
 ```
 
+## Docker
+
+Build and run the application in Docker:
+
+```bash
+# Development with hot reload
+docker-compose up dev
+
+# Production
+docker-compose up app
+```
+
+For detailed Docker instructions, see [DOCKER.md](./DOCKER.md).
+
+### Quick Docker Commands
+
+```bash
+# Build production image
+docker build -t draygo-frontend:latest .
+
+# Run production container
+docker run -p 3000:3000 draygo-frontend:latest
+
+# Build development image
+docker build -f Dockerfile.dev -t draygo-frontend:dev .
+```
+
+## CI/CD Pipeline
+
+This project uses GitHub Actions for automated testing and deployment:
+
+- **CI**: Runs on every push and pull request
+  - Linting (ESLint)
+  - Type checking (TypeScript)
+  - Build verification
+  - Docker image build test
+
+- **Deploy**: Runs on push to `main` branch
+  - Full build and tests
+  - Docker image build and push to Docker Hub
+  - Automatic GitHub Release creation
+
+For setup and configuration details, see [CI_CD.md](./CI_CD.md).
+
+### Workflow Status
+
+Check workflow status in the [Actions](../../actions) tab.
+
 ## Project Structure
 
 ```
@@ -109,14 +157,51 @@ src/
 Create a `.env.local` file in the root directory for local development:
 
 ```env
-# Add your environment variables here
+# API endpoint
 NEXT_PUBLIC_API_URL=http://localhost:3000
+
+# Add your other environment variables here
 ```
 
 Environment variables prefixed with `NEXT_PUBLIC_` are exposed to the browser.
 
-## Learning Resources
+**Note**: Environment files are automatically excluded from git. See `.gitignore` for details.
 
+## Deployment
+
+### Docker Hub
+
+Push Docker images to Docker Hub:
+
+1. Set up Docker Hub secrets in GitHub Actions
+2. Images are automatically built and pushed on merge to `main`
+3. Images tagged with commit SHA and `latest`
+
+### Vercel (Recommended for Next.js)
+
+```bash
+npm i -g vercel
+vercel
+```
+
+For CI/CD deployment to Vercel, configure secrets in GitHub and uncomment the deployment step in `.github/workflows/deploy.yml`.
+
+### Self-Hosted
+
+```bash
+# Build Docker image
+docker build -t draygo-frontend:latest .
+
+# Run on your server
+docker run -d -p 3000:3000 draygo-frontend:latest
+```
+
+See [DOCKER.md](./DOCKER.md) for more deployment options.
+
+## Documentation
+
+- [Docker Setup](./DOCKER.md) - Docker configuration and usage
+- [CI/CD Pipeline](./CI_CD.md) - GitHub Actions workflows and deployment
 - [Next.js Documentation](https://nextjs.org/docs)
 - [React Documentation](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com/docs)
