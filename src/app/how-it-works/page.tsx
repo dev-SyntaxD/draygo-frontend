@@ -1,10 +1,7 @@
 "use client";
-import dynamic from "next/dynamic";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { asset } from "@/lib/site";
-
-const ShaderBackground = dynamic(() => import("@/components/ShaderBackground"), { ssr: false });
 
 const STEPS = [
   {
@@ -148,8 +145,10 @@ export default function HowItWorksPage() {
 
       {/* HERO */}
       <section style={{ position: "relative", minHeight: "90vh", display: "flex", alignItems: "center", overflow: "hidden", background: "#000" }}>
-        <div style={{ position: "absolute", inset: 0, zIndex: 0 }}><ShaderBackground /></div>
-        <div style={{ position: "absolute", inset: 0, background: "rgba(4,10,20,0.55)", zIndex: 1 }} />
+        <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0 }}>
+          <source src={asset("/ecosystem-hero.mp4")} type="video/mp4" />
+        </video>
+        <div style={{ position: "absolute", inset: 0, background: "rgba(4,10,20,0.60)", zIndex: 1 }} />
 
         <div style={{ position: "relative", zIndex: 3, maxWidth: 960, margin: "0 auto", textAlign: "center", padding: "100px 24px 80px", width: "100%" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "rgba(252,11,5,0.14)", border: "1px solid rgba(252,11,5,0.40)", borderRadius: 6, padding: "5px 16px", fontSize: 10, fontWeight: 800, letterSpacing: "0.16em", textTransform: "uppercase" as const, color: "#fc0b05", marginBottom: 36, animation: "hiw-badge-pulse 2.5s ease-in-out infinite" }}>
