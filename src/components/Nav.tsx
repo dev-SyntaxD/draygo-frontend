@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { asset } from "@/lib/site";
+import { asset, getLoginUrl, getRegisterUrl } from "@/lib/site";
 
 const NAV_LINKS = [
   { label: "Load Board", href: "/load-board" },
@@ -16,16 +16,21 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact", highlight: true },
 ];
 
-
-
 const linkCls = "text-[13px] font-medium text-white/80 hover:text-white transition-colors whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none active:outline-none";
 
 export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const showBar = true;
-  const isBroker = pathname === "/broker" || pathname === "/broker/";
-  const isCarriers = pathname === "/carriers" || pathname === "/carriers/";
+  const isBroker = pathname?.startsWith("/broker");
+  const isCarriers = pathname?.startsWith("/carriers");
+  const isShipper = pathname?.startsWith("/shipper");
+
+  let currentRole: string | undefined = undefined;
+  if (isShipper) currentRole = "shipper";
+  else if (isBroker) currentRole = "broker";
+  else if (isCarriers) currentRole = "carriers";
+
   const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : "#fc0b05";
 
   return (
@@ -85,11 +90,11 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
 
         {/* Right actions — right col */}
         <div className="flex items-center gap-2 justify-end">
-          <Link href="/#login" className="hidden sm:inline text-[13px] font-semibold text-white/90 hover:text-white transition whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none" style={{ padding: "6px 12px" }}>
+          <a href={getLoginUrl(currentRole)} className="hidden sm:inline text-[13px] font-semibold text-white/90 hover:text-white transition whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none" style={{ padding: "6px 12px" }}>
             Sign in
-          </Link>
-          <Link
-            href="/#load-board"
+          </a>
+          <a
+            href={getRegisterUrl(currentRole)}
             className="hidden sm:inline-flex text-[13px] font-semibold text-white rounded-lg items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
             style={{ background: accentColor, padding: "8px 16px", transition: "background 0.22s ease" }}
           >
@@ -97,7 +102,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
-          </Link>
+          </a>
 
           {/* Mobile hamburger */}
           <button
@@ -124,9 +129,9 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
             ))}
           </div>
           <div className="pt-3">
-            <Link href="/#load-board" className="block text-center py-3 rounded-lg text-[14px] font-semibold text-white" style={{ background: "#fc0b05" }} onClick={() => setMobileOpen(false)}>
+            <a href={getRegisterUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold text-white" style={{ background: "#fc0b05" }} onClick={() => setMobileOpen(false)}>
               Get Started →
-            </Link>
+            </a>
           </div>
         </div>
       )}

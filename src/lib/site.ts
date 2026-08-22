@@ -2,6 +2,26 @@
 export const BASE = process.env.NEXT_PUBLIC_BASE || "";
 export const asset = (p: string) => `${BASE}${p}`;
 
+export const DASHBOARD_BASE_URL = (
+  process.env.NEXT_PUBLIC_DASHBOARD_BASE_URL ||
+  process.env.DASHBOARD_BASE_URL ||
+  "https://draygo.io"
+).replace(/\/+$/, "");
+
+export function getLoginUrl(role?: string) {
+  if (role) {
+    return `${DASHBOARD_BASE_URL}/login?role=${encodeURIComponent(role)}`;
+  }
+  return `${DASHBOARD_BASE_URL}/login`;
+}
+
+export function getRegisterUrl(role?: string) {
+  if (role) {
+    return `${DASHBOARD_BASE_URL}/${encodeURIComponent(role)}/register`;
+  }
+  return `${DASHBOARD_BASE_URL}/register`;
+}
+
 export type Tool = { n: string; d: string; href: string; g: string; i: string };
 
 // Mirrors config/tools.php. hrefs are Next routes (next/link prefixes basePath automatically).

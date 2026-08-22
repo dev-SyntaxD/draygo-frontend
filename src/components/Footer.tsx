@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { asset } from "@/lib/site";
+import { asset, getLoginUrl } from "@/lib/site";
 
 const FOOTER_LINKS = [
     {
@@ -27,15 +27,22 @@ const FOOTER_LINKS = [
         links: [
             { label: "How it works", href: "/#how" },
             { label: "Pricing", href: "/#pricing" },
-            { label: "Sign in", href: "/#login" },
         ],
     },
 ];
 
 export default function Footer() {
     const pathname = usePathname();
-    const isBroker = pathname === "/broker" || pathname === "/broker/";
-    const isCarriers = pathname === "/carriers" || pathname === "/carriers/";
+    const isBroker = pathname?.startsWith("/broker");
+    const isCarriers = pathname?.startsWith("/carriers");
+    const isShipper = pathname?.startsWith("/shipper");
+
+    let currentRole: string | undefined = undefined;
+    if (isShipper) currentRole = "shipper";
+    else if (isBroker) currentRole = "broker";
+    else if (isCarriers) currentRole = "carriers";
+
+    const loginUrl = getLoginUrl(currentRole);
     const logoSrc = isBroker
         ? asset("/logo-broker-blue.png")
         : isCarriers
@@ -131,6 +138,16 @@ export default function Footer() {
                                         </Link>
                                     </li>
                                 ))}
+                                {col.title === "Company" && (
+                                    <li>
+                                        <a
+                                            href={loginUrl}
+                                            className="text-[13px] font-medium text-white/60 hover:text-white transition"
+                                        >
+                                            Sign in
+                                        </a>
+                                    </li>
+                                )}
                             </ul>
                         </div>
                     ))}
