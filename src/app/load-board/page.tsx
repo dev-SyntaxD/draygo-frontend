@@ -87,14 +87,7 @@ const TankIcon = ({ size = 20 }: { size?: number }) => (
   </svg>
 );
 
-const AVATAR_POOL = [
-  "https://i.pravatar.cc/40?img=1",  "https://i.pravatar.cc/40?img=5",
-  "https://i.pravatar.cc/40?img=8",  "https://i.pravatar.cc/40?img=12",
-  "https://i.pravatar.cc/40?img=15", "https://i.pravatar.cc/40?img=18",
-  "https://i.pravatar.cc/40?img=22", "https://i.pravatar.cc/40?img=25",
-  "https://i.pravatar.cc/40?img=30", "https://i.pravatar.cc/40?img=33",
-  "https://i.pravatar.cc/40?img=36", "https://i.pravatar.cc/40?img=44",
-];
+
 
 const WEATHER_POOL = [
   { temp: 72, label: "Sunny",   icon: "☀️" },
@@ -222,8 +215,6 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
   const perMile    = (load.rate / load.miles).toFixed(2);
   const icon       = TYPE_ICON[load.type] ?? TYPE_ICON.import;
   const weather    = WEATHER_POOL[idx % WEATHER_POOL.length];
-  const avatarStart = (idx * 3) % (AVATAR_POOL.length - 2);
-  const cardAvatars = AVATAR_POOL.slice(avatarStart, avatarStart + 3);
   const viewCount  = 2 + (idx % 6);
 
   return (
@@ -638,7 +629,7 @@ export default function LoadBoardPage() {
             {!hideList && (
               <div className="px-6 pb-6 pt-4">
                 {viewMode === "map" ? (
-                  <LoadMapView loads={filtered} onMarkerClick={(_ids) => setShowDialog(true)} />
+                  <LoadMapView loads={filtered} onMarkerClick={() => setShowDialog(true)} />
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {showSkeleton && (

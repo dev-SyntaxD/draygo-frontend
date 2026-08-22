@@ -21,8 +21,6 @@ const LIVE_POOL = [
 
 const MODE_LABELS: Record<string, string> = { drayage: "Drayage", porttoport: "Port–Port", intermodal: "Intermodal" };
 const CONT_LABELS: Record<string, string> = { dry: "Dry", reefer: "Reefer", flat: "Flat Rack", opentop: "Open Top", tank: "Tank" };
-const WEATHER_LABELS: Record<string, string> = { clear: "Clear", rain: "Rain", snow: "Snow/Ice", wind: "High Wind" };
-const WEATHER_ICON: Record<string, string>  = { clear: "☀️", rain: "🌧️", snow: "🌨️", wind: "💨" };
 const N = (n: number) => n.toLocaleString();
 const sel = "w-full rounded bg-white/[0.07] px-2.5 py-2 text-[12px] text-white placeholder-white/40 focus:outline-none focus:bg-white/[0.14] transition appearance-none cursor-pointer";
 const labelCls = "block text-[9.5px] font-semibold uppercase tracking-[0.07em] text-white/55 mb-1";
@@ -33,12 +31,6 @@ export default function LoadBoard() {
   const [fType, setFType]       = useState("any");
   const [fWeight, setFWeight]   = useState("any");
   const [fSize, setFSize]       = useState("any");
-  const [posting, setPosting]   = useState(false);
-  const [posted, setPosted]     = useState(false);
-  const [pDist, setPDist]       = useState("");
-  const [pType, setPType]       = useState("dry");
-  const [pWeight, setPWeight]   = useState("");
-  const [pWeather, setPWeather] = useState("clear");
 
   const [liveLoads, setLiveLoads]       = useState<typeof LOADS>(() => LOADS.slice(0, 6));
   const [newIds, setNewIds]             = useState<Set<string>>(new Set(LOADS.slice(0, 4).map(l => l.id)));
@@ -76,12 +68,6 @@ export default function LoadBoard() {
     }
     return true;
   });
-
-  const handlePost = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPosted(true);
-    setTimeout(() => { setPosted(false); setPosting(false); setPDist(""); setPWeight(""); }, 2800);
-  };
 
   return (
     <div className="reveal rounded-lg bg-white/[0.08] border border-[var(--red)]/30 backdrop-blur-sm shadow-2xl p-5 md:p-6 w-full max-w-[460px] mx-auto lg:mx-0">
@@ -135,7 +121,7 @@ export default function LoadBoard() {
         <div>
           <div className={labelCls}>Size</div>
           <select value={fSize} onChange={e => setFSize(e.target.value)} className={sel}>
-            <option value="any">Any</option><option value="20'">20'</option><option value="40'">40'</option><option value="45'">45'</option><option value="53'">53'</option>
+            <option value="any">Any</option><option value="20'">20&apos;</option><option value="40'">40&apos;</option><option value="45'">45&apos;</option><option value="53'">53&apos;</option>
           </select>
         </div>
       </div>

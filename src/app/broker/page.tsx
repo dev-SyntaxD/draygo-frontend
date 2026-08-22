@@ -385,7 +385,7 @@ export default function BrokerPage() {
                 <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>Surprise demurrage fees</div>
                 <h3 style={{ fontSize: 24, fontWeight: 800, color: "#fff", margin: "0 0 12px", lineHeight: 1.2 }}>Never pay a surprise demurrage fee.</h3>
                 <p style={{ fontSize: 15, color: "rgba(255,255,255,0.6)", lineHeight: 1.7, margin: 0, maxWidth: 480 }}>
-                  DrayGo tracks every container's free-day clock in real time and alerts you before detention kicks in — then books the nearest available driver instantly to protect your margins.
+                  DrayGo tracks every container&apos;s free-day clock in real time and alerts you before detention kicks in — then books the nearest available driver instantly to protect your margins.
                 </p>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 36, paddingTop: 28, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
@@ -478,7 +478,7 @@ export default function BrokerPage() {
                   marginBottom: 12,
                 }}
               >
-                "The average broker saves 4.2 hours per load using DrayGo."
+                &ldquo;The average broker saves 4.2 hours per load using DrayGo.&rdquo;
               </p>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)" }}>
                 Based on Q1 2026 platform data
@@ -1497,7 +1497,7 @@ export default function BrokerPage() {
                     flex: 1,
                   }}
                 >
-                  "{t.quote}"
+                  &ldquo;{t.quote}&rdquo;
                 </p>
 
                 {/* Author row */}

@@ -76,7 +76,7 @@ export default function ServicesPage() {
             <span style={{ color: "#fc0b05" }}>Every drayage role.</span>
           </h1>
           <p className="mt-6 text-white/70 text-[16px] md:text-[18px] max-w-2xl mx-auto leading-relaxed">
-            Whether you're a shipper, freight broker, or carrier — DrayGo has a purpose-built set of tools that connects your side of the drayage transaction to everyone else's.
+            Whether you&apos;re a shipper, freight broker, or carrier — DrayGo has a purpose-built set of tools that connects your side of the drayage transaction to everyone else&apos;s.
           </p>
         </div>
       </section>

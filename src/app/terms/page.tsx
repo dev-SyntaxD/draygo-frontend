@@ -39,7 +39,7 @@ export default function TermsPage() {
           <h1 className="text-white font-bold mb-4" style={{ fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.1 }}>Terms &amp; Conditions</h1>
           <p className="text-white/45 text-[14px]">Effective Date: July 1, 2026</p>
           <p className="text-white/60 mt-4 text-[15px] leading-relaxed max-w-[640px] mx-auto">
-            Welcome to <strong className="text-white">DrayGo LLC</strong> ("DrayGo," "we," "our," or "us"). These Terms &amp; Conditions ("Terms") govern your access to and use of Draygo.net, the DrayGo mobile applications, DrayGo AI, DrayPay, APIs, and all related services (collectively, the "Platform").
+            Welcome to <strong className="text-white">DrayGo LLC</strong> (&quot;DrayGo,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). These Terms &amp; Conditions (&quot;Terms&quot;) govern your access to and use of Draygo.net, the DrayGo mobile applications, DrayGo AI, DrayPay, APIs, and all related services (collectively, the &quot;Platform&quot;).
           </p>
           <p className="text-white/45 mt-3 text-[14px]">By accessing or using the Platform, you agree to be legally bound by these Terms. If you do not agree, you must not access or use the Platform.</p>
         </div>

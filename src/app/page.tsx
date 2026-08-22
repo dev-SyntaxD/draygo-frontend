@@ -3,32 +3,9 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import RevealInit from "@/components/RevealInit";
-import Testimonials from "@/components/Testimonials";
-import Chat from "@/components/Chat";
-import Stats from "@/components/Stats";
-import UnitConverter from "@/components/UnitConverter";
-import NetworkMap from "@/components/NetworkMap";
-import Ticker from "@/components/Ticker";
-import CalculateRate from "@/components/CalculateRate";
 import LoadBoard from "@/components/LoadBoard";
+import Chat from "@/components/Chat";
 import { asset } from "@/lib/site";
-
-const BRANDS = ["CARGOMAX", "portlink", "NORDFREIGHT", "veritas3pl", "ARC LOGISTICS", "Halo Freight", "CONTAINERWORKS", "Meridian Drayage", "Atlas BCO", "Northstar Cargo"];
-const COSTS = [
-  { n: "Fuel + FSC", d: "Live diesel × MPG × distance, plus carrier FSC.", i: '<line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/>', a: "#fc0b05" },
-  { n: "Driver labor", d: "Hourly wage × transit time + per diem on 400+ mi.", i: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>', a: "#3A5FC0" },
-  { n: "Port charges", d: "Gate fees, terminal handling, exam fees if pulled.", i: '<circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="22"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>', a: "#08192b" },
-  { n: "Chassis", d: "Daily rental, pool fees, per-diem on long dwell.", i: '<path d="M14 18V6H2v12h2"/><path d="M14 8h4l4 4v6h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>', a: "#fc0b05" },
-  { n: "Accessorials", d: "Tolls, overweight, hazmat, reefer plug, lumper.", i: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>', a: "#fc0b05" },
-  { n: "Overhead", d: "Admin, dispatch, ELD/TMS, insurance, depreciation.", i: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>', a: "#1E3A8A" },
-];
-const Arrow = () => <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--navy)]/35 shrink-0"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
-type Lane = [string, string, string];
-const SHIP: { title: string; icon: React.ReactNode; rows: Lane[] }[] = [
-  { title: "Parcels", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 17V7H2v10h2" /><path d="M14 9h4l4 4v4h-2" /><circle cx="7" cy="18" r="1.8" /><circle cx="17" cy="18" r="1.8" /></svg>, rows: [["Los Angeles", "Phoenix, AZ", "2h ago"], ["Long Beach", "Las Vegas, NV", "4h ago"], ["Oakland", "Sacramento, CA", "08 Jan"], ["Seattle", "Portland, OR", "29 Oct"], ["Houston", "San Antonio, TX", "12 Mar"]] },
-  { title: "Standard Cargo", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="1.8" strokeLinejoin="round"><rect x="3" y="12" width="7" height="7" rx="1" /><rect x="14" y="12" width="7" height="7" rx="1" /><rect x="8.5" y="4" width="7" height="7" rx="1" /></svg>, rows: [["Los Angeles", "Dallas, TX", "1h ago"], ["New York/NJ", "Chicago, IL", "5h ago"], ["Norfolk", "Atlanta, GA", "22 Nov"], ["Long Beach", "Denver, CO", "22 Nov"], ["Miami", "Orlando, FL", "03 Feb"]] },
-  { title: "Project Cargo", icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="1.7" strokeLinejoin="round"><rect x="3" y="6" width="18" height="12" rx="1" /><path d="M7 6v12M11 6v12M15 6v12" /></svg>, rows: [["Houston", "Kansas City, MO", "3d ago"], ["Seattle", "Salt Lake City, UT", "3d ago"], ["Oakland", "Reno, NV", "2d ago"], ["New York/NJ", "Indianapolis, IN", "11 Dec"], ["Charleston", "Columbus, OH", "14 Feb"]] },
-];
 
 export default function Home() {
   return (
@@ -195,7 +172,7 @@ export default function Home() {
               <h2 style={{ fontSize: "clamp(34px,4vw,56px)", fontWeight: 900, color: "#fff", lineHeight: 1.06, margin: "0 0 20px", letterSpacing: "-0.025em" }}>
                 Six fees.<br />One all-in price.<br /><span style={{ color: "rgba(255,255,255,0.35)" }}>No hidden charges.</span>
               </h2>
-              <p style={{ fontSize: 16, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, maxWidth: 420, marginBottom: 40 }}>Every quote shows exactly what you're paying — base rate, fuel, chassis, port fees, tolls, and accessorials broken out line by line. No surprises at delivery.</p>
+              <p style={{ fontSize: 16, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, maxWidth: 420, marginBottom: 40 }}>Every quote shows exactly what you&apos;re paying — base rate, fuel, chassis, port fees, tolls, and accessorials broken out line by line. No surprises at delivery.</p>
               <Link href="/#quote" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "rgba(58,95,192,0.15)", border: "1.5px solid rgba(58,95,192,0.5)", color: "#3A7BEA", padding: "12px 24px", borderRadius: 10, fontSize: 14, fontWeight: 700, textDecoration: "none" }}>
                 See a sample quote
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -241,7 +218,7 @@ export default function Home() {
             <h2 style={{ fontSize: "clamp(34px,4vw,56px)", fontWeight: 900, color: "#fff", lineHeight: 1.06, margin: "0 0 20px", letterSpacing: "-0.025em" }}>
               Quote in 30 seconds.<br />Book anytime in the<br /><span style={{ color: "#27b30a" }}>next 24 hours.</span>
             </h2>
-            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 460 }}>Your rate is locked the moment you quote — no re-pricing, no "call for current rates." Present the quote to your customer and book at your convenience, up to 24 hours later.</p>
+            <p style={{ fontSize: 16, color: "rgba(255,255,255,0.65)", lineHeight: 1.65, maxWidth: 460 }}>Your rate is locked the moment you quote — no re-pricing, no &quot;call for current rates.&quot; Present the quote to your customer and book at your convenience, up to 24 hours later.</p>
           </div>
           <div style={{ display: "flex", flexDirection: "column" as const, gap: 16 }}>
             {[
@@ -249,7 +226,7 @@ export default function Home() {
               { icon:"🔒", title:"Rate locked", desc:"Price frozen — good for the next 24 hours", time:"0:01" },
               { icon:"📋", title:"Share with customer", desc:"Send branded PDF quote immediately", time:"Any time" },
               { icon:"✅", title:"Book the load", desc:"Confirm and assign a carrier within the 24h window", time:"< 24h" },
-            ].map((step, i) => (
+            ].map((step) => (
               <div key={step.title} style={{ display: "flex", alignItems: "flex-start", gap: 14, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.10)", borderRadius: 12, padding: "14px 16px", boxShadow: "0 4px 20px rgba(0,0,0,0.35)" }}>
                 <div style={{ fontSize: 20, lineHeight: 1, flexShrink: 0, marginTop: 2 }}>{step.icon}</div>
                 <div style={{ flex: 1 }}>

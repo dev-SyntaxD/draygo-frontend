@@ -1,13 +1,16 @@
 # Build stage
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /app
+
+# Install libc6-compat for native binding compatibility in Alpine
+RUN apk add --no-cache libc6-compat
 
 # Copy package files
 COPY package.json package-lock.json ./
 
-# Install dependencies
-RUN npm ci
+# Install dependencies including optional native binaries
+RUN npm ci --include=optional
 
 # Copy application code
 COPY . .
@@ -16,18 +19,18 @@ COPY . .
 RUN npm run build
 
 # Production stage
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
-# Install dumb-init for proper signal handling
-RUN apk add --no-cache dumb-init
+# Install dumb-init for proper signal handling and libc6-compat
+RUN apk add --no-cache dumb-init libc6-compat
 
 # Copy package files
 COPY package.json package-lock.json ./
 
-# Install only production dependencies
-RUN npm ci --only=production && npm cache clean --force
+# Install only production dependencies including optional native binaries
+RUN npm ci --only=production --include=optional && npm cache clean --force
 
 # Copy built application from builder stage
 COPY --from=builder /app/.next ./.next

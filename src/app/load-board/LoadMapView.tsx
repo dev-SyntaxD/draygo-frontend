@@ -106,18 +106,18 @@ interface Props {
 }
 
 /* ─── Static map layer (never re-renders after topo loads) ────────────── */
-function StateLayer({ topo }: { topo: any }) {
-  const statesGeo = useMemo(() => feature(topo, (topo as any).objects.states) as any, [topo]);
+function StateLayer({ topo }: { topo: Record<string, unknown> }) {
+  const statesGeo = useMemo(() => feature(topo as never, (topo as { objects: { states: unknown } }).objects.states) as { features: { type: string; geometry: unknown; properties: Record<string, unknown> }[] }, [topo]);
   const paths = useMemo(() =>
-    statesGeo.features.map((f: any, i: number) => (
-      <path key={i} d={pathGen(f) ?? ""} fill="rgba(11,30,53,0.70)" stroke="rgba(255,255,255,0.10)" strokeWidth="0.6" />
+    statesGeo.features.map((f, i: number) => (
+      <path key={i} d={pathGen(f as never) ?? ""} fill="rgba(11,30,53,0.70)" stroke="rgba(255,255,255,0.10)" strokeWidth="0.6" />
     )),
   [statesGeo]);
   return <>{paths}</>;
 }
 
 export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props) {
-  const [topo, setTopo] = useState<any>(null);
+  const [topo, setTopo] = useState<Record<string, unknown> | null>(null);
   const [clusters, setClusters] = useState<ClusterState[]>(seedClusters);
   const tickRef = useRef(0);
 

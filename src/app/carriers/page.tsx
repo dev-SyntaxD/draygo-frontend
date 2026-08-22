@@ -238,9 +238,9 @@ export default function CarriersPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For owner-operators just getting started on DrayGo.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["3 loads per month","Live load board access","Basic rate calculator","Email support","Standard POD upload","48h payment on delivery"].map(f => (
+                {["3 loads per month", "Live load board access", "Basic rate calculator", "Email support", "Standard POD upload", "48h payment on delivery"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -257,9 +257,9 @@ export default function CarriersPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For active drayage carriers running high load volumes.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Unlimited load claims","Priority load matching","Real-time GPS tracking","Instant POD processing","Dedicated carrier support","Same-day payment option"].map(f => (
+                {["Unlimited load claims", "Priority load matching", "Real-time GPS tracking", "Instant POD processing", "Dedicated carrier support", "Same-day payment option"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -275,9 +275,9 @@ export default function CarriersPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For small fleets and dispatchers managing multiple trucks.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Everything in Carrier Pro","Multi-truck dashboard","Fleet GPS overview","Driver management tools","Fuel card integration","Priority phone support"].map(f => (
+                {["Everything in Carrier Pro", "Multi-truck dashboard", "Fleet GPS overview", "Driver management tools", "Fuel card integration", "Priority phone support"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -293,9 +293,9 @@ export default function CarriersPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For large fleets and carriers with enterprise needs.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Everything in Fleet","Unlimited trucks & drivers","Enterprise GPS & telematics","Custom rate negotiations","Dedicated account team","SLA & uptime guarantee"].map(f => (
+                {["Everything in Fleet", "Unlimited trucks & drivers", "Enterprise GPS & telematics", "Custom rate negotiations", "Dedicated account team", "SLA & uptime guarantee"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#27b30a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -737,11 +737,10 @@ export default function CarriersPage() {
                             : "rgba(255,255,255,0.07)",
                         color:
                           load.avail === "Today" ? PRIMARY : "rgba(255,255,255,0.5)",
-                        border: `1px solid ${
-                          load.avail === "Today"
-                            ? "rgba(39,179,10,0.3)"
-                            : "rgba(255,255,255,0.12)"
-                        }`,
+                        border: `1px solid ${load.avail === "Today"
+                          ? "rgba(39,179,10,0.3)"
+                          : "rgba(255,255,255,0.12)"
+                          }`,
                       }}
                     >
                       {load.avail}

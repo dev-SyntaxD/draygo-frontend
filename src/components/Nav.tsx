@@ -16,32 +16,7 @@ const NAV_LINKS = [
   { label: "Contact", href: "/contact", highlight: true },
 ];
 
-const SERVICES_ITEMS = [
-  {
-    label: "Toll Calculator",
-    href: "/#quote",
-    desc: "Instant drayage toll & rate estimates by route",
-    icon: '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
-  },
-  {
-    label: "Rate Map",
-    href: "/rate-map",
-    desc: "US drayage rate zones & port corridor pricing",
-    icon: '<path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>',
-  },
-  {
-    label: "Container Tools",
-    href: "/tools",
-    desc: "Demurrage, FSC, weight converter & more",
-    icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
-  },
-  {
-    label: "All Services",
-    href: "/services",
-    desc: "Full suite of DrayGo platform features",
-    icon: '<circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/>',
-  },
-];
+
 
 const linkCls = "text-[13px] font-medium text-white/80 hover:text-white transition-colors whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none active:outline-none";
 

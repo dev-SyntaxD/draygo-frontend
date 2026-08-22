@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           <h1 className="text-white font-bold mb-4" style={{ fontSize: "clamp(32px,5vw,52px)", lineHeight: 1.1 }}>Privacy Policy</h1>
           <p className="text-white/45 text-[14px]">Effective Date: July 1, 2026</p>
           <p className="text-white/60 mt-4 text-[15px] leading-relaxed max-w-[640px] mx-auto">
-            Welcome to <strong className="text-white">DrayGo LLC</strong> ("DrayGo," "we," "our," or "us"). Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and protect your information when you use Draygo.net, the DrayGo mobile applications, DrayGo AI, DrayPay, and all related services (collectively, the "Platform").
+            Welcome to <strong className="text-white">DrayGo LLC</strong> (&quot;DrayGo,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). Your privacy is important to us. This Privacy Policy explains how we collect, use, disclose, and protect your information when you use Draygo.net, the DrayGo mobile applications, DrayGo AI, DrayPay, and all related services (collectively, the &quot;Platform&quot;).
           </p>
           <p className="text-white/45 mt-3 text-[14px]">By accessing or using the Platform, you agree to the practices described in this Privacy Policy.</p>
         </div>

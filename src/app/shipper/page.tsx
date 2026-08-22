@@ -19,10 +19,10 @@ const JOURNEY_STEPS = [
     label: "Gate Release",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-3.03 2.42Z"/>
-        <path d="m7 16.5-4.74-2.85M7 16.5l5-3M7 16.5v5.17M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/>
-        <path d="m17 16.5-5-3M17 16.5l4.74-2.85M17 16.5v5.17M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/>
-        <path d="M12 8v5M7.97 4.42 12 7l4.03-2.58"/>
+        <path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-3.03 2.42Z" />
+        <path d="m7 16.5-4.74-2.85M7 16.5l5-3M7 16.5v5.17M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z" />
+        <path d="m17 16.5-5-3M17 16.5l4.74-2.85M17 16.5v5.17M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z" />
+        <path d="M12 8v5M7.97 4.42 12 7l4.03-2.58" />
       </svg>
     ),
     title: "Gate Release",
@@ -33,10 +33,10 @@ const JOURNEY_STEPS = [
     label: "Chassis Hook-Up",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M1 3h15v13H1z"/>
-        <path d="M16 8h4l3 3v5h-7V8z"/>
-        <circle cx="5.5" cy="18.5" r="2.5"/>
-        <circle cx="18.5" cy="18.5" r="2.5"/>
+        <path d="M1 3h15v13H1z" />
+        <path d="M16 8h4l3 3v5h-7V8z" />
+        <circle cx="5.5" cy="18.5" r="2.5" />
+        <circle cx="18.5" cy="18.5" r="2.5" />
       </svg>
     ),
     title: "Chassis Hook-Up",
@@ -47,8 +47,8 @@ const JOURNEY_STEPS = [
     label: "En Route",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="9"/>
-        <path d="M12 7v5l3 2"/>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
       </svg>
     ),
     title: "En Route",
@@ -59,8 +59,8 @@ const JOURNEY_STEPS = [
     label: "50 Miles Out",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
       </svg>
     ),
     title: "50 Miles Out",
@@ -71,8 +71,8 @@ const JOURNEY_STEPS = [
     label: "On-Site Delivery",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-        <polyline points="22 4 12 14.01 9 11.01"/>
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
       </svg>
     ),
     title: "On-Site Delivery",
@@ -83,9 +83,9 @@ const JOURNEY_STEPS = [
     label: "POD Complete",
     iconPath: (
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <polyline points="9 15 11 17 15 13"/>
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <polyline points="9 15 11 17 15 13" />
       </svg>
     ),
     title: "POD Complete",
@@ -97,29 +97,29 @@ const JOURNEY_STEPS = [
 // ─── comparison rows ──────────────────────────────────────────────────────────
 type CompRow = { label: string; draygo: string; broker: string; diy: string };
 const COMP_ROWS: CompRow[] = [
-  { label: "Quote Speed",        draygo: "Under 60 sec",             broker: "2-4 hours",           diy: "1-3 days" },
-  { label: "Carrier Vetting",    draygo: "All verified",             broker: "Varies",              diy: "You verify" },
-  { label: "Real-Time Tracking", draygo: "Live GPS always",          broker: "Email only",          diy: "None" },
-  { label: "Free Days Alerts",   draygo: "Automated",                broker: "Manual",              diy: "None" },
-  { label: "Booking Method",     draygo: "Digital one-click",        broker: "Phone+email",         diy: "Phone+fax" },
-  { label: "Cost",               draygo: "Market rate",              broker: "+8-15% markup",       diy: "Inconsistent" },
-  { label: "Support Hours",      draygo: "24/7",                     broker: "Biz hours",           diy: "None" },
+  { label: "Quote Speed", draygo: "Under 60 sec", broker: "2-4 hours", diy: "1-3 days" },
+  { label: "Carrier Vetting", draygo: "All verified", broker: "Varies", diy: "You verify" },
+  { label: "Real-Time Tracking", draygo: "Live GPS always", broker: "Email only", diy: "None" },
+  { label: "Free Days Alerts", draygo: "Automated", broker: "Manual", diy: "None" },
+  { label: "Booking Method", draygo: "Digital one-click", broker: "Phone+email", diy: "Phone+fax" },
+  { label: "Cost", draygo: "Market rate", broker: "+8-15% markup", diy: "Inconsistent" },
+  { label: "Support Hours", draygo: "24/7", broker: "Biz hours", diy: "None" },
 ];
 
 const CHECK_ICON = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="20 6 9 17 4 12"/>
+    <polyline points="20 6 9 17 4 12" />
   </svg>
 );
 const WARN_ICON = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-    <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" />
   </svg>
 );
 const CROSS_ICON = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
   </svg>
 );
 
@@ -248,7 +248,7 @@ export default function ShipperPage() {
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 20 }}>
               <a href="#" className="inline-flex items-center gap-2.5 rounded-md h-[54px] pl-3 pr-4 bg-white/[0.12] hover:bg-white/[0.26] border border-white/15 backdrop-blur-md transition-colors duration-200" style={{ textDecoration: "none", whiteSpace: "nowrap" }}>
                 <svg width="30" height="30" viewBox="0 0 384 512" fill="#fff" className="shrink-0">
-                  <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/>
+                  <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
                 </svg>
                 <span className="leading-none text-white text-left whitespace-nowrap">
                   <span className="block text-[8.5px] opacity-90">Download on the</span>
@@ -309,9 +309,9 @@ export default function ShipperPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For shippers just getting started with drayage.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["3 loads per month","Live load board access","Basic rate calculator","Email support","Standard POD upload","48h payment on delivery"].map(f => (
+                {["3 loads per month", "Live load board access", "Basic rate calculator", "Email support", "Standard POD upload", "48h payment on delivery"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -328,9 +328,9 @@ export default function ShipperPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For shippers and BCOs moving containers regularly.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Unlimited load postings","Instant rate quotes","500+ verified carriers","Container tracking dashboard","Demurrage & per-diem alerts","Dedicated account manager"].map(f => (
+                {["Unlimited load postings", "Instant rate quotes", "500+ verified carriers", "Container tracking dashboard", "Demurrage & per-diem alerts", "Dedicated account manager"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -346,9 +346,9 @@ export default function ShipperPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For high-volume shippers scaling across multiple ports.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Everything in Shipper","Multi-port rate comparison","Advanced tracking & alerts","Custom rate contracts","Priority carrier matching","API access"].map(f => (
+                {["Everything in Shipper", "Multi-port rate comparison", "Advanced tracking & alerts", "Custom rate contracts", "Priority carrier matching", "API access"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -364,9 +364,9 @@ export default function ShipperPage() {
               </div>
               <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", marginBottom: 24, lineHeight: 1.5 }}>For large importers and BCOs with high-volume needs.</p>
               <ul style={{ listStyle: "none", padding: 0, margin: "0 0 28px", flex: 1 }}>
-                {["Everything in Growth","Dedicated account manager","Custom carrier contracts","Volume rate discounts","Priority port coverage","SLA & uptime guarantee"].map(f => (
+                {["Everything in Growth", "Dedicated account manager", "Custom carrier contracts", "Volume rate discounts", "Priority port coverage", "SLA & uptime guarantee"].map(f => (
                   <li key={f} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     {f}
                   </li>
                 ))}
@@ -388,7 +388,7 @@ export default function ShipperPage() {
             </div>
             <h2 style={{ fontSize: "clamp(34px,4vw,56px)", fontWeight: 900, color: "#fff", lineHeight: 1.04, margin: "0 0 14px" }}>
               Everything you need,{" "}
-              <span style={{ color: "#fc0b05" }}>nothing you don't.</span>
+              <span style={{ color: "#fc0b05" }}>nothing you don&apos;t.</span>
             </h2>
             <p style={{ color: "rgba(255,255,255,0.5)", fontSize: 17, maxWidth: 500, margin: "0 auto", lineHeight: 1.6 }}>
               DrayGo eliminates phone calls, fax machines, and guesswork from drayage shipping.
@@ -624,15 +624,15 @@ export default function ShipperPage() {
                       border: active
                         ? "2px solid #fc0b05"
                         : done
-                        ? "2px solid #fc0b05"
-                        : "1px solid rgba(255,255,255,0.2)",
+                          ? "2px solid #fc0b05"
+                          : "1px solid rgba(255,255,255,0.2)",
                       color: (active || done) ? "#fff" : "rgba(255,255,255,0.4)",
                       boxShadow: active ? "0 0 0 3px rgba(5,16,28,1), 0 0 0 5px rgba(252,11,5,0.5)" : "none",
                       transition: "all 0.2s",
                     }}>
                       {done ? (
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
+                          <polyline points="20 6 9 17 4 12" />
                         </svg>
                       ) : (i + 1)}
                     </div>
@@ -757,8 +757,8 @@ export default function ShipperPage() {
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/>
-                  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  <path d="M1 3h15v13H1z" /><path d="M16 8h4l3 3v5h-7V8z" />
+                  <circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" />
                 </svg>
               </div>
               <h3 style={{ fontSize: 20, fontWeight: 700, color: "#fff", margin: "0 0 10px" }}>Instant Rate Quotes</h3>
@@ -779,7 +779,7 @@ export default function ShipperPage() {
                 display: "flex", alignItems: "center", justifyContent: "center",
               }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/>
+                  <circle cx="12" cy="12" r="10" /><path d="M12 8v4l2 2" />
                 </svg>
               </div>
               <h3 style={{ fontSize: 20, fontWeight: 700, color: "#fff", margin: "0 0 10px" }}>Demurrage Protection</h3>

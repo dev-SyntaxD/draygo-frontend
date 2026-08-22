@@ -1,12 +1,15 @@
-FROM node:18-alpine
+FROM node:20-alpine
 
 WORKDIR /app
+
+# Install libc6-compat for native bindings in Alpine
+RUN apk add --no-cache libc6-compat
 
 # Copy package files
 COPY package.json package-lock.json ./
 
-# Install dependencies
-RUN npm ci
+# Install dependencies including optional native binaries
+RUN npm ci --include=optional
 
 # Copy application code
 COPY . .

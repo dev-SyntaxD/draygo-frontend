@@ -85,8 +85,8 @@ function QRCodeSVG({ value }: { value: string }) {
     const tr = r < 7 && c > N - 8;
     const bl = r > N - 8 && c < 7;
     if (!tl && !tr && !bl) return null;
-    let lr = tl ? r : r > N - 8 ? r - (N - 7) : r;
-    let lc = tr ? c - (N - 7) : c;
+    const lr = tl ? r : r > N - 8 ? r - (N - 7) : r;
+    const lc = tr ? c - (N - 7) : c;
     if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
     if (lr === 1 || lr === 5 || lc === 1 || lc === 5) return false;
     return true;
@@ -205,32 +205,35 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
             </div>
 
             <div className="px-5 py-4 space-y-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-              {([
-                { label: "Ref #",      value: (load as any).ref },
-                { label: "Commodity",  value: (load as any).commodity },
-                { label: "Terminal",   value: load.terminal },
-                { label: "Container",  value: load.container },
-                { label: "Weight",     value: `${load.weight} lbs` },
-                { label: "Chassis",    value: (load as any).chassis },
-                { label: "Mode",       value: load.mode },
-                ...((load as any).temp ? [{ label: "Temperature", value: (load as any).temp }] : []),
-                { label: "Status",     value: null },
-              ] as { label: string; value: string | null }[]).map((d, i) => (
-                <div key={d.label} className="flex items-center justify-between text-[13px] py-2"
-                  style={{ borderBottom: i < 7 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
-                  <span className="text-white/38">{d.label}</span>
-                  {d.value !== null ? (
-                    <span className="text-white/82 font-medium text-right max-w-[58%] truncate">{d.value}</span>
-                  ) : (
-                    <span className="font-bold text-[12px]" style={{ color: STATUS_COLOR[load.status] ?? "#fff" }}>
-                      {load.status === "hot" ? "🔥 HOT" : "✓ Available"}
-                    </span>
-                  )}
-                </div>
-              ))}
-              {(load as any).note ? (
+              {(() => {
+                const ext = load as Record<string, string>;
+                return ([
+                  { label: "Ref #",      value: ext.ref },
+                  { label: "Commodity",  value: ext.commodity },
+                  { label: "Terminal",   value: load.terminal },
+                  { label: "Container",  value: load.container },
+                  { label: "Weight",     value: `${load.weight} lbs` },
+                  { label: "Chassis",    value: ext.chassis },
+                  { label: "Mode",       value: load.mode },
+                  ...(ext.temp ? [{ label: "Temperature", value: ext.temp }] : []),
+                  { label: "Status",     value: null },
+                ] as { label: string; value: string | null }[]).map((d, i) => (
+                  <div key={d.label} className="flex items-center justify-between text-[13px] py-2"
+                    style={{ borderBottom: i < 7 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+                    <span className="text-white/38">{d.label}</span>
+                    {d.value !== null ? (
+                      <span className="text-white/82 font-medium text-right max-w-[58%] truncate">{d.value}</span>
+                    ) : (
+                      <span className="font-bold text-[12px]" style={{ color: STATUS_COLOR[load.status] ?? "#fff" }}>
+                        {load.status === "hot" ? "🔥 HOT" : "✓ Available"}
+                      </span>
+                    )}
+                  </div>
+                ));
+              })()}
+              {(load as Record<string, string>).note ? (
                 <div className="mt-2 px-3 py-2 rounded-lg text-[11px] text-white/50 italic" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                  📋 {(load as any).note}
+                  📋 {(load as Record<string, string>).note}
                 </div>
               ) : null}
             </div>
@@ -317,7 +320,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
               </div>
 
               <div className="text-white/25 text-[11px] mt-4 mb-2 text-center">
-                Don't have the app? <Link href="/register" className="text-white/50 underline hover:text-white transition">Sign up at draygo.net</Link>
+                Don&apos;t have the app? <Link href="/register" className="text-white/50 underline hover:text-white transition">Sign up at draygo.net</Link>
               </div>
             </div>
           </>
@@ -327,55 +330,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
   );
 }
 
-/* ─── Skeleton loading card ──────────────────────────────────────────── */
-function SkeletonCard() {
-  return (
-    <div
-      className="rounded-xl px-4 py-3"
-      style={{
-        background: "rgba(255,255,255,0.07)",
-        border: "1px solid rgba(255,255,255,0.10)",
-        marginBottom: 7,
-        flexShrink: 0,
-        animation: "slideInNew 0.3s ease",
-        overflow: "hidden",
-        position: "relative",
-      }}
-    >
-      {/* shimmer sweep overlay */}
-      <div style={{
-        position: "absolute", inset: 0, borderRadius: 12,
-        background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.07) 40%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0.07) 60%, transparent 100%)",
-        backgroundSize: "200% 100%",
-        animation: "shimmerSweep 1.1s ease-in-out infinite",
-        pointerEvents: "none",
-      }} />
 
-      {/* top row */}
-      <div className="flex items-start justify-between gap-2 mb-2.5">
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-1.5">
-            <div style={{ width: 52, height: 9, borderRadius: 4, background: "rgba(255,255,255,0.10)" }} />
-            <div style={{ width: 30, height: 9, borderRadius: 4, background: "rgba(74,222,128,0.20)" }} />
-          </div>
-          <div style={{ width: "72%", height: 13, borderRadius: 5, background: "rgba(255,255,255,0.12)", marginBottom: 6 }} />
-          <div style={{ width: "54%", height: 10, borderRadius: 4, background: "rgba(255,255,255,0.07)" }} />
-        </div>
-        <div className="text-right">
-          <div style={{ width: 56, height: 15, borderRadius: 5, background: "rgba(255,255,255,0.12)", marginBottom: 5 }} />
-          <div style={{ width: 38, height: 9, borderRadius: 4, background: "rgba(255,255,255,0.07)" }} />
-        </div>
-      </div>
-
-      {/* chips row */}
-      <div className="flex items-center gap-1.5">
-        {[44, 58, 36, 48].map((w, i) => (
-          <div key={i} style={{ width: w, height: 18, borderRadius: 9, background: "rgba(255,255,255,0.08)" }} />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* ─── Load row (sidebar card) ────────────────────────────────────────── */
 function LoadRow({ load, onClick, isNew }: { load: LoadItem; onClick: () => void; isNew?: boolean }) {

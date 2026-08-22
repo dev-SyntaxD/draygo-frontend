@@ -89,6 +89,7 @@ export default function CalculateRate({ compact = false }: { compact?: boolean }
   useEffect(() => {
     if (compact) { setReady(true); return; }
     let cancelled = false;
+    const routeObj = routeRef.current;
     const start = () => {
       const L = (window as any).L;
       if (!L) { setTimeout(start, 120); return; }
@@ -106,7 +107,12 @@ export default function CalculateRate({ compact = false }: { compact?: boolean }
       drawRoute("LAX", "DAL");
     };
     start();
-    return () => { cancelled = true; if (routeRef.current.raf) cancelAnimationFrame(routeRef.current.raf); if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; } };
+    return () => {
+      cancelled = true;
+      if (routeObj?.raf) cancelAnimationFrame(routeObj.raf);
+      if (mapRef.current) { mapRef.current.remove(); mapRef.current = null; }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

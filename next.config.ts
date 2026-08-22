@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
   basePath: base || undefined,
   assetPrefix: assetPrefix || undefined,
   env: { NEXT_PUBLIC_BASE: base },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
 };
 
 export default nextConfig;

@@ -8,7 +8,8 @@ export default function Ticker({ rows, index = 0 }: { rows: [string, string, str
   const originals = rows.length;
   useEffect(() => {
     const list = listRef.current; if (!list) return;
-    let i = 0; let interval: any; let kick: any;
+    let i = 0;
+    let interval: ReturnType<typeof setInterval>;
     const step = () => {
       i++;
       const rowH = (list.children[0] as HTMLElement)?.offsetHeight || 62;
@@ -16,7 +17,7 @@ export default function Ticker({ rows, index = 0 }: { rows: [string, string, str
       list.style.transform = `translateY(${-i * rowH}px)`;
       if (i >= originals) setTimeout(() => { list.style.transition = "none"; list.style.transform = "translateY(0)"; i = 0; }, 580);
     };
-    kick = setTimeout(() => { step(); interval = setInterval(step, 2600); }, index * 850);
+    const kick = setTimeout(() => { step(); interval = setInterval(step, 2600); }, index * 850);
     return () => { clearTimeout(kick); clearInterval(interval); };
   }, [originals, index]);
   // render rows twice for a seamless loop
