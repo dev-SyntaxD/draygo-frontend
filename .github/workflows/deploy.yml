@@ -40,6 +40,7 @@ jobs:
         env:
           NODE_ENV: production
           ASSET_PREFIX: /_assets
+          NEXT_PUBLIC_DRAYGO_API_URL: ${{ vars.NEXT_PUBLIC_DRAYGO_API_URL || 'https://api.draygo.io/api/v1' }}
 
       - name: Configure SSH
         run: |

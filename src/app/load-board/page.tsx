@@ -4,36 +4,10 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "./LoadMapView";
+import { fetchBoardJobs, toBoardLoad, type BoardLoad, type BoardTab } from "@/lib/load-board-api";
 
-const LOADS = [
-  { id: "DG-4821", mode: "Drayage",    origin: "LA/Long Beach",  terminal: "APM Terminal",   dest: "Ontario, CA",      container: "40' HC",  miles: 58,  weight: "42K", rate: 1850, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "07:00 AM", dropoffTime: "10:30 AM", fsc: "19.5%" },
-  { id: "DG-4822", mode: "Drayage",    origin: "NY/NJ Port",     terminal: "Maher Terminal", dest: "Newark, NJ",       container: "20' Std", miles: 12,  weight: "28K", rate: 650,  avail: "Today",    status: "available", type: "dry",      pickupTime: "09:00 AM", dropoffTime: "11:00 AM", fsc: "17.2%" },
-  { id: "DG-4823", mode: "Intermodal", origin: "Savannah, GA",   terminal: "GPA Garden City",dest: "Atlanta, GA",      container: "40' Std", miles: 246, weight: "35K", rate: 2200, avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "06:30 AM", dropoffTime: "02:00 PM", fsc: "21.0%" },
-  { id: "DG-4824", mode: "Drayage",    origin: "Houston, TX",    terminal: "Bayport Term.",  dest: "Pasadena, TX",     container: "45' HC",  miles: 34,  weight: "44K", rate: 1100, avail: "Today",    status: "available", type: "hazmat",   pickupTime: "10:00 AM", dropoffTime: "12:30 PM", fsc: "18.8%" },
-  { id: "DG-4825", mode: "Port→Port",  origin: "Seattle, WA",    terminal: "SSA T-18",       dest: "Tacoma, WA",       container: "20' Rfr", miles: 28,  weight: "18K", rate: 980,  avail: "Today",    status: "hot",       type: "reefer",   pickupTime: "08:00 AM", dropoffTime: "10:00 AM", fsc: "22.3%" },
-  { id: "DG-4826", mode: "Drayage",    origin: "Miami, FL",      terminal: "PortMiami D",    dest: "Medley, FL",       container: "40' HC",  miles: 22,  weight: "38K", rate: 875,  avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "07:30 AM", dropoffTime: "09:30 AM", fsc: "16.5%" },
-  { id: "DG-4827", mode: "Intermodal", origin: "Chicago, IL",    terminal: "BNSF Alliance",  dest: "Indianapolis, IN", container: "53' Std", miles: 184, weight: "41K", rate: 1750, avail: "Jun 17",   status: "available", type: "urgent",   pickupTime: "05:00 AM", dropoffTime: "01:00 PM", fsc: "20.1%" },
-  { id: "DG-4828", mode: "Drayage",    origin: "Norfolk, VA",    terminal: "NIT Terminal",   dest: "Richmond, VA",     container: "40' Std", miles: 95,  weight: "30K", rate: 1200, avail: "Today",    status: "hot",       type: "hot_load", pickupTime: "06:00 AM", dropoffTime: "09:30 AM", fsc: "23.7%" },
-  { id: "DG-4829", mode: "Drayage",    origin: "Baltimore, MD",  terminal: "Seagirt Marine", dest: "Frederick, MD",    container: "20' Std", miles: 62,  weight: "22K", rate: 890,  avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "08:30 AM", dropoffTime: "11:00 AM", fsc: "18.0%" },
-  { id: "DG-4830", mode: "Port→Port",  origin: "LA/LB — TTI",   terminal: "TTI Terminal",   dest: "LA/LB — Trapac",   container: "40' HC",  miles: 8,   weight: "36K", rate: 420,  avail: "Today",    status: "available", type: "flat",     pickupTime: "11:00 AM", dropoffTime: "12:00 PM", fsc: "15.9%" },
-  { id: "DG-4831", mode: "Intermodal", origin: "Dallas, TX",     terminal: "BNSF Alliance",  dest: "Memphis, TN",      container: "40' Std", miles: 468, weight: "32K", rate: 3100, avail: "Jun 17",   status: "available", type: "urgent",   pickupTime: "04:00 AM", dropoffTime: "03:00 PM", fsc: "21.8%" },
-  { id: "DG-4832", mode: "Drayage",    origin: "Charleston, SC", terminal: "Wando Welch",    dest: "Greenville, SC",   container: "45' HC",  miles: 218, weight: "43K", rate: 2400, avail: "Tomorrow", status: "hot",       type: "hot_load", pickupTime: "07:00 AM", dropoffTime: "01:30 PM", fsc: "24.5%" },
-];
+const POLL_MS = 30_000;
 
-const LIVE_POOL = [
-  { id: "DG-4833", mode: "Drayage",    origin: "Boston, MA",     terminal: "Conley Term.",   dest: "Worcester, MA",    container: "40' HC",  miles: 45,  weight: "34K", rate: 1300, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "08:00 AM", dropoffTime: "10:30 AM", fsc: "20.4%" },
-  { id: "DG-4834", mode: "Intermodal", origin: "Portland, OR",   terminal: "Terminal 6",     dest: "Eugene, OR",       container: "40' Std", miles: 113, weight: "29K", rate: 1650, avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "06:00 AM", dropoffTime: "10:00 AM", fsc: "17.8%" },
-  { id: "DG-4835", mode: "Drayage",    origin: "Tampa, FL",      terminal: "Port Tampa",     dest: "Orlando, FL",      container: "20' Std", miles: 78,  weight: "25K", rate: 960,  avail: "Today",    status: "available", type: "hazmat",   pickupTime: "09:30 AM", dropoffTime: "12:00 PM", fsc: "19.1%" },
-  { id: "DG-4836", mode: "Port→Port",  origin: "Tacoma, WA",     terminal: "T-4 Terminal",   dest: "Seattle, WA",      container: "45' HC",  miles: 31,  weight: "40K", rate: 780,  avail: "Today",    status: "hot",       type: "flat",     pickupTime: "07:00 AM", dropoffTime: "09:00 AM", fsc: "22.0%" },
-  { id: "DG-4837", mode: "Drayage",    origin: "Oakland, CA",    terminal: "Outer Harbor",   dest: "Stockton, CA",     container: "40' HC",  miles: 82,  weight: "37K", rate: 1450, avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "10:00 AM", dropoffTime: "01:30 PM", fsc: "18.5%" },
-  { id: "DG-4838", mode: "Intermodal", origin: "Detroit, MI",    terminal: "Conrail Yard",   dest: "Columbus, OH",     container: "53' Std", miles: 165, weight: "44K", rate: 2100, avail: "Jun 27",   status: "available", type: "urgent",   pickupTime: "05:30 AM", dropoffTime: "11:00 AM", fsc: "21.3%" },
-  { id: "DG-4839", mode: "Drayage",    origin: "San Diego, CA",  terminal: "National City",  dest: "Los Angeles, CA",  container: "20' Rfr", miles: 118, weight: "18K", rate: 1580, avail: "Today",    status: "hot",       type: "hot_load", pickupTime: "06:30 AM", dropoffTime: "10:30 AM", fsc: "24.2%" },
-  { id: "DG-4840", mode: "Drayage",    origin: "Wilmington, DE", terminal: "Port of Wilm.",  dest: "Philadelphia, PA", container: "40' Std", miles: 28,  weight: "31K", rate: 740,  avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "08:00 AM", dropoffTime: "09:30 AM", fsc: "16.7%" },
-  { id: "DG-4841", mode: "Drayage",    origin: "Philadelphia, PA",terminal: "PhilaPORT",     dest: "Allentown, PA",    container: "40' HC",  miles: 59,  weight: "39K", rate: 1090, avail: "Today",    status: "available", type: "dry",      pickupTime: "09:00 AM", dropoffTime: "11:30 AM", fsc: "18.9%" },
-  { id: "DG-4842", mode: "Intermodal", origin: "Kansas City, MO",terminal: "BNSF Intermodal",dest: "Wichita, KS",      container: "53' Std", miles: 202, weight: "38K", rate: 2350, avail: "Jun 27",   status: "available", type: "urgent",   pickupTime: "04:30 AM", dropoffTime: "12:00 PM", fsc: "20.6%" },
-  { id: "DG-4843", mode: "Drayage",    origin: "New Orleans, LA",terminal: "ICTSI Louisiana",dest: "Baton Rouge, LA",  container: "40' HC",  miles: 81,  weight: "42K", rate: 1480, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "07:30 AM", dropoffTime: "10:30 AM", fsc: "23.1%" },
-  { id: "DG-4844", mode: "Port→Port",  origin: "Long Beach, CA", terminal: "Pier J",         dest: "LA/LB — Yusen",   container: "40' Std", miles: 5,   weight: "33K", rate: 310,  avail: "Today",    status: "available", type: "flat",     pickupTime: "01:00 PM", dropoffTime: "02:00 PM", fsc: "15.5%" },
-];
 
 const DryIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 45.16 45.16" fill="#facc15" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", flexShrink: 0 }}>
@@ -89,23 +63,6 @@ const TankIcon = ({ size = 20 }: { size?: number }) => (
 
 
 
-const WEATHER_POOL = [
-  { temp: 72, label: "Sunny",   icon: "☀️" },
-  { temp: 68, label: "Cloudy",  icon: "☁️" },
-  { temp: 88, label: "Hot",     icon: "🌡️" },
-  { temp: 64, label: "Partly",  icon: "⛅" },
-  { temp: 91, label: "Humid",   icon: "🌤️" },
-  { temp: 75, label: "Breezy",  icon: "🌬️" },
-];
-
-function fmtAvail(avail: string): string {
-  const today = new Date();
-  const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  if (avail === "Today") return fmt(today);
-  if (avail === "Tomorrow") { const t = new Date(today); t.setDate(t.getDate() + 1); return fmt(t); }
-  return avail;
-}
-
 const TYPE_CHIP_LB: Record<string, { icon: React.ReactNode; label: string; color: string }> = {
   dry:      { label: "Dry",       color: "#facc15", icon: <DryIcon size={11} /> },
   reefer:   { label: "Reefer",    color: "#38bdf8", icon: <ReeferIcon size={11} /> },
@@ -128,535 +85,425 @@ const TYPE_ICON: Record<string, React.ReactNode> = {
   tank:     <TankIcon size={22} />,
 };
 
-function BookingDialog({ onClose }: { onClose: () => void }) {
+// Colours from the DrayGo driver app's Load Board.
+const C = {
+  bg:      "#0b0f19",
+  card:    "#141a28",
+  border:  "#262d3d",
+  inset:   "#0a0d15",
+  green:   "#34d33a",
+  yellow:  "#ffb300",
+  red:     "#ef4444",
+  blue:    "#1e9be8",
+  orange:  "#ff8a3d",
+  lime:    "#a3c93a",
+  text:    "#ffffff",
+  dim:     "rgba(255,255,255,0.55)",
+  faint:   "rgba(255,255,255,0.38)",
+};
+const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+
+function BookingDialog({ count, onClose }: { count: number; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: "rgba(4,12,38,0.75)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
+      style={{ background: "rgba(4,7,14,0.78)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
       onClick={onClose}>
       <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl"
-        style={{ background: "linear-gradient(160deg,rgba(255,255,255,0.10) 0%,rgba(255,255,255,0.04) 100%)", border: "1px solid rgba(255,255,255,0.14)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)" }}
+        style={{ background: C.card, border: `1px solid ${C.border}` }}
         onClick={e => e.stopPropagation()}>
-        <div className="px-6 pt-6 pb-5 flex items-start justify-between" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+        <div className="px-6 pt-6 pb-5 flex items-start justify-between" style={{ borderBottom: `1px solid ${C.border}` }}>
           <div>
-            <h2 className="display text-white text-[22px] font-bold leading-tight">Booking Info</h2>
+            <h2 className="text-white text-[22px] font-bold leading-tight">Booking Info</h2>
             <div className="flex items-center gap-1.5 mt-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse inline-block" />
-              <span className="text-[11px] text-white/50">247 loads available now</span>
+              <span className="w-2 h-2 rounded-full animate-pulse inline-block" style={{ background: C.green }} />
+              <span className="text-[12px]" style={{ color: C.dim }}>{count} {count === 1 ? "load" : "loads"} available now</span>
             </div>
           </div>
-          <button onClick={onClose} className="w-9 h-9 rounded-md flex items-center justify-center transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.18)" }}>
+          <button onClick={onClose} aria-label="Close" className="w-9 h-9 rounded-lg flex items-center justify-center transition hover:bg-white/10" style={{ border: `1px solid ${C.border}` }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
         </div>
         <div className="px-6 py-7 text-center">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(252,11,5,0.15)", border: "1px solid rgba(252,11,5,0.30)" }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(52,211,58,0.12)", border: "1px solid rgba(52,211,58,0.35)" }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
               <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
             </svg>
           </div>
-          <p className="text-white font-semibold text-[15px]">Want to book this load?</p>
-          <p className="text-white/45 text-[13px] mt-2 leading-relaxed">Sign in or create a free account to claim loads, view full details, and get paid in 48h.</p>
+          <p className="text-white font-semibold text-[16px]">Want to book this load?</p>
+          <p className="text-[13px] mt-2 leading-relaxed" style={{ color: C.dim }}>Sign in or create a free account to claim loads, view full details, and get paid in 48h.</p>
         </div>
-        <div style={{ height: "1px", background: "rgba(255,255,255,0.07)" }} />
-        <div className="px-6 py-5 flex gap-3">
-          <Link href="/login" className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-semibold text-white transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</Link>
-          <Link href="/register" className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold text-white transition hover:opacity-90" style={{ background: "#fc0b05" }}>Sign Up Free</Link>
+        <div className="px-6 pb-6 flex gap-3">
+          <Link href="/login" className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</Link>
+          <Link href="/register" className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:opacity-90" style={{ background: C.green, color: "#06200a" }}>Sign Up Free</Link>
         </div>
       </div>
     </div>
   );
 }
 
-function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load: typeof LOADS[0]; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
+function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load?: BoardLoad; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
   const [hovered, setHovered] = useState(false);
+  const cardStyle: React.CSSProperties = { background: C.card, border: `1px solid ${C.border}`, borderRadius: 16 };
 
-  if (refreshing) {
+  if (refreshing || !load) {
     return (
-      <div className="relative overflow-hidden" style={{
-        background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.10)",
-        borderRadius: "12px", minHeight: "290px", display: "flex", flexDirection: "column",
-      }}>
-        {/* shimmer sweep */}
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.07) 50%, transparent 80%)",
-          backgroundSize: "200% 100%", animation: "shimmerSweep 1.1s ease-in-out infinite",
-        }} />
-        {/* skeleton header */}
-        <div className="p-4 flex items-start gap-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-          <div style={{ width: 46, height: 64, borderRadius: 8, background: "rgba(255,255,255,0.08)" }} />
-          <div style={{ flex: 1, paddingTop: 2 }}>
-            <div style={{ height: 11, width: "55%", borderRadius: 4, background: "rgba(255,255,255,0.08)", marginBottom: 8 }} />
-            <div style={{ height: 9,  width: "35%", borderRadius: 4, background: "rgba(255,255,255,0.05)" }} />
-          </div>
-          <div style={{ width: 64, paddingTop: 2 }}>
-            <div style={{ height: 18, width: "100%", borderRadius: 4, background: "rgba(255,255,255,0.09)", marginBottom: 7 }} />
-            <div style={{ height: 8,  width: "65%",  borderRadius: 4, background: "rgba(255,255,255,0.05)", marginLeft: "auto" }} />
+      <div className="relative overflow-hidden flex flex-col" style={{ ...cardStyle, minHeight: 360 }}>
+        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%)", backgroundSize: "200% 100%", animation: "shimmerSweep 1.1s ease-in-out infinite" }} />
+        <div className="p-5 flex items-start gap-4">
+          <div style={{ width: 60, height: 66, borderRadius: 12, background: "rgba(255,255,255,0.06)" }} />
+          <div style={{ flex: 1, paddingTop: 4 }}>
+            <div style={{ height: 14, width: "50%", borderRadius: 4, background: "rgba(255,255,255,0.07)", marginBottom: 10 }} />
+            <div style={{ height: 10, width: "70%", borderRadius: 4, background: "rgba(255,255,255,0.05)" }} />
           </div>
         </div>
-        {/* center loading text */}
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 10, padding: "20px 16px" }}>
-          <div style={{ width: 26, height: 26, borderRadius: "50%", border: "2.5px solid rgba(255,255,255,0.10)", borderTopColor: "#fc0b05", animation: "spin 0.75s linear infinite" }} />
-          <span style={{ color: "rgba(255,255,255,0.42)", fontSize: 11, fontWeight: 700, letterSpacing: "0.10em", textTransform: "uppercase" }}>New Job Loading</span>
+        <div className="flex-1 flex flex-col items-center justify-center gap-3">
+          <div style={{ width: 26, height: 26, borderRadius: "50%", border: "2.5px solid rgba(255,255,255,0.10)", borderTopColor: C.green, animation: "spin 0.75s linear infinite" }} />
+          <span style={{ color: C.faint, fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", fontFamily: MONO }}>New job loading</span>
         </div>
-        {/* skeleton footer */}
-        <div style={{ padding: "0 16px 16px" }}>
-          <div style={{ height: 36, borderRadius: 8, background: "rgba(255,255,255,0.05)", marginBottom: 8 }} />
-          <div style={{ height: 3, borderRadius: 4, background: "rgba(255,255,255,0.05)" }} />
-        </div>
+        <div className="p-5"><div style={{ height: 60, borderRadius: 10, background: C.inset }} /></div>
       </div>
     );
   }
-  const isHot      = load.status === "hot";
-  const num        = String(idx + 1).padStart(2, "0");
-  const perMile    = (load.rate / load.miles).toFixed(2);
-  const icon       = TYPE_ICON[load.type] ?? TYPE_ICON.import;
-  const weather    = WEATHER_POOL[idx % WEATHER_POOL.length];
-  const viewCount  = 2 + (idx % 6);
+
+  const isHot   = load.status === "hot";
+  const num     = String(idx + 1).padStart(2, "0");
+  const chip    = TYPE_CHIP_LB[load.type];
+  const icon    = isHot ? <HotIcon size={22} /> : (TYPE_ICON[load.type] ?? TYPE_ICON.import);
 
   return (
-    <button onClick={onClick}
+    <div className="relative flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative text-left w-full transition-all duration-200 hover:-translate-y-1 hover:shadow-2xl overflow-hidden"
       style={{
-        background: hovered ? "rgba(255,255,255,0.13)" : "rgba(255,255,255,0.07)",
-        border: hovered ? "1px solid rgba(255,255,255,0.22)" : "1px solid rgba(255,255,255,0.10)",
-        borderRadius: "12px",
-        boxShadow: hovered ? "0 6px 20px rgba(0,0,0,0.35)" : "0 2px 8px rgba(0,0,0,0.2)",
-        transition: "all 0.18s ease",
+        ...cardStyle,
+        border: `1px solid ${hovered ? "rgba(52,211,58,0.45)" : C.border}`,
+        boxShadow: hovered ? "0 10px 30px rgba(0,0,0,0.45), 0 0 0 1px rgba(52,211,58,0.10)" : "0 2px 10px rgba(0,0,0,0.25)",
         animation: isNew ? "slideInNew 0.4s ease" : undefined,
       }}>
 
-      {/* Hover sign-in overlay — slides in from left */}
-      <div style={{
-        position: "absolute", inset: 0, borderRadius: "12px", zIndex: 10,
-        background: "rgba(255,255,255,0.07)",
-        border: "1px solid rgba(255,255,255,0.15)",
-        transform: hovered ? "translateX(0)" : "translateX(-100%)",
-        transition: "transform 0.32s cubic-bezier(0.23,1,0.32,1)",
-        display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-        gap: 12, padding: "20px 22px",
-      }}>
-        <div style={{ width: 44, height: 44, borderRadius: 12, background: "rgba(252,11,5,0.16)", border: "1px solid rgba(252,11,5,0.30)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fc0b05" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {/* Hover: sign-in panel slides in from the left */}
+      <div aria-hidden={!hovered}
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6"
+        style={{
+          background: "linear-gradient(160deg, #182235 0%, #121a29 100%)",
+          transform: hovered ? "translateX(0)" : "translateX(-100%)",
+          transition: "transform 0.32s cubic-bezier(0.23,1,0.32,1)",
+        }}>
+        <div className="flex items-center justify-center rounded-xl" style={{ width: 52, height: 52, background: "rgba(52,211,58,0.14)", border: "1px solid rgba(52,211,58,0.40)" }}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
         </div>
-        <div style={{ textAlign: "center" }}>
-          <p style={{ color: "#fff", fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Sign in to see details</p>
-          <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 11, lineHeight: 1.5 }}>Claim loads, view full route &amp; get paid in 48h</p>
+        <div className="text-center">
+          <p className="text-[17px] font-bold text-white">Sign in to see details</p>
+          <p className="text-[13px] mt-1" style={{ color: C.dim }}>Claim loads, view full route &amp; get paid in 48h</p>
         </div>
-        <div style={{ display: "flex", gap: 8, width: "100%", marginTop: 4 }}>
-          <a href="/login" onClick={e => e.stopPropagation()} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 0", borderRadius: 8, fontSize: 12, fontWeight: 600, color: "#fff", border: "1px solid rgba(255,255,255,0.22)", background: "transparent", textDecoration: "none" }}>Sign In</a>
-          <a href="/register" onClick={e => e.stopPropagation()} style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 0", borderRadius: 8, fontSize: 12, fontWeight: 700, color: "#fff", background: "#fc0b05", textDecoration: "none" }}>Sign Up</a>
+        <div className="flex gap-3 w-full mt-2" style={{ maxWidth: 340 }}>
+          <Link href="/login" tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</Link>
+          <Link href="/register" tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</Link>
         </div>
       </div>
 
-      {/* Card content — hidden when overlay is active */}
-      <div style={{ opacity: hovered ? 0 : 1, transition: "opacity 0.2s ease", pointerEvents: hovered ? "none" : "auto" }}>
+      {/* Card content, faded out while the sign-in panel is showing */}
+      <div className="flex flex-col flex-1" style={{ opacity: hovered ? 0 : 1, transition: "opacity 0.2s ease" }}>
 
-      {/* Header */}
-      <div className="p-4 flex items-start gap-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-        <div className="shrink-0 rounded-lg flex flex-col items-center justify-between px-2.5 py-2.5 gap-1" style={{ background: "rgba(252,11,5,0.12)", border: "1px solid rgba(252,11,5,0.20)", minWidth: "46px" }}>
-          <div className="flex items-center justify-center">{icon}</div>
-          <span className="display num text-[18px] font-extrabold leading-none text-white">{num}</span>
+      {/* Header: badge · id · price */}
+      <div className="p-5 pb-4 flex items-start gap-4">
+        <div className="shrink-0 flex flex-col items-center justify-center gap-1"
+          style={{ width: 60, height: 66, borderRadius: 12, background: isHot ? "rgba(239,68,68,0.16)" : "rgba(52,211,58,0.10)" }}>
+          {icon}
+          <span className="text-[20px] font-extrabold leading-none" style={{ color: isHot ? C.red : C.text }}>{num}</span>
         </div>
-        <div className="flex-1 min-w-0 pt-0.5">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <div className="text-[13px] font-bold text-white">{load.id}</div>
-            {TYPE_CHIP_LB[load.type] && (() => { const c = TYPE_CHIP_LB[load.type]; return (
-              <span className="inline-flex items-center gap-0.5 text-[9px] font-semibold px-1.5 py-0.5 shrink-0" style={{ borderRadius: 2, background: `${c.color}20`, color: c.color }}>{c.icon}{c.label}</span>
-            ); })()}
-            {isNew && <span className="text-[8px] font-bold px-1.5 py-0.5 shrink-0" style={{ borderRadius: 2, background: "rgba(74,222,128,0.20)", color: "#4ade80", letterSpacing: "0.08em" }}>NEW</span>}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="text-[18px] font-bold text-white truncate">{load.ref}</span>
+            {isNew && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{ background: "rgba(52,211,58,0.16)", color: C.green, letterSpacing: "0.08em", fontFamily: MONO }}>NEW</span>}
           </div>
-          <div className="text-[11px] mt-0.5 font-medium" style={{ color: "#fc0b05" }}>{load.mode}</div>
-          <div className="mt-1 flex items-center gap-1.5">
-            {isHot && (
-              <span className="text-[9px] font-bold px-1.5 py-0.5" style={{ borderRadius: 2, background: "rgba(252,11,5,0.18)", color: "#fc0b05" }}>🔥 HOT</span>
-            )}
-          </div>
+          <div className="text-[13px] mt-1 truncate" style={{ color: C.dim }}>{[load.mode, load.equipment].filter(Boolean).join(" · ")}</div>
+          {load.posted && (
+            <div className="text-[11px] mt-1.5" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.16em" }}>
+              POST · <span style={{ color: C.dim }}>{load.posted.toUpperCase()}</span>
+            </div>
+          )}
         </div>
-        <div className="shrink-0 pt-0.5 flex flex-col items-center gap-1.5">
-          <div style={{ position: "relative" }}>
-            <div style={{ filter: "blur(6px)", userSelect: "none", pointerEvents: "none" }}>
-              <div className="text-[18px] font-extrabold leading-none text-white">${load.rate.toLocaleString()}</div>
-              <div className="text-[9px] text-white/35 mt-1 uppercase tracking-wide">{perMile} per mile</div>
-            </div>
-            <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3 }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" fill={isHot ? "#fc0b05" : "#4ade80"}/><path d="M8 11V7a4 4 0 018 0v4" stroke={isHot ? "#fc0b05" : "#4ade80"} strokeWidth="2" strokeLinecap="round"/></svg>
-              <span style={{ fontSize: 10, color: isHot ? "#fc0b05" : "#4ade80", fontWeight: 800, whiteSpace: "nowrap", letterSpacing: "0.02em" }}>Price</span>
-            </div>
-          </div>
+        <div className="shrink-0 flex flex-col items-end gap-2.5">
+          <span className="text-[22px] font-extrabold text-white leading-none">{load.rate > 0 ? `$${load.rate.toLocaleString()}` : "—"}</span>
+          {chip && (
+            <span className="text-[10px] font-bold px-2.5 py-1 rounded" style={{ background: `${chip.color}1f`, color: chip.color, letterSpacing: "0.12em", fontFamily: MONO }}>
+              {chip.label.toUpperCase()}
+            </span>
+          )}
         </div>
       </div>
 
       {/* Route */}
-      <div className="px-4 pt-3 pb-2">
-        <div className="flex gap-2">
-          {/* Left: route */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-start gap-2.5">
-              <div className="shrink-0 mt-1"><div className="w-3 h-3 rounded-full" style={{ border: "2.5px solid #3b82f6", background: "#3b82f6" }} /></div>
-              <div className="min-w-0">
-                <div className="text-[13px] font-bold text-white truncate">{load.origin}</div>
-                <div className="text-[10px] text-white/40 mt-0.5">Pickup · {fmtAvail(load.avail)} · {load.pickupTime}</div>
-              </div>
-            </div>
-            <div style={{ marginLeft: "5px", height: "18px", borderLeft: "1.5px dashed rgba(255,255,255,0.22)" }} />
-            <div className="flex items-start gap-2.5">
-              <div className="shrink-0 mt-1"><div className="w-3 h-3 rounded-full" style={{ border: "2.5px solid #4ade80", background: "#4ade80" }} /></div>
-              <div className="min-w-0">
-                <div className="text-[13px] font-bold truncate" style={{ color: "#4ade80" }}>{load.dest}</div>
-                <div className="text-[10px] text-white/40 mt-0.5">Drop-off · {fmtAvail(load.avail)} · {load.dropoffTime}</div>
-              </div>
-            </div>
+      <div className="px-5 pb-4">
+        <div className="flex gap-3">
+          <div className="flex flex-col items-center pt-1" style={{ width: 14 }}>
+            <span style={{ width: 14, height: 14, borderRadius: "50%", background: C.blue, flexShrink: 0 }} />
+            <span style={{ width: 2, flex: 1, background: "rgba(255,255,255,0.18)", margin: "4px 0" }} />
+            <span style={{ width: 14, height: 14, borderRadius: "50%", border: `3px solid ${C.green}`, flexShrink: 0 }} />
           </div>
-          {/* Right: $/MI top, FSURC bottom */}
-          <div className="shrink-0 flex flex-col justify-between text-right">
-            <div>
-              <div className="text-[8px] uppercase tracking-[0.14em] text-white/30 font-semibold">$/MI</div>
-              <div className="text-[11px] font-bold text-white">${perMile}</div>
-            </div>
-            <div>
-              <div className="text-[8px] uppercase tracking-[0.14em] text-white/30 font-semibold">FSURC</div>
-              <div className="text-[11px] font-bold text-white">{load.fsc}</div>
-            </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-[14px] font-bold text-white truncate">{[load.terminal, load.origin].filter(Boolean).join(", ")}</div>
+            <div className="text-[12px] mt-0.5" style={{ color: C.dim }}>Pickup · {[load.pickupDate, load.pickupTime].filter(Boolean).join(" · ")}</div>
+            <div className="text-[12px] mt-4" style={{ color: C.dim }}>Dropoff · {[load.dropoffDate, load.dropoffTime].filter(Boolean).join(" · ")}</div>
+            <div className="text-[14px] font-bold text-white mt-0.5 truncate">{load.dest}</div>
           </div>
         </div>
       </div>
 
-      {/* Detail strip */}
-      <div className="px-4 pb-3 pt-2">
-        <div className="grid grid-cols-3 rounded-lg overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.10)", background: "rgba(255,255,255,0.04)" }}>
+      {/* Stats panel */}
+      <div className="px-5 pb-4">
+        <div className="grid grid-cols-3 rounded-lg py-3" style={{ background: C.inset }}>
           {[
-            { label: "DISTANCE", value: `${load.miles} MI` },
-            { label: "WEIGHT",   value: load.weight },
-            { label: "CONT TYPE",value: load.container },
+            { label: "DISTANCE", value: load.miles ? `${load.miles}Mi` : "—", color: C.blue },
+            { label: "WEIGHT",   value: load.weight.toLowerCase(), color: C.orange },
+            { label: "TYPE",     value: (chip?.label ?? load.type).toUpperCase(), color: C.lime },
           ].map((d, i) => (
-            <div key={d.label} className="px-2 py-2 text-center" style={{ borderRight: i < 2 ? "1px solid rgba(255,255,255,0.08)" : "none" }}>
-              <div className="text-[8px] uppercase tracking-[0.14em] text-white/30 font-semibold">{d.label}</div>
-              <div className="text-[11px] font-bold text-white mt-0.5">{d.value}</div>
+            <div key={d.label} className="text-center px-1" style={{ borderLeft: i ? "1.5px solid rgba(255,255,255,0.22)" : "none" }}>
+              <div className="text-[10px]" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.18em" }}>{d.label}</div>
+              <div className="text-[17px] font-bold mt-1" style={{ color: d.color, fontFamily: MONO }}>{d.value}</div>
             </div>
           ))}
         </div>
-        <div className="mt-2.5 h-[3px] rounded-full overflow-hidden" style={{ background: "rgba(255,255,255,0.07)" }}>
-          <div className="h-full rounded-full" style={{ background: isHot ? "#fc0b05" : "#4ade80", width: isHot ? "72%" : "38%" }} />
-        </div>
       </div>
 
-      {/* Footer — weather · avatars · CTA all in one row */}
-      <div className="px-3 pb-3 flex items-center gap-2">
-        {/* Weather */}
-        <div className="flex items-center gap-1 shrink-0">
-          <span style={{ fontSize: 16, lineHeight: 1 }}>{weather.icon}</span>
-          <span style={{ fontSize: 13, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{weather.temp}°</span>
-          <div className="flex flex-col" style={{ gap: 1 }}>
-            <span style={{ fontSize: 9, color: "rgba(255,255,255,0.40)", fontWeight: 500, lineHeight: 1 }}>{weather.label}</span>
-            <span style={{ fontSize: 8, color: "rgba(255,255,255,0.28)", fontWeight: 500, lineHeight: 1 }}>{load.origin.split(",")[0]}</span>
+      {/* Footer: status · actions */}
+      <div className="px-5 pb-5 mt-auto flex items-center gap-3">
+        <div className="flex-1 min-w-0">
+          <div className="text-[14px] font-bold text-white truncate">{load.statusLabel || "Available"}</div>
+          <div className="text-[11px] mt-1 truncate" style={{ color: C.faint }}>
+            {isHot ? "Driver Express" : "Port board"}
           </div>
         </div>
-        {/* Divider */}
-        <span style={{ width: 1, height: 16, background: "rgba(255,255,255,0.12)", flexShrink: 0 }} />
-        {/* Avatars + viewing */}
-        <div className="flex items-center gap-1.5 flex-1">
-          <div className="flex">
-            {([["#3b82f6","MK"],["#10b981","JR"],["#f59e0b","AL"]] as [string,string][]).slice(0, 2).map(([bg, initials], i) => (
-              <div key={i} style={{ width: 22, height: 22, borderRadius: "50%", background: bg, border: "1.5px solid rgba(8,25,43,0.85)", marginLeft: i === 0 ? 0 : -7, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 800, color: "#fff", letterSpacing: "0.02em" }}>
-                {initials}
-              </div>
-            ))}
-            <div style={{ width: 22, height: 22, borderRadius: "50%", background: "rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.70)", fontSize: 8, border: "1.5px solid rgba(8,25,43,0.85)", marginLeft: -7, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700 }}>
-              +{viewCount}
-            </div>
-          </div>
-          <span style={{ fontSize: 12, color: "rgba(255,255,255,0.45)", fontWeight: 600 }}>viewing</span>
-        </div>
-        {/* CTA */}
-        <button
-          className="shrink-0 text-[11px] font-bold text-white px-3 py-1.5 transition hover:opacity-90"
-          style={{ borderRadius: 6, background: "#fc0b05", fontSize: 13, padding: "8px 16px" }}
-          onClick={e => { e.stopPropagation(); onClick(); }}>
-          Get Job
+        <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-lg transition hover:bg-white/5"
+          style={{ background: C.inset, padding: "11px 18px", letterSpacing: "0.12em" }}>
+          Details
+        </button>
+        <button onClick={onClick} className="shrink-0 text-[13px] font-bold rounded-lg transition hover:brightness-110"
+          style={{ background: C.green, color: "#06200a", padding: "11px 22px", letterSpacing: "0.16em" }}>
+          ACCEPT
         </button>
       </div>
+      </div>{/* end card content */}
+    </div>
+  );
+}
 
-      </div>{/* end card content wrapper */}
+function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button onClick={onClick}
+      className="inline-flex items-center gap-2 shrink-0 text-[14px] font-semibold rounded-xl transition-all"
+      style={{
+        padding: "10px 18px",
+        background: active ? C.yellow : C.card,
+        color: active ? "#111" : C.dim,
+        border: `1px solid ${active ? C.yellow : C.border}`,
+      }}>
+      {children}
     </button>
   );
 }
 
 export default function LoadBoardPage() {
   const [showDialog, setShowDialog] = useState(false);
-  const [activeMode, setActiveMode] = useState("all");
-  const [activeType, setActiveType] = useState("all");
+  const [activeTab, setActiveTab]   = useState<BoardTab>("all");
   const [viewMode, setViewMode]     = useState<"list" | "map">("list");
-  const [hideList, setHideList]     = useState(false);
-  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [liveLoads, setLiveLoads]   = useState<typeof LOADS>(() => LOADS.slice(0, 8));
-  const [newIds, setNewIds]         = useState<Set<string>>(new Set(LOADS.slice(0, 3).map(l => l.id)));
-  const [showSkeleton, setShowSkeleton] = useState(false);
-  const poolIdxRef = useRef(0);
+  // null = every date; clicking the active date clears it.
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [loads, setLoads]           = useState<BoardLoad[]>([]);
+  const [total, setTotal]           = useState<number | null>(null);
+  const [cursor, setCursor]         = useState<string | null>(null);
+  const [loading, setLoading]       = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError]           = useState<string | null>(null);
+  const [newIds, setNewIds]         = useState<Set<string>>(new Set());
+  const knownIdsRef = useRef<Set<string>>(new Set());
 
   const dates = useMemo(() => {
     const today = new Date();
-    const todayKey = today.toISOString().slice(0, 10);
-    return Array.from({ length: 21 }, (_, i) => {
+    const localKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const todayKey = localKey(today);
+    return Array.from({ length: 14 }, (_, i) => {
       const d = new Date(today);
-      d.setDate(today.getDate() + i - 6);
-      const key = d.toISOString().slice(0, 10);
-      return { key, day: d.toLocaleDateString("en-US", { weekday: "short" }), date: d.getDate(), isToday: key === todayKey };
+      d.setDate(today.getDate() + i - 1);
+      const key = localKey(d);
+      return { key, day: d.toLocaleDateString("en-US", { weekday: "short" }), date: d.getDate(), past: key < todayKey };
     });
   }, []);
 
+  // First page on load / filter change, then refresh it every POLL_MS; loads not seen before get a NEW badge.
   useEffect(() => {
-    const timer = setInterval(() => {
-      const next = LIVE_POOL[poolIdxRef.current % LIVE_POOL.length];
-      poolIdxRef.current += 1;
-      setShowSkeleton(true);
-      setTimeout(() => {
-        setShowSkeleton(false);
-        setLiveLoads(prev => {
-          const without = prev.filter(l => l.id !== next.id);
-          return [next, ...without].slice(0, 8);
-        });
-        setNewIds(prev => new Set([...prev, next.id]));
-        setTimeout(() => {
-          setNewIds(prev => { const s = new Set(prev); s.delete(next.id); return s; });
-        }, 4000);
-      }, 500);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, []);
+    const ctrl = new AbortController();
+    let first = true;
+    knownIdsRef.current = new Set();
+    setLoading(true);
+    setLoads([]);
+    setNewIds(new Set());
 
-  const filtered = liveLoads.filter(l => {
-    const modeOk = activeMode === "all"
-      || (activeMode === "drayage"   && l.mode === "Drayage")
-      || (activeMode === "pp"        && l.mode === "Port→Port")
-      || (activeMode === "intermodal"&& l.mode === "Intermodal");
-    const typeOk = activeType === "all" || l.type === activeType;
-    return modeOk && typeOk;
-  });
+    const load = () =>
+      fetchBoardJobs({ jobTab: activeTab, pickupDate: selectedDate ?? undefined }, ctrl.signal)
+        .then(page => {
+          const next = page.data.map(toBoardLoad);
+          if (!first) {
+            const fresh = next.filter(l => !knownIdsRef.current.has(l.id)).map(l => l.id);
+            if (fresh.length) {
+              setNewIds(prev => new Set([...prev, ...fresh]));
+              setTimeout(() => setNewIds(prev => { const s = new Set(prev); fresh.forEach(id => s.delete(id)); return s; }), 4000);
+            }
+          }
+          next.forEach(l => knownIdsRef.current.add(l.id));
+          first = false;
+          setLoads(next);
+          setCursor(page.hasMore ? page.nextCursor : null);
+          if (page.total != null) setTotal(page.total);
+          setError(null);
+        })
+        .catch(err => {
+          if (!ctrl.signal.aborted) setError(err instanceof Error ? err.message : "Could not load the board");
+        })
+        .finally(() => { if (!ctrl.signal.aborted) setLoading(false); });
+
+    load();
+    const timer = setInterval(load, POLL_MS);
+    return () => { ctrl.abort(); clearInterval(timer); };
+  }, [activeTab, selectedDate]);
+
+  const loadMore = () => {
+    if (!cursor || loadingMore) return;
+    setLoadingMore(true);
+    fetchBoardJobs({ jobTab: activeTab, pickupDate: selectedDate ?? undefined, cursor })
+      .then(page => {
+        const more = page.data.map(toBoardLoad);
+        more.forEach(l => knownIdsRef.current.add(l.id));
+        setLoads(prev => [...prev, ...more.filter(l => !prev.some(p => p.id === l.id))]);
+        setCursor(page.hasMore ? page.nextCursor : null);
+      })
+      .catch(err => setError(err instanceof Error ? err.message : "Could not load more loads"))
+      .finally(() => setLoadingMore(false));
+  };
+
+  const count = total ?? loads.length;
 
   return (
-    <div style={{ position: "relative", background: "#08192b", overflow: "hidden" }}>
+    <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
       <style>{`
-        @keyframes shimmerSweep {
-          0%   { background-position: 200% 0; }
-          100% { background-position: -200% 0; }
-        }
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to   { transform: rotate(360deg); }
-        }
+        @keyframes shimmerSweep { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes slideInNew {
           0%   { opacity: 0; transform: translateY(-14px) scale(0.97); }
           60%  { opacity: 1; transform: translateY(3px) scale(1.01); }
           100% { opacity: 1; transform: translateY(0) scale(1); }
         }
       `}</style>
-      {/* Full-page background video */}
-      <video
-        autoPlay muted loop playsInline
-        style={{
-          position: "fixed", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", opacity: 0.45, zIndex: 0, pointerEvents: "none",
-        }}
-        src="/load-board-bg.mp4"
-      />
-      <div style={{ position: "fixed", inset: 0, background: "rgba(8,25,43,0.60)", zIndex: 1, pointerEvents: "none" }} />
-      <div style={{ position: "relative", zIndex: 2 }}>
       <Nav />
-      {showDialog && <BookingDialog onClose={() => setShowDialog(false)} />}
+      {showDialog && <BookingDialog count={count} onClose={() => setShowDialog(false)} />}
 
-      <section className="min-h-screen py-8">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="rounded-2xl overflow-hidden" style={{
-            background: "rgba(255,255,255,0.08)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            border: "1px solid rgba(252,11,5,0.30)",
-            boxShadow: "0 25px 50px rgba(0,0,0,0.5)",
-            borderTop: "1px solid rgba(255,255,255,0.13)",
-          }}>
+      <section className="py-10">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
 
-            {/* Glass header */}
-            <div className="px-6 pt-5 pb-4 flex items-center justify-between" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-              <div>
-                <div className="display text-white text-[22px] font-bold leading-tight">Draygo AI Loadboard</div>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse inline-block" />
-                  <span className="text-[11px] font-bold" style={{ color: "#4ade80", letterSpacing: "0.06em" }}>LIVE</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="flex overflow-hidden" style={{ border: "1px solid rgba(255,255,255,0.15)", borderRadius: 8 }}>
-                  {(["map", "list"] as const).map((mode, i) => (
-                    <button key={mode} onClick={() => setViewMode(mode)}
-                      className="flex items-center gap-1.5 text-[11px] font-bold transition"
-                      style={{
-                        padding: "6px 14px",
-                        background: viewMode === mode ? "#fc0b05" : "transparent",
-                        color: viewMode === mode ? "white" : "rgba(255,255,255,0.45)",
-                        borderRight: i === 0 ? "1px solid rgba(255,255,255,0.15)" : "none",
-                      }}>
-                      {mode === "map"
-                        ? <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-                        : <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                      }
-                      {mode === "map" ? "Map" : "List"}
-                    </button>
-                  ))}
-                </div>
-              </div>
+          {/* Title + view toggle */}
+          <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
+            <div>
+              <h1 className="text-[32px] font-bold text-white leading-tight">Load Board</h1>
+              <p className="text-[16px] mt-1" style={{ color: C.dim }}>{loading ? "Loading loads…" : `${count} ${count === 1 ? "load" : "loads"} available`}</p>
             </div>
-
-            {/* Date strip */}
-            <div className="px-4 pt-3 pb-2 hide-scrollbar" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)", overflowX: "auto" }}>
-              <div className="flex gap-1.5" style={{ width: "100%" }}>
-                {dates.map(d => {
-                  const active = selectedDate === d.key;
-                  return (
-                    <button
-                      key={d.key}
-                      onClick={() => setSelectedDate(d.key)}
-                      className="flex flex-col items-center justify-center transition-all"
-                      style={{
-                        flex: 1,
-                        minWidth: 40,
-                        height: 56,
-                        borderRadius: 4,
-                        background: active
-                          ? "rgba(252,11,5,0.60)"
-                          : "rgba(255,255,255,0.07)",
-                        border: active
-                          ? "1px solid rgba(252,100,100,0.40)"
-                          : "1px solid rgba(255,255,255,0.12)",
-                        backdropFilter: "blur(14px)",
-                        WebkitBackdropFilter: "blur(14px)",
-                        boxShadow: active
-                          ? "0 2px 14px rgba(252,11,5,0.30), inset 0 1px 0 rgba(255,255,255,0.15)"
-                          : "inset 0 1px 0 rgba(255,255,255,0.08)",
-                      }}
-                    >
-                      <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: active ? "rgba(255,255,255,0.80)" : "rgba(255,255,255,0.38)", lineHeight: 1 }}>{d.day}</span>
-                      <span style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.2, color: active ? "#fff" : "rgba(255,255,255,0.70)" }}>{d.date}</span>
-                      <span style={{ width: 22, height: 3, borderRadius: 2, background: active ? "#ffffff" : "#fc0b05", marginTop: 4 }} />
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Pill filter bar */}
-            <div className="px-4 py-3 flex items-center gap-2 flex-wrap" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-              {/* Mode pills */}
-              {[
-                { key: "all",         label: "All Modes",  icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> },
-                { key: "drayage",     label: "Drayage",    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> },
-                { key: "intermodal",  label: "Intermodal", icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> },
-                { key: "pp",          label: "Port→Port",  icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg> },
-              ].map(t => (
-                <button key={t.key} onClick={() => setActiveMode(t.key)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold rounded-md transition-all"
-                  style={{
-                    background: activeMode === t.key
-                      ? "rgba(59,130,246,0.75)"
-                      : "rgba(255,255,255,0.08)",
-                    color: activeMode === t.key ? "#fff" : "rgba(255,255,255,0.60)",
-                    border: activeMode === t.key
-                      ? "1px solid rgba(147,197,253,0.40)"
-                      : "1px solid rgba(255,255,255,0.14)",
-                    backdropFilter: "blur(12px)",
-                    WebkitBackdropFilter: "blur(12px)",
-                    boxShadow: activeMode === t.key ? "0 2px 12px rgba(59,130,246,0.20)" : "inset 0 1px 0 rgba(255,255,255,0.08)",
-                  }}>
-                  {t.icon}{t.label}
+            <div className="flex rounded-xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
+              {(["list", "map"] as const).map(mode => (
+                <button key={mode} onClick={() => setViewMode(mode)}
+                  className="flex items-center gap-2 text-[13px] font-bold transition"
+                  style={{ padding: "9px 18px", background: viewMode === mode ? C.green : "transparent", color: viewMode === mode ? "#06200a" : C.dim }}>
+                  {mode === "map"
+                    ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                    : <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>}
+                  {mode === "map" ? "Map" : "List"}
                 </button>
               ))}
+            </div>
+          </div>
 
-              <div style={{ width: 1, height: 26, background: "rgba(255,255,255,0.13)", margin: "0 2px", flexShrink: 0 }} />
-
-              {/* Type pills */}
-              {[
-                { key: "all",      label: "All Types",    icon: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> },
-                { key: "dry",      label: "Dry",          icon: <DryIcon size={14} /> },
-                { key: "reefer",   label: "Reefer",       icon: <ReeferIcon size={14} /> },
-                { key: "hot_load", label: "Hot Load",     icon: <span style={{ fontSize: 13, lineHeight: 1 }}>🔥</span> },
-                { key: "urgent",   label: "Urgent Load",  icon: <UrgentIcon size={14} /> },
-                { key: "hazmat",   label: "Hazmat",       icon: <HazmatIcon size={14} /> },
-                { key: "flat",     label: "Flat Rack",    icon: <FlatRackIcon size={14} /> },
-                { key: "tank",     label: "Tank",         icon: <TankIcon size={14} /> },
-              ].map(t => (
-                <button key={t.key} onClick={() => setActiveType(t.key)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold rounded-md transition-all"
-                  style={{
-                    background: activeType === t.key
-                      ? "rgba(252,11,5,0.75)"
-                      : "rgba(255,255,255,0.08)",
-                    color: activeType === t.key ? "#fff" : "rgba(255,255,255,0.60)",
-                    border: activeType === t.key
-                      ? "1px solid rgba(252,100,100,0.40)"
-                      : "1px solid rgba(255,255,255,0.14)",
-                    backdropFilter: "blur(12px)",
-                    WebkitBackdropFilter: "blur(12px)",
-                    boxShadow: activeType === t.key ? "0 2px 12px rgba(252,11,5,0.20)" : "inset 0 1px 0 rgba(255,255,255,0.08)",
-                  }}>
-                  {t.icon}{t.label}
+          {/* Date strip */}
+          <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 mb-5">
+            {dates.map(d => {
+              const active = selectedDate === d.key;
+              return (
+                <button key={d.key} onClick={() => setSelectedDate(active ? null : d.key)}
+                  className="shrink-0 flex flex-col items-center justify-center rounded-2xl transition-all"
+                  style={{ width: 76, height: 92, background: active ? C.green : C.card, border: `1px solid ${active ? C.green : C.border}` }}>
+                  <span className="text-[14px]" style={{ color: active ? "#0b3d10" : C.dim }}>{d.day}</span>
+                  <span className="text-[20px] font-bold leading-tight" style={{ color: active ? "#06200a" : C.text }}>{d.date}</span>
+                  <span className="mt-1.5 rounded-full" style={{ width: 7, height: 7, background: active ? "#06200a" : d.past ? C.red : C.green }} />
                 </button>
+              );
+            })}
+          </div>
+
+          {/* Filters */}
+          {/* Filters (the API's load-board tabs) */}
+          <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 mb-6">
+            {([
+              { key: "all",          label: "All Loads",  icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg> },
+              { key: "import",       label: "Import",     icon: <ImportIcon size={16} /> },
+              { key: "export",       label: "Export",     icon: <ExportIcon size={16} /> },
+              { key: "refrigerated", label: "Reefer",     icon: <ReeferIcon size={16} /> },
+              { key: "flat_rack",    label: "Flat Rack",  icon: <FlatRackIcon size={16} /> },
+              { key: "hot_load",     label: "Hot Load",   icon: <HotIcon size={16} /> },
+              { key: "urgent_load",  label: "Urgent",     icon: <UrgentIcon size={16} /> },
+              { key: "hazmat",       label: "Hazmat",     icon: <HazmatIcon size={16} /> },
+            ] as { key: BoardTab; label: string; icon: React.ReactNode }[]).map(t => (
+              <Pill key={t.key} active={activeTab === t.key} onClick={() => setActiveTab(t.key)}>{t.icon}{t.label}</Pill>
+            ))}
+          </div>
+
+          {error && (
+            <div className="rounded-xl px-4 py-3 mb-5 text-[13px]" style={{ background: "rgba(239,68,68,0.10)", border: "1px solid rgba(239,68,68,0.35)", color: "#fca5a5" }}>
+              Couldn&apos;t reach the load board ({error}). Retrying automatically.
+            </div>
+          )}
+
+          {/* Map or cards */}
+          {viewMode === "map" ? (
+            <div className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
+              <LoadMapView loads={loads} live onMarkerClick={() => setShowDialog(true)} />
+            </div>
+          ) : loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {Array.from({ length: 6 }, (_, i) => <LoadCard key={`skeleton-${i}`} idx={i} onClick={() => {}} refreshing />)}
+            </div>
+          ) : loads.length === 0 ? (
+            <div className="rounded-2xl py-16 text-center" style={{ background: C.card, border: `1px solid ${C.border}`, color: C.dim }}>
+              No loads match these filters right now.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {loads.map((load, idx) => (
+                <LoadCard key={load.id} load={load} idx={idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
               ))}
+            </div>
+          )}
 
-              {/* Hide List */}
-              <button onClick={() => setHideList(h => !h)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-semibold rounded-md transition-all ml-auto"
-                style={{
-                  background: "rgba(255,255,255,0.08)",
-                  color: "rgba(255,255,255,0.60)",
-                  border: "1px solid rgba(255,255,255,0.14)",
-                  backdropFilter: "blur(12px)",
-                  WebkitBackdropFilter: "blur(12px)",
-                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08)",
-                }}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-                {hideList ? "Show List" : "Hide List"}
+          {viewMode === "list" && cursor && !loading && (
+            <div className="flex justify-center mt-6">
+              <button onClick={loadMore} disabled={loadingMore}
+                className="text-[13px] font-bold rounded-lg transition hover:bg-white/5 disabled:opacity-60"
+                style={{ padding: "11px 22px", border: `1px solid ${C.border}`, background: C.card, color: C.text }}>
+                {loadingMore ? "Loading…" : "Load more"}
               </button>
             </div>
+          )}
 
-            {/* Content: map or card grid */}
-            {!hideList && (
-              <div className="px-6 pb-6 pt-4">
-                {viewMode === "map" ? (
-                  <LoadMapView loads={filtered} onMarkerClick={() => setShowDialog(true)} />
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {showSkeleton && (
-                      <LoadCard key="__skeleton__" load={LOADS[0]} idx={0} onClick={() => {}} refreshing={true} />
-                    )}
-                    {filtered.slice(0, showSkeleton ? 7 : 8).map((load, idx) => (
-                      <LoadCard key={load.id} load={load} idx={showSkeleton ? idx + 1 : idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Footer bar */}
-            <div className="px-6 py-4 flex items-center justify-between" style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
-              <span className="text-[12px] text-white/30">{filtered.length} loads · live feed</span>
-              <button onClick={() => setShowDialog(true)} className="text-[12px] font-semibold transition hover:opacity-80" style={{ color: "#fc0b05" }}>
-                + Post a Load
-              </button>
-            </div>
-
+          <div className="flex items-center justify-between mt-6 text-[13px]">
+            <span style={{ color: C.faint }}>Showing {loads.length} of {count} loads · live feed</span>
+            <button onClick={() => setShowDialog(true)} className="font-bold transition hover:opacity-80" style={{ color: C.green }}>+ Post a Load</button>
           </div>
         </div>
       </section>
 
       <Footer />
-      </div>{/* end zIndex wrapper */}
     </div>
   );
 }

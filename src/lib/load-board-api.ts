@@ -1,0 +1,130 @@
+// Public DrayGo load board: GET /jobs without a token returns the board view
+// (open approved loads, redacted: no contacts, references or drop-off street address).
+export const DRAYGO_API_URL = (process.env.NEXT_PUBLIC_DRAYGO_API_URL || "https://api.draygo.io/api/v1").replace(/\/+$/, "");
+
+// Shape of one item in GET /jobs (board view), see JobBoardViewDto in the API.
+export type BoardJob = {
+  id: string;
+  status: { value: string; label: string; color: string };
+  jobStatus: string;
+  jobType: string;
+  loadType: string;
+  tripType: string;
+  postType: string | null;
+  pickupDate: string | null;
+  pickupTime: string | null;
+  pickupState: string | null;
+  pickupAddress: string | null;
+  dropoffDate: string | null;
+  dropoffTime: string | null;
+  dropoffCity: string | null;
+  dropoffState: string | null;
+  grossWeight: number | null;
+  urgentStatus: string | null;
+  hazmatUnNumber: string | null;
+  isOverweight: boolean;
+  distance: string;
+  finalEstimatedPriceBoard: string;
+  stimatedDriverPay: string;
+  originCoords: { lat: number; lng: number } | null;
+  destinationCoords: { lat: number; lng: number } | null;
+  createdAt: string | null;
+};
+
+type BoardPage = { data: BoardJob[]; nextCursor: string | null; hasMore: boolean; total: number | null };
+
+// API load-board tabs (jobTab query param).
+export type BoardTab = "all" | "import" | "export" | "refrigerated" | "flat_rack" | "hot_load" | "urgent_load" | "hazmat";
+
+export type BoardQuery = { jobTab?: BoardTab; pickupDate?: string; cursor?: string; limit?: number };
+
+export async function fetchBoardJobs(query: BoardQuery, signal?: AbortSignal): Promise<BoardPage> {
+  const params = new URLSearchParams({ scope: "board", sortBy: "createdAt", sortOrder: "desc", limit: String(query.limit ?? 50) });
+  if (query.jobTab && query.jobTab !== "all") params.set("jobTab", query.jobTab);
+  if (query.pickupDate) params.set("pickupDate", query.pickupDate);
+  if (query.cursor) params.set("cursor", query.cursor);
+
+  const res = await fetch(`${DRAYGO_API_URL}/jobs?${params}`, { signal, headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`Load board request failed (${res.status})`);
+  const json = (await res.json()) as { data?: BoardPage };
+  return json.data ?? { data: [], nextCursor: null, hasMore: false, total: 0 };
+}
+
+// What a load card and the map need.
+export type BoardLoad = {
+  id: string;
+  ref: string;
+  mode: string;
+  equipment: string;
+  origin: string;
+  terminal: string;
+  dest: string;
+  miles: number;
+  weight: string;
+  rate: number;
+  type: string;
+  status: "hot" | "available";
+  statusLabel: string;
+  pickupDate: string;
+  pickupTime: string;
+  dropoffDate: string;
+  dropoffTime: string;
+  posted: string;
+  coords: [number, number] | null;
+};
+
+const titleCase = (s: string) => s.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+function loadCategory(job: BoardJob): string {
+  if (job.hazmatUnNumber || job.urgentStatus?.startsWith("danger")) return "hazmat";
+  if (job.jobStatus === "reef" || job.urgentStatus === "snow") return "reefer";
+  if (job.jobStatus === "flat_rack") return "flat";
+  if (job.jobStatus === "tank") return "tank";
+  return "dry";
+}
+
+function shortDate(iso: string | null): string {
+  if (!iso) return "TBD";
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? "TBD" : d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+function postedAgo(iso: string | null): string {
+  if (!iso) return "";
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (mins < 60) return `${mins}m ago`;
+  if (mins < 60 * 24) return `${Math.round(mins / 60)}h ago`;
+  return `${Math.round(mins / (60 * 24))}d ago`;
+}
+
+export function toBoardLoad(job: BoardJob): BoardLoad {
+  const driverPay = Number.parseFloat(job.stimatedDriverPay);
+  const boardPrice = Number.parseFloat(job.finalEstimatedPriceBoard);
+  const rate = driverPay > 0 ? driverPay : boardPrice > 0 ? boardPrice : 0;
+  const miles = Math.round(Number.parseFloat(job.distance) || 0);
+  const weight = job.grossWeight ? `${Math.round(job.grossWeight / 1000)}K` : "—";
+  const dest = [job.dropoffCity, job.dropoffState].filter(Boolean).join(", ") || "—";
+  const terminal = job.pickupAddress?.split(",")[0]?.trim() || "Pickup";
+
+  return {
+    id: job.id,
+    ref: `#${job.id}`,
+    mode: titleCase(job.jobType || "drayage"),
+    equipment: titleCase(job.loadType || ""),
+    origin: job.pickupState || "",
+    terminal,
+    dest,
+    miles,
+    weight,
+    rate,
+    type: loadCategory(job),
+    status: job.postType === "post_express" ? "hot" : "available",
+    statusLabel: job.status?.label ?? "",
+    pickupDate: shortDate(job.pickupDate),
+    pickupTime: job.pickupTime || "",
+    dropoffDate: shortDate(job.dropoffDate ?? job.pickupDate),
+    dropoffTime: job.dropoffTime || "",
+    posted: postedAgo(job.createdAt),
+    coords: job.originCoords ? [job.originCoords.lat, job.originCoords.lng] : null,
+  };
+}
