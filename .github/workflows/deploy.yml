@@ -5,11 +5,19 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One deploy at a time; a newer push waits instead of syncing over a running one.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    name: Deploy to Production
+    name: Deploy to draygo.net
     runs-on: ubuntu-latest
     environment: production
+    env:
+      # nginx (sites-enabled/portboard) serves this folder for draygo.net and aliases /_assets/.
+      DEPLOY_PATH: /var/www/draygo-public
     steps:
       - uses: actions/checkout@v4
 
@@ -22,53 +30,49 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build application
-        run: npm run build
-        env:
-          NODE_ENV: production
-
       - name: Run linter
         run: npm run lint
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Login to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-        if: github.event_name == 'push'
-
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: ${{ github.event_name == 'push' && secrets.DOCKER_USERNAME != '' }}
-          tags: |
-            ${{ secrets.DOCKER_USERNAME }}/draygo-frontend:latest
-            ${{ secrets.DOCKER_USERNAME }}/draygo-frontend:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-        if: github.event_name == 'push' && secrets.DOCKER_USERNAME != ''
-
-      - name: Create GitHub Release
-        uses: actions/create-release@v1
+      # Static export to out/. Chunks are referenced under /_assets/_next so they don't collide
+      # with the Laravel app on the same domain.
+      - name: Build static site
+        run: npm run build
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: v${{ github.run_number }}
-          release_name: Release v${{ github.run_number }}
-          body: |
-            Automated release for commit ${{ github.sha }}
-          draft: false
-          prerelease: false
+          NODE_ENV: production
+          ASSET_PREFIX: /_assets
 
-      # Add your deployment steps here
-      # Example for Vercel:
-      # - name: Deploy to Vercel
-      #   uses: vercel/action@master
-      #   with:
-      #     vercel-token: ${{ secrets.VERCEL_TOKEN }}
-      #     vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-      #     vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          cat >> ~/.ssh/config <<EOF
+          Host deploy
+            HostName ${{ secrets.SSH_HOST }}
+            User ${{ secrets.SSH_USER }}
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+
+      # No --delete: old hashed chunks stay for visitors on cached pages, and server-only files
+      # in the folder (.htaccess, send-contact.php, verification files) are left alone.
+      - name: Upload assets
+        run: rsync -az --checksum out/_next/ "deploy:$DEPLOY_PATH/_assets/_next/"
+
+      - name: Upload pages
+        run: rsync -az --checksum --exclude '_next/' out/ "deploy:$DEPLOY_PATH/"
+
+      - name: Smoke test
+        run: |
+          for path in / /pricing/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://draygo.net$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
