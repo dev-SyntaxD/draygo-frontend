@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Carrier", href: "/carriers" },
   { label: "Broker", href: "/broker" },
   { label: "How it Works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact", highlight: true },
 ];

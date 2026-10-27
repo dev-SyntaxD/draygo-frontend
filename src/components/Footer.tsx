@@ -26,7 +26,7 @@ const FOOTER_LINKS = [
         title: "Company",
         links: [
             { label: "How it works", href: "/#how" },
-            { label: "Pricing", href: "/#pricing" },
+            { label: "Pricing", href: "/pricing" },
         ],
     },
 ];
