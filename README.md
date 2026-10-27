@@ -51,7 +51,7 @@ yarn dev
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
+Open [http://localhost:3021](http://localhost:3021) in your browser to see the application. The port comes from `PORT` in `.env` / `.env.local` (default 3021).
 
 The app will automatically reload when you edit files.
 

@@ -8,7 +8,7 @@ help:
 	@echo "  make install          Install dependencies"
 	@echo ""
 	@echo "Development:"
-	@echo "  make dev              Start development server (http://localhost:3000)"
+	@echo "  make dev              Start development server (http://localhost:3021, or PORT from .env)"
 	@echo "  make lint             Run ESLint"
 	@echo "  make type-check       Run TypeScript type checking"
 	@echo ""
