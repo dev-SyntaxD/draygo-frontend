@@ -206,7 +206,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             <div className="px-5 py-4 space-y-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
               {(() => {
-                const ext = load as Record<string, string>;
+                const ext = load;
                 return ([
                   { label: "Ref #",      value: ext.ref },
                   { label: "Commodity",  value: ext.commodity },
@@ -231,9 +231,9 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
                   </div>
                 ));
               })()}
-              {(load as Record<string, string>).note ? (
+              {load.note ? (
                 <div className="mt-2 px-3 py-2 rounded-lg text-[11px] text-white/50 italic" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                  📋 {(load as Record<string, string>).note}
+                  📋 {load.note}
                 </div>
               ) : null}
             </div>
