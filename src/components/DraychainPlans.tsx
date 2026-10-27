@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { getLoginUrl } from "@/lib/site";
+import { asset, getLoginUrl } from "@/lib/site";
 
 // Shapes match Draychain's GET /catalog/packages (public, no platform key needed).
 type Plan = {
@@ -104,13 +104,14 @@ export default function DraychainPlans() {
       `}</style>
       <div style={{ maxWidth: 1400, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
+          <img src={asset("/logo-draychain.png")} alt="DrayChain" style={{ height: 96, width: "auto", margin: "0 auto 20px", display: "block" }} />
+          <h2 style={{ fontSize: "clamp(32px,4vw,52px)", fontWeight: 900, color: "#fff", lineHeight: 1.05, margin: "0 0 14px" }}>
+            Pricing
+          </h2>
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[11px] font-semibold mb-5 rounded" style={{ background: "rgba(252,11,5,0.12)", border: "1px solid rgba(252,11,5,0.4)", color: "#fff" }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: ACCENT, display: "inline-block" }} />
             Powered by DrayChain
           </div>
-          <h2 style={{ fontSize: "clamp(32px,4vw,52px)", fontWeight: 900, color: "#fff", lineHeight: 1.05, margin: "0 0 16px" }}>
-            DrayChain credits for your company.
-          </h2>
           <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>
             Connect your company&apos;s DrayChain organization once, then buy credits for tolls, permits and verified documents. Every shipper, carrier and broker on your team draws from the same balance.
           </p>
