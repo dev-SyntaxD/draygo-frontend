@@ -37,11 +37,16 @@ Runs on push to `main` branch and manual trigger (`workflow_dispatch`).
 
 #### Jobs:
 
-**Deploy**
-- Builds and tests the application
-- Builds and optionally pushes Docker image to Docker Hub
-- Creates GitHub Release automatically
-- Includes hooks for Vercel deployment (commented out)
+**Deploy to draygo.net**
+- Lints and builds the static export (`out/`) with `ASSET_PREFIX=/_assets`
+- Syncs over SSH (rsync) to `ubuntu@52.22.105.176:/var/www/draygo-public`, which nginx
+  (`sites-enabled/portboard`) serves for draygo.net:
+  - `out/_next/` → `/var/www/draygo-public/_assets/_next/`
+  - everything else in `out/` → `/var/www/draygo-public/`
+- Never deletes files on the server: old chunks keep working for cached pages, and server-only
+  files (`.htaccess`, `send-contact.php`) are untouched
+- Smoke-tests `https://draygo.net/` and `/pricing/` after the sync
+- Runs one deploy at a time
 
 ## Triggers
 
@@ -74,14 +79,11 @@ on:
 
 Configure in GitHub Settings → Secrets and Variables → Actions:
 
-**For Docker Hub Push:**
-- `DOCKER_USERNAME` - Your Docker Hub username
-- `DOCKER_PASSWORD` - Docker Hub access token (not password)
-
-**For Vercel Deployment (Optional):**
-- `VERCEL_TOKEN` - Vercel authentication token
-- `VERCEL_ORG_ID` - Your Vercel organization ID
-- `VERCEL_PROJECT_ID` - Your Vercel project ID
+**For server deploy (deploy.yml):**
+- `SSH_HOST` - Server IP (`52.22.105.176`)
+- `SSH_USER` - SSH user (`ubuntu`)
+- `SSH_PRIVATE_KEY` - Private key that can log in as that user
+- `SSH_KNOWN_HOSTS` - Pinned host keys: `ssh-keyscan 52.22.105.176`, checked against a trusted machine
 
 **For GitHub:**
 - `GITHUB_TOKEN` - Automatically provided by GitHub
@@ -92,16 +94,15 @@ Configure in GitHub Settings → Secrets and Variables → Actions:
 
 The workflows are automatically enabled when you push them to the repository.
 
-### 2. Configure Docker Hub Secrets (Optional)
+### 2. Configure Deploy Secrets
 
-If you want to push Docker images to Docker Hub:
-
-1. Create Docker Hub account at https://hub.docker.com
-2. Generate access token: Account Settings → Security → New Access Token
-3. Go to GitHub repo → Settings → Secrets and Variables → Actions
-4. Add secrets:
-   - Name: `DOCKER_USERNAME`, Value: your Docker Hub username
-   - Name: `DOCKER_PASSWORD`, Value: your access token
+```bash
+R=buldier/draygo-frontend
+gh secret set SSH_HOST -R $R -b "52.22.105.176"
+gh secret set SSH_USER -R $R -b "ubuntu"
+gh secret set SSH_PRIVATE_KEY -R $R < path/to/key.pem
+ssh-keyscan 52.22.105.176 | gh secret set SSH_KNOWN_HOSTS -R $R
+```
 
 ### 3. Configure Deployment Environment (Optional)
 
@@ -111,16 +112,6 @@ For production deployments:
 2. Create `production` environment
 3. Configure protection rules and variables as needed
 
-### 4. Configure Vercel Deployment (Optional)
-
-If deploying to Vercel:
-
-1. Uncomment the Vercel deployment step in `.github/workflows/deploy.yml`
-2. Generate Vercel token: https://vercel.com/account/tokens
-3. Add secrets to GitHub:
-   - `VERCEL_TOKEN`
-   - `VERCEL_ORG_ID`
-   - `VERCEL_PROJECT_ID`
 
 ## Workflow Status
 
@@ -205,7 +196,8 @@ Recommended GitHub branch protection rules for `main`:
 1. Verify all required secrets are configured
 2. Check GitHub Actions logs for specific error
 3. Ensure `main` branch is protected and requires passing checks
-4. Verify Docker Hub credentials are correct
+4. `Permission denied (publickey)`: `SSH_PRIVATE_KEY` doesn't match the server's `authorized_keys`
+5. `Host key verification failed`: the server's host key changed; refresh `SSH_KNOWN_HOSTS`
 
 ### Workflow Never Runs
 
