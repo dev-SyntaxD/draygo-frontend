@@ -38,14 +38,36 @@ export type BoardTab = "all" | "import" | "export" | "refrigerated" | "flat_rack
 
 export type BoardQuery = { jobTab?: BoardTab; pickupDate?: string; cursor?: string; limit?: number };
 
+// Same page size as the dashboard load board (apps/dashboard DEFAULT_LOAD_BOARD_LIMIT).
+export const BOARD_PAGE_SIZE = 20;
+
+// Same query as the dashboard's loadBoardApi.getJobs: scope=board plus only the filters that are set
+// (default order: newest first).
 export async function fetchBoardJobs(query: BoardQuery, signal?: AbortSignal): Promise<BoardPage> {
-  const params = new URLSearchParams({ scope: "board", sortBy: "createdAt", sortOrder: "desc", limit: String(query.limit ?? 50) });
-  if (query.jobTab && query.jobTab !== "all") params.set("jobTab", query.jobTab);
+  // Same key order as the dashboard, so both send an identical URL.
+  const params = new URLSearchParams({ scope: "board" });
   if (query.pickupDate) params.set("pickupDate", query.pickupDate);
+  if (query.jobTab && query.jobTab !== "all") params.set("jobTab", query.jobTab);
   if (query.cursor) params.set("cursor", query.cursor);
+  params.set("limit", String(Math.min(query.limit ?? BOARD_PAGE_SIZE, 100)));
 
   const res = await fetch(`${DRAYGO_API_URL}/jobs?${params}`, { signal, headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Load board request failed (${res.status})`);
+  const json = (await res.json()) as { data?: BoardPage };
+  return json.data ?? { data: [], nextCursor: null, hasMore: false, total: 0 };
+}
+
+// Same query as the dashboard's container-jobs table (containerJobsApi.getAll): no scope, newest first.
+// Without a token the API answers it with the public board view, so the shape is BoardJob.
+export async function fetchContainerJobs(query: { cursor?: string; limit?: number } = {}, signal?: AbortSignal): Promise<BoardPage> {
+  const params = new URLSearchParams();
+  if (query.cursor) params.set("cursor", query.cursor);
+  params.set("limit", String(Math.min(query.limit ?? 50, 100)));
+  params.set("sortBy", "createdAt");
+  params.set("sortOrder", "desc");
+
+  const res = await fetch(`${DRAYGO_API_URL}/jobs?${params}`, { signal, headers: { Accept: "application/json" } });
+  if (!res.ok) throw new Error(`Jobs request failed (${res.status})`);
   const json = (await res.json()) as { data?: BoardPage };
   return json.data ?? { data: [], nextCursor: null, hasMore: false, total: 0 };
 }

@@ -4,61 +4,33 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "@/app/load-board/LoadMapView";
+import { fetchContainerJobs, toBoardLoad, type BoardLoad } from "@/lib/load-board-api";
 
-/* ─── Load data ──────────────────────────────────────────────────────── */
-const BASE_LOADS = [
-  { id: "DG-4821", mode: "Drayage",    origin: "LA/Long Beach",  terminal: "APM Terminal",    dest: "Ontario, CA",       container: "40' HC",  miles: 58,  weight: "42,000", rate: 1850, avail: "Today",    status: "hot",       type: "dry",  commodity: "Consumer Electronics",  chassis: "Carrier Provided",  ref: "PU-88421", note: "Dual transactions allowed" },
-  { id: "DG-4822", mode: "Drayage",    origin: "NY/NJ Port",     terminal: "Maher Terminal",  dest: "Newark, NJ",        container: "20' Std", miles: 12,  weight: "28,000", rate: 650,  avail: "Today",    status: "available", type: "dry",  commodity: "Auto Parts",            chassis: "Pool (TPSC)",       ref: "PU-72103", note: "" },
-  { id: "DG-4823", mode: "Intermodal", origin: "Savannah, GA",   terminal: "GPA Garden City", dest: "Atlanta, GA",       container: "40' Std", miles: 246, weight: "35,000", rate: 2200, avail: "Tomorrow", status: "available", type: "dry",  commodity: "Retail Merchandise",    chassis: "Carrier Provided",  ref: "PU-65890", note: "Live unload required" },
-  { id: "DG-4824", mode: "Drayage",    origin: "Houston, TX",    terminal: "Bayport Term.",   dest: "Pasadena, TX",      container: "45' HC",  miles: 34,  weight: "44,000", rate: 1100, avail: "Today",    status: "available", type: "flat", commodity: "Steel Coils",           chassis: "N/A (Flatrack)",     ref: "PU-54320", note: "Tarps required, side kit" },
-  { id: "DG-4825", mode: "Port→Port",  origin: "Seattle, WA",    terminal: "SSA T-18",        dest: "Tacoma, WA",        container: "20' Rfr", miles: 28,  weight: "18,000", rate: 980,  avail: "Today",    status: "hot",       type: "cool", commodity: "Frozen Seafood",        chassis: "Carrier Provided",  ref: "PU-91240", note: "Set point: -18°C / 0°F",    temp: "-18°C" },
-  { id: "DG-4826", mode: "Drayage",    origin: "Miami, FL",      terminal: "PortMiami D",     dest: "Medley, FL",        container: "40' HC",  miles: 22,  weight: "38,000", rate: 875,  avail: "Tomorrow", status: "available", type: "dry",  commodity: "Apparel & Textiles",    chassis: "Pool (DCLI)",       ref: "PU-33187", note: "" },
-  { id: "DG-4827", mode: "Intermodal", origin: "Chicago, IL",    terminal: "BNSF Alliance",   dest: "Indianapolis, IN",  container: "53' Std", miles: 184, weight: "41,000", rate: 1750, avail: "Jun 17",   status: "available", type: "ow",   commodity: "Industrial Machinery",  chassis: "Escort required",   ref: "PU-20934", note: "Over-dimensional: 14'6\" H" },
-  { id: "DG-4828", mode: "Drayage",    origin: "Norfolk, VA",    terminal: "NIT Terminal",    dest: "Richmond, VA",      container: "40' Std", miles: 95,  weight: "30,000", rate: 1200, avail: "Today",    status: "hot",       type: "dry",  commodity: "Paper & Packaging",     chassis: "Carrier Provided",  ref: "PU-47856", note: "Drop & hook available" },
-  { id: "DG-4829", mode: "Drayage",    origin: "Baltimore, MD",  terminal: "Seagirt Marine",  dest: "Frederick, MD",     container: "20' Std", miles: 62,  weight: "22,000", rate: 890,  avail: "Tomorrow", status: "available", type: "cool", commodity: "Fresh Produce",         chassis: "Pool (TPSC)",       ref: "PU-61025", note: "Pre-cool to 34°F before load", temp: "34°F" },
-  { id: "DG-4830", mode: "Port→Port",  origin: "LA/LB — TTI",   terminal: "TTI Terminal",    dest: "LA/LB — Trapac",    container: "40' HC",  miles: 8,   weight: "36,000", rate: 420,  avail: "Today",    status: "available", type: "flat", commodity: "Project Cargo",         chassis: "N/A (Flatrack)",     ref: "PU-80211", note: "" },
-  { id: "DG-4831", mode: "Intermodal", origin: "Dallas, TX",     terminal: "BNSF Alliance",   dest: "Memphis, TN",       container: "40' Std", miles: 468, weight: "32,000", rate: 3100, avail: "Jun 17",   status: "available", type: "ow",   commodity: "Transformer Units",     chassis: "Permit required",   ref: "PU-19874", note: "State permits included, 15'2\" H" },
-  { id: "DG-4832", mode: "Drayage",    origin: "Charleston, SC", terminal: "Wando Welch",     dest: "Greenville, SC",    container: "45' HC",  miles: 218, weight: "43,000", rate: 2400, avail: "Tomorrow", status: "hot",       type: "dry",  commodity: "Tires & Rubber",        chassis: "Carrier Provided",  ref: "PU-55602", note: "Floor-loaded, no pallets" },
-];
-
-/* extra loads fed in by the real-time simulation */
-const LIVE_POOL = [
-  { id: "DG-4833", mode: "Drayage",    origin: "Boston, MA",     terminal: "Conley Term.",    dest: "Worcester, MA",     container: "40' HC",  miles: 45,  weight: "34,000", rate: 1300, avail: "Today",    status: "hot",       type: "dry",  commodity: "Medical Devices",       chassis: "Carrier Provided",  ref: "PU-40320", note: "White glove handling" },
-  { id: "DG-4834", mode: "Intermodal", origin: "Portland, OR",   terminal: "Terminal 6",      dest: "Eugene, OR",        container: "40' Std", miles: 113, weight: "29,000", rate: 1650, avail: "Tomorrow", status: "available", type: "cool", commodity: "Dairy Products",        chassis: "Carrier Provided",  ref: "PU-77043", note: "Continuous temp monitor req.", temp: "36°F" },
-  { id: "DG-4835", mode: "Drayage",    origin: "Tampa, FL",      terminal: "Port Tampa",      dest: "Orlando, FL",       container: "20' Std", miles: 78,  weight: "25,000", rate: 960,  avail: "Today",    status: "available", type: "dry",  commodity: "Chemicals (Non-Haz)",   chassis: "Pool (DCLI)",       ref: "PU-28541", note: "" },
-  { id: "DG-4836", mode: "Port→Port",  origin: "Tacoma, WA",     terminal: "T-4 Terminal",    dest: "Seattle, WA",       container: "45' HC",  miles: 31,  weight: "40,000", rate: 780,  avail: "Today",    status: "hot",       type: "flat", commodity: "Lumber & Building Mat.", chassis: "N/A (Flatrack)",     ref: "PU-63985", note: "Banding & blocking required" },
-  { id: "DG-4837", mode: "Drayage",    origin: "Oakland, CA",    terminal: "Outer Harbor",    dest: "Stockton, CA",      container: "40' HC",  miles: 82,  weight: "37,000", rate: 1450, avail: "Tomorrow", status: "available", type: "cool", commodity: "Beverages",             chassis: "Carrier Provided",  ref: "PU-95147", note: "Temp 45°F — no freeze",     temp: "45°F" },
-  { id: "DG-4838", mode: "Intermodal", origin: "Detroit, MI",    terminal: "Conrail Yard",    dest: "Columbus, OH",      container: "53' Std", miles: 165, weight: "44,000", rate: 2100, avail: "Jun 27",   status: "available", type: "ow",   commodity: "Press / Stamping Equip.",chassis: "Escort required",  ref: "PU-31260", note: "Over-dimensional 16'H" },
-  { id: "DG-4839", mode: "Drayage",    origin: "San Diego, CA",  terminal: "National City",   dest: "Los Angeles, CA",   container: "20' Rfr", miles: 118, weight: "18,000", rate: 1580, avail: "Today",    status: "hot",       type: "cool", commodity: "Fresh Flowers",         chassis: "Carrier Provided",  ref: "PU-84712", note: "Priority — perishable",     temp: "34°F" },
-  { id: "DG-4840", mode: "Drayage",    origin: "Wilmington, DE", terminal: "Port of Wilm.",   dest: "Philadelphia, PA",  container: "40' Std", miles: 28,  weight: "31,000", rate: 740,  avail: "Tomorrow", status: "available", type: "dry",  commodity: "Furniture & Fixtures",  chassis: "Pool (TPSC)",       ref: "PU-52398", note: "" },
-  { id: "DG-4841", mode: "Drayage",    origin: "Philadelphia, PA", terminal: "PhilaPORT",     dest: "Allentown, PA",     container: "40' HC",  miles: 59,  weight: "39,000", rate: 1090, avail: "Today",    status: "available", type: "dry",  commodity: "Plastic Resins",        chassis: "Carrier Provided",  ref: "PU-70814", note: "Drop permitted" },
-  { id: "DG-4842", mode: "Intermodal", origin: "Kansas City, MO", terminal: "BNSF Intermodal",dest: "Wichita, KS",       container: "53' Std", miles: 202, weight: "38,000", rate: 2350, avail: "Jun 27",   status: "available", type: "ow",   commodity: "Wind Turbine Components",chassis: "Permit required",  ref: "PU-18532", note: "3-axle required" },
-  { id: "DG-4843", mode: "Drayage",    origin: "New Orleans, LA", terminal: "ICTSI Louisiana",dest: "Baton Rouge, LA",   container: "40' HC",  miles: 81,  weight: "42,000", rate: 1480, avail: "Today",    status: "hot",       type: "dry",  commodity: "Sugar & Food Grains",   chassis: "Carrier Provided",  ref: "PU-93045", note: "Food-grade container required" },
-  { id: "DG-4844", mode: "Port→Port",  origin: "Long Beach, CA", terminal: "Pier J",          dest: "LA/LB — Yusen",     container: "40' Std", miles: 5,   weight: "33,000", rate: 310,  avail: "Today",    status: "available", type: "flat", commodity: "Breakbulk Cargo",       chassis: "N/A (Flatrack)",     ref: "PU-44219", note: "" },
-];
+/* ─── Load data: GET /jobs, same query as the dashboard's Container Jobs (public board view) ── */
+const PAGE_SIZE = 50;
+const POLL_MS = 30_000;
 
 /* ─── Type / mode filter definitions ────────────────────────────────── */
 const TYPE_FILTERS = [
   { key: "all",  label: "All Types",  icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> },
   { key: "dry",  label: "Dry",        icon: <svg width="13" height="13" viewBox="0 0 45.16 45.16" fill="#facc15" xmlns="http://www.w3.org/2000/svg"><path d="M22.58,11.269c-6.237,0-11.311,5.075-11.311,11.312s5.074,11.312,11.311,11.312c6.236,0,11.311-5.074,11.311-11.312S28.816,11.269,22.58,11.269z M22.58,7.944c-1.219,0-2.207-0.988-2.207-2.206V2.207C20.373,0.988,21.361,0,22.58,0c1.219,0,2.207,0.988,2.207,2.207v3.531C24.787,6.956,23.798,7.944,22.58,7.944z M22.58,37.215c-1.219,0-2.207,0.988-2.207,2.207v3.53c0,1.22,0.988,2.208,2.207,2.208c1.219,0,2.207-0.988,2.207-2.208v-3.53C24.787,38.203,23.798,37.215,22.58,37.215z M32.928,12.231c-0.861-0.862-0.861-2.259,0-3.121l2.497-2.497c0.861-0.861,2.259-0.861,3.121,0c0.862,0.862,0.862,2.26,0,3.121l-2.497,2.497C35.188,13.093,33.791,13.093,32.928,12.231z M12.231,32.93c-0.862-0.863-2.259-0.863-3.121,0l-2.497,2.496c-0.861,0.861-0.862,2.26,0,3.121c0.862,0.861,2.26,0.861,3.121,0l2.497-2.498C13.093,35.188,13.093,33.79,12.231,32.93z M37.215,22.58c0-1.219,0.988-2.207,2.207-2.207h3.531c1.219,0,2.207,0.988,2.207,2.207c0,1.219-0.988,2.206-2.207,2.206h-3.531C38.203,24.786,37.215,23.799,37.215,22.58z M7.944,22.58c0-1.219-0.988-2.207-2.207-2.207h-3.53C0.988,20.373,0,21.361,0,22.58c0,1.219,0.988,2.206,2.207,2.206h3.531C6.956,24.786,7.944,23.799,7.944,22.58z M32.928,32.93c0.862-0.861,2.26-0.861,3.121,0l2.497,2.497c0.862,0.86,0.862,2.259,0,3.12s-2.259,0.861-3.121,0l-2.497-2.497C32.066,35.188,32.066,33.791,32.928,32.93z M12.231,12.231c0.862-0.862,0.862-2.259,0-3.121L9.734,6.614c-0.862-0.862-2.259-0.862-3.121,0c-0.862,0.861-0.862,2.259,0,3.12l2.497,2.497C9.972,13.094,11.369,13.094,12.231,12.231z"/></svg> },
-  { key: "cool", label: "Reefer",     icon: <svg width="13" height="13" viewBox="80 320 64 64" fill="#38bdf8" xmlns="http://www.w3.org/2000/svg"><path d="m109.044 346.923-7.674-4.43s-1.898-8.897-1.898-8.897c-.338-1.582-1.896-2.593-3.478-2.255-1.583.337-2.593 1.896-2.255 3.478 0 0 .795 3.727.795 3.727s-3.67-2.119-3.67-2.119c-1.401-.809-3.195-.328-4.004 1.073s-.328 3.195 1.073 4.004c0 0 3.67 2.119 3.67 2.119s-3.626 1.175-3.626 1.175c-1.539.498-2.383 2.153-1.884 3.691.498 1.539 2.153 2.384 3.692 1.885 0 0 8.654-2.805 8.654-2.805s7.674 4.431 7.674 4.431-7.674 4.431-7.674 4.431-8.654-2.805-8.654-2.805c-1.539-.499-3.194.346-3.692 1.885-.499 1.538.345 3.193 1.884 3.691 0 0 3.626 1.175 3.626 1.175s-3.67 2.119-3.67 2.119c-1.401.809-1.882 2.603-1.073 4.004s2.603 1.882 4.004 1.073c0 0 3.67-2.119 3.67-2.119s-.795 3.727-.795 3.727c-.338 1.582.672 3.141 2.255 3.478 1.582.338 3.14-.673 3.478-2.255 0 0 1.898-8.897 1.898-8.897s7.674-4.43 7.674-4.43v8.861s-6.756 6.092-6.756 6.092c-1.202 1.084-1.297 2.938-.214 4.14 1.083 1.201 2.938 1.297 4.14.214 0 0 2.83-2.553 2.83-2.553v4.238c0 1.618 1.313 2.931 2.931 2.931 1.617 0 2.931-1.313 2.931-2.931v-4.238s2.83 2.553 2.83 2.553c1.201 1.083 3.056.987 4.14-.214 1.083-1.202.987-3.056-.214-4.14 0 0-6.756-6.092-6.756-6.092v-8.861s7.674 4.43 7.674 4.43 1.898 8.897 1.898 8.897c.337 1.582 1.896 2.593 3.478 2.255 1.582-.337 2.593-1.896 2.255-3.478 0 0-.795-3.727-.795-3.727s3.67 2.119 3.67 2.119c1.401.809 3.195.328 4.004-1.073.808-1.401.328-3.195-1.073-4.004 0 0-3.67-2.119-3.67-2.119s3.625-1.175 3.625-1.175c1.539-.498 2.384-2.153 1.885-3.691-.499-1.539-2.153-2.384-3.692-1.885 0 0-8.654 2.805-8.654 2.805s-7.674-4.431-7.674-4.431 7.674-4.431 7.674-4.431 8.654 2.805 8.654 2.805c1.539.499 3.193-.346 3.692-1.885.499-1.538-.346-3.193-1.885-3.691 0 0-3.625-1.175-3.625-1.175s3.67-2.119 3.67-2.119c1.401-.809 1.881-2.603 1.073-4.004-.809-1.401-2.603-1.882-4.004-1.073 0 0-3.67 2.119-3.67 2.119s.795-3.727.795-3.727c.338-1.582-.673-3.141-2.255-3.478-1.582-.338-3.141.673-3.478 2.255 0 0-1.898 8.897-1.898 8.897s-7.674 4.43-7.674 4.43v-8.861s6.756-6.092 6.756-6.092c1.201-1.084 1.297-2.938.214-4.14-1.084-1.201-2.939-1.297-4.14-.214 0 0-2.83 2.553-2.83 2.553v-4.238c0-1.618-1.314-2.931-2.931-2.931-1.618 0-2.931 1.313-2.931 2.931v4.238s-2.83-2.553-2.83-2.553c-1.202-1.083-3.057-.987-4.14.214-1.083 1.202-.988 3.056.214 4.14 0 0 6.756 6.092 6.756 6.092z"/></svg> },
+  { key: "reefer", label: "Reefer",     icon: <svg width="13" height="13" viewBox="80 320 64 64" fill="#38bdf8" xmlns="http://www.w3.org/2000/svg"><path d="m109.044 346.923-7.674-4.43s-1.898-8.897-1.898-8.897c-.338-1.582-1.896-2.593-3.478-2.255-1.583.337-2.593 1.896-2.255 3.478 0 0 .795 3.727.795 3.727s-3.67-2.119-3.67-2.119c-1.401-.809-3.195-.328-4.004 1.073s-.328 3.195 1.073 4.004c0 0 3.67 2.119 3.67 2.119s-3.626 1.175-3.626 1.175c-1.539.498-2.383 2.153-1.884 3.691.498 1.539 2.153 2.384 3.692 1.885 0 0 8.654-2.805 8.654-2.805s7.674 4.431 7.674 4.431-7.674 4.431-7.674 4.431-8.654-2.805-8.654-2.805c-1.539-.499-3.194.346-3.692 1.885-.499 1.538.345 3.193 1.884 3.691 0 0 3.626 1.175 3.626 1.175s-3.67 2.119-3.67 2.119c-1.401.809-1.882 2.603-1.073 4.004s2.603 1.882 4.004 1.073c0 0 3.67-2.119 3.67-2.119s-.795 3.727-.795 3.727c-.338 1.582.672 3.141 2.255 3.478 1.582.338 3.14-.673 3.478-2.255 0 0 1.898-8.897 1.898-8.897s7.674-4.43 7.674-4.43v8.861s-6.756 6.092-6.756 6.092c-1.202 1.084-1.297 2.938-.214 4.14 1.083 1.201 2.938 1.297 4.14.214 0 0 2.83-2.553 2.83-2.553v4.238c0 1.618 1.313 2.931 2.931 2.931 1.617 0 2.931-1.313 2.931-2.931v-4.238s2.83 2.553 2.83 2.553c1.201 1.083 3.056.987 4.14-.214 1.083-1.202.987-3.056-.214-4.14 0 0-6.756-6.092-6.756-6.092v-8.861s7.674 4.43 7.674 4.43 1.898 8.897 1.898 8.897c.337 1.582 1.896 2.593 3.478 2.255 1.582-.337 2.593-1.896 2.255-3.478 0 0-.795-3.727-.795-3.727s3.67 2.119 3.67 2.119c1.401.809 3.195.328 4.004-1.073.808-1.401.328-3.195-1.073-4.004 0 0-3.67-2.119-3.67-2.119s3.625-1.175 3.625-1.175c1.539-.498 2.384-2.153 1.885-3.691-.499-1.539-2.153-2.384-3.692-1.885 0 0-8.654 2.805-8.654 2.805s-7.674-4.431-7.674-4.431 7.674-4.431 7.674-4.431 8.654 2.805 8.654 2.805c1.539.499 3.193-.346 3.692-1.885.499-1.538-.346-3.193-1.885-3.691 0 0-3.625-1.175-3.625-1.175s3.67-2.119 3.67-2.119c1.401-.809 1.881-2.603 1.073-4.004-.809-1.401-2.603-1.882-4.004-1.073 0 0-3.67 2.119-3.67 2.119s.795-3.727.795-3.727c.338-1.582-.673-3.141-2.255-3.478-1.582-.338-3.141.673-3.478 2.255 0 0-1.898 8.897-1.898 8.897s-7.674 4.43-7.674 4.43v-8.861s6.756-6.092 6.756-6.092c1.201-1.084 1.297-2.938.214-4.14-1.084-1.201-2.939-1.297-4.14-.214 0 0-2.83 2.553-2.83 2.553v-4.238c0-1.618-1.314-2.931-2.931-2.931-1.618 0-2.931 1.313-2.931 2.931v4.238s-2.83-2.553-2.83-2.553c-1.202-1.083-3.057-.987-4.14.214-1.083 1.202-.988 3.056.214 4.14 0 0 6.756 6.092 6.756 6.092z"/></svg> },
   { key: "flat", label: "Flatrack",   icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="14" width="22" height="3" rx="1"/><rect x="1" y="7" width="4" height="7" rx="0.5"/><rect x="19" y="7" width="4" height="7" rx="0.5"/></svg> },
-  { key: "ow",   label: "Overweight", icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="12" x2="17" y2="12"/><line x1="5" y1="8" x2="5" y2="16"/><line x1="3" y1="9.5" x2="3" y2="14.5"/><line x1="19" y1="8" x2="19" y2="16"/><line x1="21" y1="9.5" x2="21" y2="14.5"/></svg> },
+  { key: "hazmat", label: "Hazmat", icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 12l10 10 10-10L12 2z"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16" r="0.5" fill="#ef4444"/></svg> },
 ];
 
 const MODE_FILTERS = [
-  { key: "all",        label: "All Modes",  icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> },
-  { key: "Drayage",    label: "Drayage",    icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> },
-  { key: "Intermodal", label: "Intermodal", icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg> },
-  { key: "Port→Port",  label: "Port→Port",  icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg> },
+  { key: "all",    label: "All Loads", icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> },
+  { key: "Import", label: "Import",    icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v14"/><path d="M5 10l7 7 7-7"/><path d="M5 21h14"/></svg> },
+  { key: "Export", label: "Export",    icon: <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21V7"/><path d="M5 14l7-7 7 7"/><path d="M5 3h14"/></svg> },
 ];
 
 /* inline icon for each type (shown inside card chip) */
 const TYPE_CHIP: Record<string, { icon: React.ReactNode; label: string; color: string }> = {
   dry:  { label: "Dry",        color: "#facc15", icon: <svg width="11" height="11" viewBox="0 0 45.16 45.16" fill="#facc15" xmlns="http://www.w3.org/2000/svg"><path d="M22.58,11.269c-6.237,0-11.311,5.075-11.311,11.312s5.074,11.312,11.311,11.312c6.236,0,11.311-5.074,11.311-11.312S28.816,11.269,22.58,11.269z M22.58,7.944c-1.219,0-2.207-0.988-2.207-2.206V2.207C20.373,0.988,21.361,0,22.58,0c1.219,0,2.207,0.988,2.207,2.207v3.531C24.787,6.956,23.798,7.944,22.58,7.944z M22.58,37.215c-1.219,0-2.207,0.988-2.207,2.207v3.53c0,1.22,0.988,2.208,2.207,2.208c1.219,0,2.207-0.988,2.207-2.208v-3.53C24.787,38.203,23.798,37.215,22.58,37.215z M32.928,12.231c-0.861-0.862-0.861-2.259,0-3.121l2.497-2.497c0.861-0.861,2.259-0.861,3.121,0c0.862,0.862,0.862,2.26,0,3.121l-2.497,2.497C35.188,13.093,33.791,13.093,32.928,12.231z M12.231,32.93c-0.862-0.863-2.259-0.863-3.121,0l-2.497,2.496c-0.861,0.861-0.862,2.26,0,3.121c0.862,0.861,2.26,0.861,3.121,0l2.497-2.498C13.093,35.188,13.093,33.79,12.231,32.93z M37.215,22.58c0-1.219,0.988-2.207,2.207-2.207h3.531c1.219,0,2.207,0.988,2.207,2.207c0,1.219-0.988,2.206-2.207,2.206h-3.531C38.203,24.786,37.215,23.799,37.215,22.58z M7.944,22.58c0-1.219-0.988-2.207-2.207-2.207h-3.53C0.988,20.373,0,21.361,0,22.58c0,1.219,0.988,2.206,2.207,2.206h3.531C6.956,24.786,7.944,23.799,7.944,22.58z M32.928,32.93c0.862-0.861,2.26-0.861,3.121,0l2.497,2.497c0.862,0.86,0.862,2.259,0,3.12s-2.259,0.861-3.121,0l-2.497-2.497C32.066,35.188,32.066,33.791,32.928,32.93z M12.231,12.231c0.862-0.862,0.862-2.259,0-3.121L9.734,6.614c-0.862-0.862-2.259-0.862-3.121,0c-0.862,0.861-0.862,2.259,0,3.12l2.497,2.497C9.972,13.094,11.369,13.094,12.231,12.231z"/></svg> },
-  cool: { label: "Reefer",     color: "#38bdf8", icon: <svg width="11" height="11" viewBox="80 320 64 64" fill="#38bdf8" xmlns="http://www.w3.org/2000/svg"><path d="m109.044 346.923-7.674-4.43s-1.898-8.897-1.898-8.897c-.338-1.582-1.896-2.593-3.478-2.255-1.583.337-2.593 1.896-2.255 3.478 0 0 .795 3.727.795 3.727s-3.67-2.119-3.67-2.119c-1.401-.809-3.195-.328-4.004 1.073s-.328 3.195 1.073 4.004c0 0 3.67 2.119 3.67 2.119s-3.626 1.175-3.626 1.175c-1.539.498-2.383 2.153-1.884 3.691.498 1.539 2.153 2.384 3.692 1.885 0 0 8.654-2.805 8.654-2.805s7.674 4.431 7.674 4.431-7.674 4.431-7.674 4.431-8.654-2.805-8.654-2.805c-1.539-.499-3.194.346-3.692 1.885-.499 1.538.345 3.193 1.884 3.691 0 0 3.626 1.175 3.626 1.175s-3.67 2.119-3.67 2.119c-1.401.809-1.882 2.603-1.073 4.004s2.603 1.882 4.004 1.073c0 0 3.67-2.119 3.67-2.119s-.795 3.727-.795 3.727c-.338 1.582.672 3.141 2.255 3.478 1.582.338 3.14-.673 3.478-2.255 0 0 1.898-8.897 1.898-8.897s7.674-4.43 7.674-4.43v8.861s-6.756 6.092-6.756 6.092c-1.202 1.084-1.297 2.938-.214 4.14 1.083 1.201 2.938 1.297 4.14.214 0 0 2.83-2.553 2.83-2.553v4.238c0 1.618 1.313 2.931 2.931 2.931 1.617 0 2.931-1.313 2.931-2.931v-4.238s2.83 2.553 2.83 2.553c1.201 1.083 3.056.987 4.14-.214 1.083-1.202.987-3.056-.214-4.14 0 0-6.756-6.092-6.756-6.092v-8.861s7.674 4.43 7.674 4.43 1.898 8.897 1.898 8.897c.337 1.582 1.896 2.593 3.478 2.255 1.582-.337 2.593-1.896 2.255-3.478 0 0-.795-3.727-.795-3.727s3.67 2.119 3.67 2.119c1.401.809 3.195.328 4.004-1.073.808-1.401.328-3.195-1.073-4.004 0 0-3.67-2.119-3.67-2.119s3.625-1.175 3.625-1.175c1.539-.498 2.384-2.153 1.885-3.691-.499-1.539-2.153-2.384-3.692-1.885 0 0-8.654 2.805-8.654 2.805s-7.674-4.431-7.674-4.431 7.674-4.431 7.674-4.431 8.654 2.805 8.654 2.805c1.539.499 3.193-.346 3.692-1.885.499-1.538-.346-3.193-1.885-3.691 0 0-3.625-1.175-3.625-1.175s3.67-2.119 3.67-2.119c1.401-.809 1.881-2.603 1.073-4.004-.809-1.401-2.603-1.882-4.004-1.073 0 0-3.67 2.119-3.67 2.119s.795-3.727.795-3.727c.338-1.582-.673-3.141-2.255-3.478-1.582-.338-3.141.673-3.478 2.255 0 0-1.898 8.897-1.898 8.897s-7.674 4.43-7.674 4.43v-8.861s6.756-6.092 6.756-6.092c1.201-1.084 1.297-2.938.214-4.14-1.084-1.201-2.939-1.297-4.14-.214 0 0-2.83 2.553-2.83 2.553v-4.238c0-1.618-1.314-2.931-2.931-2.931-1.618 0-2.931 1.313-2.931 2.931v4.238s-2.83-2.553-2.83-2.553c-1.202-1.083-3.057-.987-4.14.214-1.083 1.202-.988 3.056.214 4.14 0 0 6.756 6.092 6.756 6.092z"/></svg> },
+  reefer: { label: "Reefer",     color: "#38bdf8", icon: <svg width="11" height="11" viewBox="80 320 64 64" fill="#38bdf8" xmlns="http://www.w3.org/2000/svg"><path d="m109.044 346.923-7.674-4.43s-1.898-8.897-1.898-8.897c-.338-1.582-1.896-2.593-3.478-2.255-1.583.337-2.593 1.896-2.255 3.478 0 0 .795 3.727.795 3.727s-3.67-2.119-3.67-2.119c-1.401-.809-3.195-.328-4.004 1.073s-.328 3.195 1.073 4.004c0 0 3.67 2.119 3.67 2.119s-3.626 1.175-3.626 1.175c-1.539.498-2.383 2.153-1.884 3.691.498 1.539 2.153 2.384 3.692 1.885 0 0 8.654-2.805 8.654-2.805s7.674 4.431 7.674 4.431-7.674 4.431-7.674 4.431-8.654-2.805-8.654-2.805c-1.539-.499-3.194.346-3.692 1.885-.499 1.538.345 3.193 1.884 3.691 0 0 3.626 1.175 3.626 1.175s-3.67 2.119-3.67 2.119c-1.401.809-1.882 2.603-1.073 4.004s2.603 1.882 4.004 1.073c0 0 3.67-2.119 3.67-2.119s-.795 3.727-.795 3.727c-.338 1.582.672 3.141 2.255 3.478 1.582.338 3.14-.673 3.478-2.255 0 0 1.898-8.897 1.898-8.897s7.674-4.43 7.674-4.43v8.861s-6.756 6.092-6.756 6.092c-1.202 1.084-1.297 2.938-.214 4.14 1.083 1.201 2.938 1.297 4.14.214 0 0 2.83-2.553 2.83-2.553v4.238c0 1.618 1.313 2.931 2.931 2.931 1.617 0 2.931-1.313 2.931-2.931v-4.238s2.83 2.553 2.83 2.553c1.201 1.083 3.056.987 4.14-.214 1.083-1.202.987-3.056-.214-4.14 0 0-6.756-6.092-6.756-6.092v-8.861s7.674 4.43 7.674 4.43 1.898 8.897 1.898 8.897c.337 1.582 1.896 2.593 3.478 2.255 1.582-.337 2.593-1.896 2.255-3.478 0 0-.795-3.727-.795-3.727s3.67 2.119 3.67 2.119c1.401.809 3.195.328 4.004-1.073.808-1.401.328-3.195-1.073-4.004 0 0-3.67-2.119-3.67-2.119s3.625-1.175 3.625-1.175c1.539-.498 2.384-2.153 1.885-3.691-.499-1.539-2.153-2.384-3.692-1.885 0 0-8.654 2.805-8.654 2.805s-7.674-4.431-7.674-4.431 7.674-4.431 7.674-4.431 8.654 2.805 8.654 2.805c1.539.499 3.193-.346 3.692-1.885.499-1.538-.346-3.193-1.885-3.691 0 0-3.625-1.175-3.625-1.175s3.67-2.119 3.67-2.119c1.401-.809 1.881-2.603 1.073-4.004-.809-1.401-2.603-1.882-4.004-1.073 0 0-3.67 2.119-3.67 2.119s.795-3.727.795-3.727c.338-1.582-.673-3.141-2.255-3.478-1.582-.338-3.141.673-3.478 2.255 0 0-1.898 8.897-1.898 8.897s-7.674 4.43-7.674 4.43v-8.861s6.756-6.092 6.756-6.092c1.201-1.084 1.297-2.938.214-4.14-1.084-1.201-2.939-1.297-4.14-.214 0 0-2.83 2.553-2.83 2.553v-4.238c0-1.618-1.314-2.931-2.931-2.931-1.618 0-2.931 1.313-2.931 2.931v4.238s-2.83-2.553-2.83-2.553c-1.202-1.083-3.057-.987-4.14.214-1.083 1.202-.988 3.056.214 4.14 0 0 6.756 6.092 6.756 6.092z"/></svg> },
   flat: { label: "Flatrack",   color: "#f97316", icon: <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="14" width="22" height="3" rx="1"/><rect x="1" y="7" width="4" height="7" rx="0.5"/><rect x="19" y="7" width="4" height="7" rx="0.5"/></svg> },
-  ow:   { label: "Overweight", color: "#a78bfa", icon: <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="7" y1="12" x2="17" y2="12"/><line x1="5" y1="8" x2="5" y2="16"/><line x1="3" y1="9.5" x2="3" y2="14.5"/><line x1="19" y1="8" x2="19" y2="16"/><line x1="21" y1="9.5" x2="21" y2="14.5"/></svg> },
+  hazmat: { label: "Hazmat", color: "#ef4444", icon: <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 12l10 10 10-10L12 2z"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16" r="0.5" fill="#ef4444"/></svg> },
 };
 
 const STATUS_COLOR: Record<string, string> = {
@@ -66,7 +38,10 @@ const STATUS_COLOR: Record<string, string> = {
   available: "#4ade80",
 };
 
-type LoadItem = typeof BASE_LOADS[0];
+type LoadItem = BoardLoad;
+
+const originLabel = (l: LoadItem) => [l.terminal, l.origin].filter(Boolean).join(", ");
+const perMileOf = (l: LoadItem) => (l.rate > 0 && l.miles > 0 ? (l.rate / l.miles).toFixed(2) : "—");
 
 /* ─── QR Code SVG (deterministic from load id) ───────────────────────── */
 function hashStr(s: string) {
@@ -134,7 +109,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
   const [view, setView] = useState<"details" | "qr">("details");
   useEffect(() => { setView("details"); }, [load?.id]);
   if (!load) return null;
-  const perMile = (load.rate / load.miles).toFixed(2);
+  const perMile = perMileOf(load);
   const chip = TYPE_CHIP[load.type];
   const lockColor = load.status === "hot" ? "#ffffff" : "#4ade80";
 
@@ -164,7 +139,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-[11px] font-bold tracking-widest text-white/40 uppercase">Load</span>
-                  <span className="text-[12px] font-bold text-white/60">{load.id}</span>
+                  <span className="text-[12px] font-bold text-white/60">{load.ref}</span>
                   {chip && (
                     <span className="flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5"
                       style={{ borderRadius: 2, background: `${chip.color}22`, color: chip.color }}>
@@ -172,7 +147,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
                     </span>
                   )}
                 </div>
-                <h2 className="text-white text-[20px] font-bold leading-tight">{load.origin}</h2>
+                <h2 className="text-white text-[20px] font-bold leading-tight">{originLabel(load)}</h2>
                 <div className="text-white/45 text-[13px] mt-0.5">→ {load.dest}</div>
               </div>
               <button onClick={onClose} className="w-9 h-9 rounded-xl flex items-center justify-center transition hover:bg-white/10 shrink-0 mt-1" style={{ border: "1px solid rgba(255,255,255,0.18)" }}>
@@ -182,7 +157,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             {/* Stats grid — transparent cells, dividers only */}
             <div className="grid grid-cols-2" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-              {[{ label: "Rate", value: `$${load.rate.toLocaleString()}`, locked: true }, { label: "$/Mile", value: `$${perMile}`, locked: true }, { label: "Miles", value: `${load.miles} mi`, locked: false }, { label: "Available", value: load.avail, locked: false }].map((s, i) => (
+              {[{ label: "Rate", value: load.rate > 0 ? `$${load.rate.toLocaleString()}` : "—", locked: true }, { label: "$/Mile", value: `$${perMile}`, locked: true }, { label: "Miles", value: load.miles ? `${load.miles} mi` : "—", locked: false }, { label: "Pickup", value: load.pickupDate, locked: false }].map((s, i) => (
                 <div key={s.label} className="px-5 py-4"
                   style={{
                     borderRight: i % 2 === 0 ? "1px solid rgba(255,255,255,0.08)" : "none",
@@ -205,37 +180,28 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
             </div>
 
             <div className="px-5 py-4 space-y-0" style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
-              {(() => {
-                const ext = load;
-                return ([
-                  { label: "Ref #",      value: ext.ref },
-                  { label: "Commodity",  value: ext.commodity },
-                  { label: "Terminal",   value: load.terminal },
-                  { label: "Container",  value: load.container },
-                  { label: "Weight",     value: `${load.weight} lbs` },
-                  { label: "Chassis",    value: ext.chassis },
-                  { label: "Mode",       value: load.mode },
-                  ...(ext.temp ? [{ label: "Temperature", value: ext.temp }] : []),
-                  { label: "Status",     value: null },
-                ] as { label: string; value: string | null }[]).map((d, i) => (
-                  <div key={d.label} className="flex items-center justify-between text-[13px] py-2"
-                    style={{ borderBottom: i < 7 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
-                    <span className="text-white/38">{d.label}</span>
-                    {d.value !== null ? (
-                      <span className="text-white/82 font-medium text-right max-w-[58%] truncate">{d.value}</span>
-                    ) : (
-                      <span className="font-bold text-[12px]" style={{ color: STATUS_COLOR[load.status] ?? "#fff" }}>
-                        {load.status === "hot" ? "🔥 HOT" : "✓ Available"}
-                      </span>
-                    )}
-                  </div>
-                ));
-              })()}
-              {load.note ? (
-                <div className="mt-2 px-3 py-2 rounded-lg text-[11px] text-white/50 italic" style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                  📋 {load.note}
+              {([
+                { label: "Job #",      value: load.ref },
+                { label: "Terminal",   value: originLabel(load) || "—" },
+                { label: "Load type",  value: load.equipment || "—" },
+                { label: "Weight",     value: load.weight === "—" ? "—" : `${load.weight} lbs` },
+                { label: "Mode",       value: load.mode },
+                { label: "Pickup",     value: [load.pickupDate, load.pickupTime].filter(Boolean).join(" · ") },
+                { label: "Dropoff",    value: [load.dropoffDate, load.dropoffTime].filter(Boolean).join(" · ") },
+                { label: "Status",     value: null },
+              ] as { label: string; value: string | null }[]).map((d, i) => (
+                <div key={d.label} className="flex items-center justify-between text-[13px] py-2"
+                  style={{ borderBottom: i < 7 ? "1px solid rgba(255,255,255,0.05)" : "none" }}>
+                  <span className="text-white/38">{d.label}</span>
+                  {d.value !== null ? (
+                    <span className="text-white/82 font-medium text-right max-w-[58%] truncate">{d.value}</span>
+                  ) : (
+                    <span className="font-bold text-[12px]" style={{ color: STATUS_COLOR[load.status] ?? "#fff" }}>
+                      {load.status === "hot" ? "🔥 HOT" : `✓ ${load.statusLabel || "Available"}`}
+                    </span>
+                  )}
                 </div>
-              ) : null}
+              ))}
             </div>
 
             <div style={{ height: 1, background: "rgba(255,255,255,0.07)" }} />
@@ -265,7 +231,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
                 Back
               </button>
-              <div className="text-white/40 text-[11px] font-mono">{load.id}</div>
+              <div className="text-white/40 text-[11px] font-mono">{load.ref}</div>
               <button onClick={onClose} className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition" style={{ border: "1px solid rgba(255,255,255,0.14)" }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
@@ -280,7 +246,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
               <div style={{ position: "relative", padding: 6, background: "rgba(255,255,255,0.06)", borderRadius: 16, border: "1px solid rgba(255,255,255,0.10)" }}>
 
                 {/* QR code */}
-                <QRCodeSVG value={`draygo://book/${load.id}?rate=${load.rate}&origin=${encodeURIComponent(load.origin)}`} />
+                <QRCodeSVG value={`draygo://book/${load.id}?rate=${load.rate}&origin=${encodeURIComponent(originLabel(load))}`} />
 
                 {/* corner brackets */}
                 {([["top","left"],["top","right"],["bottom","left"],["bottom","right"]] as const).map(([v, h]) => (
@@ -309,13 +275,13 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
               {/* Load summary pills */}
               <div className="flex items-center gap-2 mt-5 flex-wrap justify-center">
                 <span className="text-[12px] px-3 py-1 rounded-full font-semibold text-white" style={{ background: "rgba(252,11,5,0.18)", border: "1px solid rgba(252,11,5,0.30)" }}>
-                  ${load.rate.toLocaleString()}
+                  {load.rate > 0 ? `$${load.rate.toLocaleString()}` : "—"}
                 </span>
                 <span className="text-[12px] px-3 py-1 rounded-full font-medium text-white/60" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.10)" }}>
-                  {load.origin} → {load.dest}
+                  {originLabel(load)} → {load.dest}
                 </span>
                 <span className="text-[12px] px-3 py-1 rounded-full font-medium text-white/60" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.10)" }}>
-                  {load.avail}
+                  {load.pickupDate}
                 </span>
               </div>
 
@@ -335,7 +301,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 /* ─── Load row (sidebar card) ────────────────────────────────────────── */
 function LoadRow({ load, onClick, isNew }: { load: LoadItem; onClick: () => void; isNew?: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const perMile = (load.rate / load.miles).toFixed(2);
+  const perMile = perMileOf(load);
   const chip = TYPE_CHIP[load.type];
   const lockColor = load.status === "hot" ? "#ffffff" : "#4ade80";
 
@@ -362,7 +328,7 @@ function LoadRow({ load, onClick, isNew }: { load: LoadItem; onClick: () => void
       <div className="flex items-start justify-between gap-2 mb-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 mb-0.5">
-            <span className="text-[10px] text-white/30 font-mono">{load.id}</span>
+            <span className="text-[10px] text-white/30 font-mono">{load.ref}</span>
             {chip && (
               <span className="flex items-center gap-0.5 text-[9px] px-1.5 py-0.5 font-semibold shrink-0"
                 style={{ borderRadius: 2, background: `${chip.color}18`, color: chip.color }}>
@@ -376,12 +342,12 @@ function LoadRow({ load, onClick, isNew }: { load: LoadItem; onClick: () => void
               </span>
             )}
           </div>
-          <div className="text-white font-semibold text-[13px] leading-tight truncate">{load.origin}</div>
+          <div className="text-white font-semibold text-[13px] leading-tight truncate">{originLabel(load)}</div>
           <div className="text-white/45 text-[11px] mt-0.5 truncate">→ {load.dest}</div>
         </div>
         <div className="text-right shrink-0" style={{ position: "relative" }}>
           <div style={{ filter: "blur(6px)", userSelect: "none", pointerEvents: "none" }}>
-            <div className="text-white font-bold text-[15px]">${load.rate.toLocaleString()}</div>
+            <div className="text-white font-bold text-[15px]">{load.rate > 0 ? `$${load.rate.toLocaleString()}` : "—"}</div>
             <div className="text-white/30 text-[10px]">${perMile}/mi</div>
           </div>
           <div style={{
@@ -405,7 +371,7 @@ function LoadRow({ load, onClick, isNew }: { load: LoadItem; onClick: () => void
         </span>
         <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0"
           style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>
-          {load.miles} mi
+          {load.miles ? `${load.miles} mi` : "— mi"}
         </span>
         <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0"
           style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>
@@ -431,67 +397,59 @@ export default function JobsMapPage() {
   const [selectedLoad, setSelectedLoad] = useState<LoadItem | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
-  /* live feed state: rolling window of up to SIDEBAR_MAX + buffer loads */
-  const [liveLoads, setLiveLoads] = useState<LoadItem[]>(BASE_LOADS.slice(0, SIDEBAR_MAX + 4));
-  const [newIds, setNewIds] = useState<Set<string>>(new Set(BASE_LOADS.slice(0, 4).map(l => l.id)));
+  /* jobs from GET /jobs, refreshed every POLL_MS; loads not seen before get a NEW badge */
+  const [loads, setLoads] = useState<LoadItem[]>([]);
+  const [total, setTotal] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(false);
-  const poolIdxRef = useRef(0);
+  const [error, setError] = useState<string | null>(null);
+  const [newIds, setNewIds] = useState<Set<string>>(new Set());
+  const knownIdsRef = useRef<Set<string> | null>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      const next = LIVE_POOL[poolIdxRef.current % LIVE_POOL.length];
-      poolIdxRef.current += 1;
-
-      /* 1. show skeleton for 750ms */
+    const ctrl = new AbortController();
+    const load = () => {
       setShowSkeleton(true);
-
-      setTimeout(() => {
-        /* 2. swap skeleton → real card */
-        setShowSkeleton(false);
-        setLiveLoads(prev => {
-          const without = prev.filter(l => l.id !== next.id);
-          return [next, ...without].slice(0, SIDEBAR_MAX + 4);
+      fetchContainerJobs({ limit: PAGE_SIZE }, ctrl.signal)
+        .then(page => {
+          const next = page.data.map(toBoardLoad);
+          const known = knownIdsRef.current;
+          if (known) {
+            const fresh = next.filter(l => !known.has(l.id)).map(l => l.id);
+            if (fresh.length) {
+              setNewIds(prev => new Set([...prev, ...fresh]));
+              setTimeout(() => setNewIds(prev => { const s = new Set(prev); fresh.forEach(id => s.delete(id)); return s; }), 4000);
+            }
+          }
+          knownIdsRef.current = new Set([...(known ?? []), ...next.map(l => l.id)]);
+          setLoads(next);
+          if (page.total != null) setTotal(page.total);
+          setError(null);
+        })
+        .catch(err => {
+          if (!ctrl.signal.aborted) setError(err instanceof Error ? err.message : "Could not load jobs");
+        })
+        .finally(() => {
+          if (!ctrl.signal.aborted) { setLoading(false); setShowSkeleton(false); }
         });
-        setNewIds(prev => new Set([...prev, next.id]));
-
-        /* 3. clear NEW badge after 4s */
-        setTimeout(() => {
-          setNewIds(prev => { const s = new Set(prev); s.delete(next.id); return s; });
-        }, 4000);
-      }, 750);
-    }, 3500);
-
-    return () => clearInterval(timer);
+    };
+    load();
+    const timer = setInterval(load, POLL_MS);
+    return () => { ctrl.abort(); clearInterval(timer); };
   }, []);
 
-  /* Map always uses BASE_LOADS — they have stable LOAD_COORDS so markers never disappear */
-  const mapLoads = BASE_LOADS.filter(l =>
+  const filtered = loads.filter(l =>
     (typeFilter === "all" || l.type === typeFilter) &&
-    (modeFilter === "all" || l.mode === modeFilter)
+    (modeFilter === "all" || l.equipment === modeFilter)
   );
-
-  /* Sidebar uses the live feed (cycles through LIVE_POOL + BASE_LOADS) */
-  const filtered = liveLoads.filter(l =>
-    (typeFilter === "all" || l.type === typeFilter) &&
-    (modeFilter === "all" || l.mode === modeFilter)
-  );
+  const mapLoads = filtered;
 
   /* first SIDEBAR_MAX shown with no overflow */
   const visibleLoads = filtered.slice(0, SIDEBAR_MAX);
 
   return (
     <div style={{ position: "relative", background: "#05101c", overflow: "hidden" }}>
-      {/* Background video */}
-      <video
-        autoPlay muted loop playsInline
-        style={{
-          position: "fixed", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", opacity: 0.45, zIndex: 0, pointerEvents: "none",
-        }}
-        src="/jobs-map-bg.mp4"
-      />
-      <div style={{ position: "fixed", inset: 0, background: "rgba(5,16,28,0.55)", zIndex: 1, pointerEvents: "none" }} />
-      <div style={{ position: "relative", zIndex: 2 }}>
+      <div style={{ position: "relative" }}>
       <Nav />
 
       {/* Page header */}
@@ -500,7 +458,7 @@ export default function JobsMapPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <h1 className="text-white font-bold text-[22px] leading-tight">Jobs on Map</h1>
-              <p className="text-white/40 text-[13px] mt-0.5">Live drayage &amp; intermodal loads across the US</p>
+              <p className="text-white/40 text-[13px] mt-0.5">Open container jobs on the DrayGo load board{total != null ? ` · ${total} total` : ""}</p>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
@@ -601,6 +559,7 @@ export default function JobsMapPage() {
             }}>
               <LoadMapView
                 loads={mapLoads}
+                live
                 fillHeight
                 onMarkerClick={(ids) => {
                   const load = mapLoads.find(l => l.id === ids[0]) ?? mapLoads.find(l => l.status === "hot") ?? mapLoads[0];
@@ -640,7 +599,7 @@ export default function JobsMapPage() {
                       ) : (
                         <div className="text-white/35 text-[11px] mt-0.5 flex items-center gap-1.5">
                           <span style={{ width: 5, height: 5, borderRadius: "50%", background: "#4ade80", display: "inline-block", animation: "pulse 2s infinite" }} />
-                          Live feed · {filtered.length} active
+                          Live feed · {filtered.length} {filtered.length === 1 ? "job" : "jobs"}
                         </div>
                       )}
                     </div>
@@ -659,9 +618,17 @@ export default function JobsMapPage() {
 
                 {/* Cards — flex-fill, no overflow */}
                 <div className="flex-1 flex flex-col px-3 py-3 overflow-hidden">
-                  {visibleLoads.length === 0 ? (
+                  {error ? (
+                    <div className="flex-1 flex items-center justify-center text-center px-4 text-[13px]" style={{ color: "#fca5a5" }}>
+                      Couldn&apos;t reach the jobs API ({error}). Retrying automatically.
+                    </div>
+                  ) : loading ? (
                     <div className="flex-1 flex items-center justify-center text-white/30 text-[13px]">
-                      No loads match current filters
+                      Loading jobs…
+                    </div>
+                  ) : visibleLoads.length === 0 ? (
+                    <div className="flex-1 flex items-center justify-center text-white/30 text-[13px]">
+                      {loads.length === 0 ? "No open container jobs right now" : "No jobs match current filters"}
                     </div>
                   ) : (
                     visibleLoads.map(load => (
@@ -679,7 +646,7 @@ export default function JobsMapPage() {
                 <div className="shrink-0 px-4 py-2.5 flex items-center justify-between"
                   style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}>
                   <span className="text-white/25 text-[10px]">Showing {visibleLoads.length} of {filtered.length}</span>
-                  <span className="text-white/25 text-[10px]">Updates every 3.5s</span>
+                  <span className="text-white/25 text-[10px]">Updates every 30s</span>
                 </div>
               </div>
             )}

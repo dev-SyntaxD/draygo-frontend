@@ -450,10 +450,10 @@ export default function LoadBoardPage() {
               { key: "import",       label: "Import",     icon: <ImportIcon size={16} /> },
               { key: "export",       label: "Export",     icon: <ExportIcon size={16} /> },
               { key: "refrigerated", label: "Reefer",     icon: <ReeferIcon size={16} /> },
-              { key: "flat_rack",    label: "Flat Rack",  icon: <FlatRackIcon size={16} /> },
               { key: "hot_load",     label: "Hot Load",   icon: <HotIcon size={16} /> },
               { key: "urgent_load",  label: "Urgent",     icon: <UrgentIcon size={16} /> },
               { key: "hazmat",       label: "Hazmat",     icon: <HazmatIcon size={16} /> },
+              { key: "flat_rack",    label: "Flat Rack",  icon: <FlatRackIcon size={16} /> },
             ] as { key: BoardTab; label: string; icon: React.ReactNode }[]).map(t => (
               <Pill key={t.key} active={activeTab === t.key} onClick={() => setActiveTab(t.key)}>{t.icon}{t.label}</Pill>
             ))}
