@@ -107,7 +107,7 @@ interface Props {
 
 /* ─── Static map layer (never re-renders after topo loads) ────────────── */
 function StateLayer({ topo }: { topo: Record<string, unknown> }) {
-  const statesGeo = useMemo(() => feature(topo as never, (topo as { objects: { states: unknown } }).objects.states) as { features: { type: string; geometry: unknown; properties: Record<string, unknown> }[] }, [topo]);
+  const statesGeo = useMemo(() => feature(topo as never, (topo as { objects: { states: never } }).objects.states) as unknown as { features: { type: string; geometry: unknown; properties: Record<string, unknown> }[] }, [topo]);
   const paths = useMemo(() =>
     statesGeo.features.map((f, i: number) => (
       <path key={i} d={pathGen(f as never) ?? ""} fill="rgba(11,30,53,0.70)" stroke="rgba(255,255,255,0.10)" strokeWidth="0.6" />
