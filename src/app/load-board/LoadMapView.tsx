@@ -97,12 +97,16 @@ interface LoadItem {
   id: string; origin: string; dest: string;
   rate: number; miles: number; type: string;
   status?: string; avail?: string;
+  /** [lat, lng]; falls back to LOAD_COORDS for the sample loads */
+  coords?: [number, number] | null;
 }
 
 interface Props {
   loads: LoadItem[];
   onMarkerClick: (ids: string[]) => void;
   fillHeight?: boolean;
+  /** Real loads: no decorative clusters, markers on ports kept, total = loads.length */
+  live?: boolean;
 }
 
 /* ─── Static map layer (never re-renders after topo loads) ────────────── */
@@ -116,7 +120,7 @@ function StateLayer({ topo }: { topo: Record<string, unknown> }) {
   return <>{paths}</>;
 }
 
-export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props) {
+export default function LoadMapView({ loads, onMarkerClick, fillHeight, live = false }: Props) {
   const [topo, setTopo] = useState<Record<string, unknown> | null>(null);
   const [clusters, setClusters] = useState<ClusterState[]>(seedClusters);
   const tickRef = useRef(0);
@@ -165,7 +169,7 @@ export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props)
   const markers = useMemo(() => {
     const result: { x: number; y: number; ids: string[]; loads: LoadItem[] }[] = [];
     loads.forEach(load => {
-      const coords = LOAD_COORDS[load.id];
+      const coords = load.coords ?? LOAD_COORDS[load.id];
       if (!coords) return;
       const pt = proj([coords[1], coords[0]]);
       if (!pt) return;
@@ -183,7 +187,7 @@ export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props)
     return "#4ade80";
   }
 
-  const totalVisible = clusters.reduce((s, c) => c.opacity > 0.5 ? s + c.count : s, 0);
+  const totalVisible = live ? loads.length : clusters.reduce((s, c) => c.opacity > 0.5 ? s + c.count : s, 0);
 
   if (!topo) {
     return (
@@ -203,7 +207,7 @@ export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props)
         <StateLayer topo={topo} />
 
         {/* Animated clusters — only this part re-renders on tick */}
-        {clusters.map(c => {
+        {!live && clusters.map(c => {
           const pt = CLUSTER_PTS.find(p => p.id === c.id);
           if (!pt) return null;
           const r = c.count >= 20 ? 18 : c.count >= 10 ? 15 : 12;
@@ -219,7 +223,7 @@ export default function LoadMapView({ loads, onMarkerClick, fillHeight }: Props)
         })}
 
         {/* Active load markers — skip any that sit on a port terminal */}
-        {markers.filter(m => !PORT_PTS.some(pt => Math.hypot(m.x - pt.x, m.y - pt.y) < 26)).map((m, i) => {
+        {markers.filter(m => live || !PORT_PTS.some(pt => Math.hypot(m.x - pt.x, m.y - pt.y) < 26)).map((m, i) => {
           const count = m.ids.length;
           const r = count > 1 ? 19 : 16;
           const color = markerColor(m.loads);

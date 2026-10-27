@@ -4,36 +4,10 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "./LoadMapView";
+import { fetchBoardJobs, toBoardLoad, type BoardLoad, type BoardTab } from "@/lib/load-board-api";
 
-const LOADS = [
-  { id: "DG-4821", mode: "Drayage",    origin: "LA/Long Beach",  terminal: "APM Terminal",   dest: "Ontario, CA",      container: "40' HC",  miles: 58,  weight: "42K", rate: 1850, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "07:00 AM", dropoffTime: "10:30 AM", fsc: "19.5%" },
-  { id: "DG-4822", mode: "Drayage",    origin: "NY/NJ Port",     terminal: "Maher Terminal", dest: "Newark, NJ",       container: "20' Std", miles: 12,  weight: "28K", rate: 650,  avail: "Today",    status: "available", type: "dry",      pickupTime: "09:00 AM", dropoffTime: "11:00 AM", fsc: "17.2%" },
-  { id: "DG-4823", mode: "Intermodal", origin: "Savannah, GA",   terminal: "GPA Garden City",dest: "Atlanta, GA",      container: "40' Std", miles: 246, weight: "35K", rate: 2200, avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "06:30 AM", dropoffTime: "02:00 PM", fsc: "21.0%" },
-  { id: "DG-4824", mode: "Drayage",    origin: "Houston, TX",    terminal: "Bayport Term.",  dest: "Pasadena, TX",     container: "45' HC",  miles: 34,  weight: "44K", rate: 1100, avail: "Today",    status: "available", type: "hazmat",   pickupTime: "10:00 AM", dropoffTime: "12:30 PM", fsc: "18.8%" },
-  { id: "DG-4825", mode: "Port→Port",  origin: "Seattle, WA",    terminal: "SSA T-18",       dest: "Tacoma, WA",       container: "20' Rfr", miles: 28,  weight: "18K", rate: 980,  avail: "Today",    status: "hot",       type: "reefer",   pickupTime: "08:00 AM", dropoffTime: "10:00 AM", fsc: "22.3%" },
-  { id: "DG-4826", mode: "Drayage",    origin: "Miami, FL",      terminal: "PortMiami D",    dest: "Medley, FL",       container: "40' HC",  miles: 22,  weight: "38K", rate: 875,  avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "07:30 AM", dropoffTime: "09:30 AM", fsc: "16.5%" },
-  { id: "DG-4827", mode: "Intermodal", origin: "Chicago, IL",    terminal: "BNSF Alliance",  dest: "Indianapolis, IN", container: "53' Std", miles: 184, weight: "41K", rate: 1750, avail: "Jun 17",   status: "available", type: "urgent",   pickupTime: "05:00 AM", dropoffTime: "01:00 PM", fsc: "20.1%" },
-  { id: "DG-4828", mode: "Drayage",    origin: "Norfolk, VA",    terminal: "NIT Terminal",   dest: "Richmond, VA",     container: "40' Std", miles: 95,  weight: "30K", rate: 1200, avail: "Today",    status: "hot",       type: "hot_load", pickupTime: "06:00 AM", dropoffTime: "09:30 AM", fsc: "23.7%" },
-  { id: "DG-4829", mode: "Drayage",    origin: "Baltimore, MD",  terminal: "Seagirt Marine", dest: "Frederick, MD",    container: "20' Std", miles: 62,  weight: "22K", rate: 890,  avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "08:30 AM", dropoffTime: "11:00 AM", fsc: "18.0%" },
-  { id: "DG-4830", mode: "Port→Port",  origin: "LA/LB — TTI",   terminal: "TTI Terminal",   dest: "LA/LB — Trapac",   container: "40' HC",  miles: 8,   weight: "36K", rate: 420,  avail: "Today",    status: "available", type: "flat",     pickupTime: "11:00 AM", dropoffTime: "12:00 PM", fsc: "15.9%" },
-  { id: "DG-4831", mode: "Intermodal", origin: "Dallas, TX",     terminal: "BNSF Alliance",  dest: "Memphis, TN",      container: "40' Std", miles: 468, weight: "32K", rate: 3100, avail: "Jun 17",   status: "available", type: "urgent",   pickupTime: "04:00 AM", dropoffTime: "03:00 PM", fsc: "21.8%" },
-  { id: "DG-4832", mode: "Drayage",    origin: "Charleston, SC", terminal: "Wando Welch",    dest: "Greenville, SC",   container: "45' HC",  miles: 218, weight: "43K", rate: 2400, avail: "Tomorrow", status: "hot",       type: "hot_load", pickupTime: "07:00 AM", dropoffTime: "01:30 PM", fsc: "24.5%" },
-];
+const POLL_MS = 30_000;
 
-const LIVE_POOL = [
-  { id: "DG-4833", mode: "Drayage",    origin: "Boston, MA",     terminal: "Conley Term.",   dest: "Worcester, MA",    container: "40' HC",  miles: 45,  weight: "34K", rate: 1300, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "08:00 AM", dropoffTime: "10:30 AM", fsc: "20.4%" },
-  { id: "DG-4834", mode: "Intermodal", origin: "Portland, OR",   terminal: "Terminal 6",     dest: "Eugene, OR",       container: "40' Std", miles: 113, weight: "29K", rate: 1650, avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "06:00 AM", dropoffTime: "10:00 AM", fsc: "17.8%" },
-  { id: "DG-4835", mode: "Drayage",    origin: "Tampa, FL",      terminal: "Port Tampa",     dest: "Orlando, FL",      container: "20' Std", miles: 78,  weight: "25K", rate: 960,  avail: "Today",    status: "available", type: "hazmat",   pickupTime: "09:30 AM", dropoffTime: "12:00 PM", fsc: "19.1%" },
-  { id: "DG-4836", mode: "Port→Port",  origin: "Tacoma, WA",     terminal: "T-4 Terminal",   dest: "Seattle, WA",      container: "45' HC",  miles: 31,  weight: "40K", rate: 780,  avail: "Today",    status: "hot",       type: "flat",     pickupTime: "07:00 AM", dropoffTime: "09:00 AM", fsc: "22.0%" },
-  { id: "DG-4837", mode: "Drayage",    origin: "Oakland, CA",    terminal: "Outer Harbor",   dest: "Stockton, CA",     container: "40' HC",  miles: 82,  weight: "37K", rate: 1450, avail: "Tomorrow", status: "available", type: "reefer",   pickupTime: "10:00 AM", dropoffTime: "01:30 PM", fsc: "18.5%" },
-  { id: "DG-4838", mode: "Intermodal", origin: "Detroit, MI",    terminal: "Conrail Yard",   dest: "Columbus, OH",     container: "53' Std", miles: 165, weight: "44K", rate: 2100, avail: "Jun 27",   status: "available", type: "urgent",   pickupTime: "05:30 AM", dropoffTime: "11:00 AM", fsc: "21.3%" },
-  { id: "DG-4839", mode: "Drayage",    origin: "San Diego, CA",  terminal: "National City",  dest: "Los Angeles, CA",  container: "20' Rfr", miles: 118, weight: "18K", rate: 1580, avail: "Today",    status: "hot",       type: "hot_load", pickupTime: "06:30 AM", dropoffTime: "10:30 AM", fsc: "24.2%" },
-  { id: "DG-4840", mode: "Drayage",    origin: "Wilmington, DE", terminal: "Port of Wilm.",  dest: "Philadelphia, PA", container: "40' Std", miles: 28,  weight: "31K", rate: 740,  avail: "Tomorrow", status: "available", type: "dry",      pickupTime: "08:00 AM", dropoffTime: "09:30 AM", fsc: "16.7%" },
-  { id: "DG-4841", mode: "Drayage",    origin: "Philadelphia, PA",terminal: "PhilaPORT",     dest: "Allentown, PA",    container: "40' HC",  miles: 59,  weight: "39K", rate: 1090, avail: "Today",    status: "available", type: "dry",      pickupTime: "09:00 AM", dropoffTime: "11:30 AM", fsc: "18.9%" },
-  { id: "DG-4842", mode: "Intermodal", origin: "Kansas City, MO",terminal: "BNSF Intermodal",dest: "Wichita, KS",      container: "53' Std", miles: 202, weight: "38K", rate: 2350, avail: "Jun 27",   status: "available", type: "urgent",   pickupTime: "04:30 AM", dropoffTime: "12:00 PM", fsc: "20.6%" },
-  { id: "DG-4843", mode: "Drayage",    origin: "New Orleans, LA",terminal: "ICTSI Louisiana",dest: "Baton Rouge, LA",  container: "40' HC",  miles: 81,  weight: "42K", rate: 1480, avail: "Today",    status: "hot",       type: "dry",      pickupTime: "07:30 AM", dropoffTime: "10:30 AM", fsc: "23.1%" },
-  { id: "DG-4844", mode: "Port→Port",  origin: "Long Beach, CA", terminal: "Pier J",         dest: "LA/LB — Yusen",   container: "40' Std", miles: 5,   weight: "33K", rate: 310,  avail: "Today",    status: "available", type: "flat",     pickupTime: "01:00 PM", dropoffTime: "02:00 PM", fsc: "15.5%" },
-];
 
 const DryIcon = ({ size = 20 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 45.16 45.16" fill="#facc15" xmlns="http://www.w3.org/2000/svg" style={{ display: "block", flexShrink: 0 }}>
@@ -89,23 +63,6 @@ const TankIcon = ({ size = 20 }: { size?: number }) => (
 
 
 
-const WEATHER_POOL = [
-  { temp: 72, label: "Sunny",   icon: "☀️" },
-  { temp: 68, label: "Cloudy",  icon: "☁️" },
-  { temp: 88, label: "Hot",     icon: "🌡️" },
-  { temp: 64, label: "Partly",  icon: "⛅" },
-  { temp: 91, label: "Humid",   icon: "🌤️" },
-  { temp: 75, label: "Breezy",  icon: "🌬️" },
-];
-
-function fmtAvail(avail: string): string {
-  const today = new Date();
-  const fmt = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  if (avail === "Today") return fmt(today);
-  if (avail === "Tomorrow") { const t = new Date(today); t.setDate(t.getDate() + 1); return fmt(t); }
-  return avail;
-}
-
 const TYPE_CHIP_LB: Record<string, { icon: React.ReactNode; label: string; color: string }> = {
   dry:      { label: "Dry",       color: "#facc15", icon: <DryIcon size={11} /> },
   reefer:   { label: "Reefer",    color: "#38bdf8", icon: <ReeferIcon size={11} /> },
@@ -146,7 +103,7 @@ const C = {
 };
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
-function BookingDialog({ onClose }: { onClose: () => void }) {
+function BookingDialog({ count, onClose }: { count: number; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(4,7,14,0.78)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
@@ -159,7 +116,7 @@ function BookingDialog({ onClose }: { onClose: () => void }) {
             <h2 className="text-white text-[22px] font-bold leading-tight">Booking Info</h2>
             <div className="flex items-center gap-1.5 mt-1.5">
               <span className="w-2 h-2 rounded-full animate-pulse inline-block" style={{ background: C.green }} />
-              <span className="text-[12px]" style={{ color: C.dim }}>247 loads available now</span>
+              <span className="text-[12px]" style={{ color: C.dim }}>{count} {count === 1 ? "load" : "loads"} available now</span>
             </div>
           </div>
           <button onClick={onClose} aria-label="Close" className="w-9 h-9 rounded-lg flex items-center justify-center transition hover:bg-white/10" style={{ border: `1px solid ${C.border}` }}>
@@ -187,11 +144,11 @@ function BookingDialog({ onClose }: { onClose: () => void }) {
   );
 }
 
-function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load: typeof LOADS[0]; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
+function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load?: BoardLoad; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
   const [hovered, setHovered] = useState(false);
   const cardStyle: React.CSSProperties = { background: C.card, border: `1px solid ${C.border}`, borderRadius: 16 };
 
-  if (refreshing) {
+  if (refreshing || !load) {
     return (
       <div className="relative overflow-hidden flex flex-col" style={{ ...cardStyle, minHeight: 360 }}>
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%)", backgroundSize: "200% 100%", animation: "shimmerSweep 1.1s ease-in-out infinite" }} />
@@ -215,9 +172,6 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
   const num     = String(idx + 1).padStart(2, "0");
   const chip    = TYPE_CHIP_LB[load.type];
   const icon    = isHot ? <HotIcon size={22} /> : (TYPE_ICON[load.type] ?? TYPE_ICON.import);
-  const weather = WEATHER_POOL[idx % WEATHER_POOL.length];
-  const state   = load.dest.split(",")[1]?.trim() ?? "";
-  const date    = fmtAvail(load.avail);
 
   return (
     <div className="relative flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
@@ -265,16 +219,18 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[18px] font-bold text-white truncate">{load.id}</span>
+            <span className="text-[18px] font-bold text-white truncate">{load.ref}</span>
             {isNew && <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{ background: "rgba(52,211,58,0.16)", color: C.green, letterSpacing: "0.08em", fontFamily: MONO }}>NEW</span>}
           </div>
-          <div className="text-[13px] mt-1 truncate" style={{ color: C.dim }}>{load.mode} · {load.container}</div>
-          <div className="text-[11px] mt-1.5" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.16em" }}>
-            POST · <span style={{ color: C.dim }}>{load.avail.toUpperCase()}</span>
-          </div>
+          <div className="text-[13px] mt-1 truncate" style={{ color: C.dim }}>{[load.mode, load.equipment].filter(Boolean).join(" · ")}</div>
+          {load.posted && (
+            <div className="text-[11px] mt-1.5" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.16em" }}>
+              POST · <span style={{ color: C.dim }}>{load.posted.toUpperCase()}</span>
+            </div>
+          )}
         </div>
         <div className="shrink-0 flex flex-col items-end gap-2.5">
-          <span className="text-[22px] font-extrabold text-white leading-none">${load.rate.toLocaleString()}</span>
+          <span className="text-[22px] font-extrabold text-white leading-none">{load.rate > 0 ? `$${load.rate.toLocaleString()}` : "—"}</span>
           {chip && (
             <span className="text-[10px] font-bold px-2.5 py-1 rounded" style={{ background: `${chip.color}1f`, color: chip.color, letterSpacing: "0.12em", fontFamily: MONO }}>
               {chip.label.toUpperCase()}
@@ -292,9 +248,9 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
             <span style={{ width: 14, height: 14, borderRadius: "50%", border: `3px solid ${C.green}`, flexShrink: 0 }} />
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-[14px] font-bold text-white truncate">{load.terminal}, {load.origin}</div>
-            <div className="text-[12px] mt-0.5" style={{ color: C.dim }}>Pickup · {date} · {load.pickupTime}</div>
-            <div className="text-[12px] mt-4" style={{ color: C.dim }}>Dropoff · {date} · {load.dropoffTime}</div>
+            <div className="text-[14px] font-bold text-white truncate">{[load.terminal, load.origin].filter(Boolean).join(", ")}</div>
+            <div className="text-[12px] mt-0.5" style={{ color: C.dim }}>Pickup · {[load.pickupDate, load.pickupTime].filter(Boolean).join(" · ")}</div>
+            <div className="text-[12px] mt-4" style={{ color: C.dim }}>Dropoff · {[load.dropoffDate, load.dropoffTime].filter(Boolean).join(" · ")}</div>
             <div className="text-[14px] font-bold text-white mt-0.5 truncate">{load.dest}</div>
           </div>
         </div>
@@ -304,9 +260,9 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
       <div className="px-5 pb-4">
         <div className="grid grid-cols-3 rounded-lg py-3" style={{ background: C.inset }}>
           {[
-            { label: "DISTANCE", value: `${load.miles}Mi`, color: C.blue },
+            { label: "DISTANCE", value: load.miles ? `${load.miles}Mi` : "—", color: C.blue },
             { label: "WEIGHT",   value: load.weight.toLowerCase(), color: C.orange },
-            { label: "TYPE",     value: load.container.replace(/['\s]/g, "").toUpperCase(), color: C.lime },
+            { label: "TYPE",     value: (chip?.label ?? load.type).toUpperCase(), color: C.lime },
           ].map((d, i) => (
             <div key={d.label} className="text-center px-1" style={{ borderLeft: i ? "1.5px solid rgba(255,255,255,0.22)" : "none" }}>
               <div className="text-[10px]" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.18em" }}>{d.label}</div>
@@ -316,16 +272,12 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
         </div>
       </div>
 
-      {/* Footer: weather · actions */}
+      {/* Footer: status · actions */}
       <div className="px-5 pb-5 mt-auto flex items-center gap-3">
         <div className="flex-1 min-w-0">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[22px] font-extrabold text-white leading-none">{weather.temp}</span>
-            <span className="text-[10px]" style={{ color: C.faint, fontFamily: MONO, letterSpacing: "0.1em" }}>°F/C</span>
-            <span style={{ fontSize: 13 }}>{weather.icon}</span>
-          </div>
+          <div className="text-[14px] font-bold text-white truncate">{load.statusLabel || "Available"}</div>
           <div className="text-[11px] mt-1 truncate" style={{ color: C.faint }}>
-            {weather.temp - 13}°/{weather.temp + 3}° Feels like {weather.temp}°{state && ` · ${state}`}
+            {isHot ? "Driver Express" : "Port board"}
           </div>
         </div>
         <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-lg transition hover:bg-white/5"
@@ -359,52 +311,83 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 
 export default function LoadBoardPage() {
   const [showDialog, setShowDialog] = useState(false);
-  const [activeMode, setActiveMode] = useState("all");
-  const [activeType, setActiveType] = useState("all");
+  const [activeTab, setActiveTab]   = useState<BoardTab>("all");
   const [viewMode, setViewMode]     = useState<"list" | "map">("list");
-  const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [liveLoads, setLiveLoads]   = useState<typeof LOADS>(() => LOADS.slice(0, 9));
-  const [newIds, setNewIds]         = useState<Set<string>>(new Set(LOADS.slice(0, 3).map(l => l.id)));
-  const [showSkeleton, setShowSkeleton] = useState(false);
-  const poolIdxRef = useRef(0);
+  // null = every date; clicking the active date clears it.
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [loads, setLoads]           = useState<BoardLoad[]>([]);
+  const [total, setTotal]           = useState<number | null>(null);
+  const [cursor, setCursor]         = useState<string | null>(null);
+  const [loading, setLoading]       = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError]           = useState<string | null>(null);
+  const [newIds, setNewIds]         = useState<Set<string>>(new Set());
+  const knownIdsRef = useRef<Set<string>>(new Set());
 
   const dates = useMemo(() => {
     const today = new Date();
-    const todayKey = today.toISOString().slice(0, 10);
+    const localKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const todayKey = localKey(today);
     return Array.from({ length: 14 }, (_, i) => {
       const d = new Date(today);
       d.setDate(today.getDate() + i - 1);
-      const key = d.toISOString().slice(0, 10);
+      const key = localKey(d);
       return { key, day: d.toLocaleDateString("en-US", { weekday: "short" }), date: d.getDate(), past: key < todayKey };
     });
   }, []);
 
-  // New loads arrive every 10s.
+  // First page on load / filter change, then refresh it every POLL_MS; loads not seen before get a NEW badge.
   useEffect(() => {
-    const timer = setInterval(() => {
-      const next = LIVE_POOL[poolIdxRef.current % LIVE_POOL.length];
-      poolIdxRef.current += 1;
-      setShowSkeleton(true);
-      setTimeout(() => {
-        setShowSkeleton(false);
-        setLiveLoads(prev => [next, ...prev.filter(l => l.id !== next.id)].slice(0, 9));
-        setNewIds(prev => new Set([...prev, next.id]));
-        setTimeout(() => {
-          setNewIds(prev => { const s = new Set(prev); s.delete(next.id); return s; });
-        }, 4000);
-      }, 500);
-    }, 10000);
-    return () => clearInterval(timer);
-  }, []);
+    const ctrl = new AbortController();
+    let first = true;
+    knownIdsRef.current = new Set();
+    setLoading(true);
+    setLoads([]);
+    setNewIds(new Set());
 
-  const filtered = liveLoads.filter(l => {
-    const modeOk = activeMode === "all"
-      || (activeMode === "drayage"   && l.mode === "Drayage")
-      || (activeMode === "pp"        && l.mode === "Port→Port")
-      || (activeMode === "intermodal"&& l.mode === "Intermodal");
-    const typeOk = activeType === "all" || l.type === activeType;
-    return modeOk && typeOk;
-  });
+    const load = () =>
+      fetchBoardJobs({ jobTab: activeTab, pickupDate: selectedDate ?? undefined }, ctrl.signal)
+        .then(page => {
+          const next = page.data.map(toBoardLoad);
+          if (!first) {
+            const fresh = next.filter(l => !knownIdsRef.current.has(l.id)).map(l => l.id);
+            if (fresh.length) {
+              setNewIds(prev => new Set([...prev, ...fresh]));
+              setTimeout(() => setNewIds(prev => { const s = new Set(prev); fresh.forEach(id => s.delete(id)); return s; }), 4000);
+            }
+          }
+          next.forEach(l => knownIdsRef.current.add(l.id));
+          first = false;
+          setLoads(next);
+          setCursor(page.hasMore ? page.nextCursor : null);
+          if (page.total != null) setTotal(page.total);
+          setError(null);
+        })
+        .catch(err => {
+          if (!ctrl.signal.aborted) setError(err instanceof Error ? err.message : "Could not load the board");
+        })
+        .finally(() => { if (!ctrl.signal.aborted) setLoading(false); });
+
+    load();
+    const timer = setInterval(load, POLL_MS);
+    return () => { ctrl.abort(); clearInterval(timer); };
+  }, [activeTab, selectedDate]);
+
+  const loadMore = () => {
+    if (!cursor || loadingMore) return;
+    setLoadingMore(true);
+    fetchBoardJobs({ jobTab: activeTab, pickupDate: selectedDate ?? undefined, cursor })
+      .then(page => {
+        const more = page.data.map(toBoardLoad);
+        more.forEach(l => knownIdsRef.current.add(l.id));
+        setLoads(prev => [...prev, ...more.filter(l => !prev.some(p => p.id === l.id))]);
+        setCursor(page.hasMore ? page.nextCursor : null);
+      })
+      .catch(err => setError(err instanceof Error ? err.message : "Could not load more loads"))
+      .finally(() => setLoadingMore(false));
+  };
+
+  const count = total ?? loads.length;
 
   return (
     <div style={{ background: C.bg, minHeight: "100vh", color: C.text }}>
@@ -418,7 +401,7 @@ export default function LoadBoardPage() {
         }
       `}</style>
       <Nav />
-      {showDialog && <BookingDialog onClose={() => setShowDialog(false)} />}
+      {showDialog && <BookingDialog count={count} onClose={() => setShowDialog(false)} />}
 
       <section className="py-10">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
@@ -427,7 +410,7 @@ export default function LoadBoardPage() {
           <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
             <div>
               <h1 className="text-[32px] font-bold text-white leading-tight">Load Board</h1>
-              <p className="text-[16px] mt-1" style={{ color: C.dim }}>{filtered.length} loads available near you</p>
+              <p className="text-[16px] mt-1" style={{ color: C.dim }}>{loading ? "Loading loads…" : `${count} ${count === 1 ? "load" : "loads"} available`}</p>
             </div>
             <div className="flex rounded-xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
               {(["list", "map"] as const).map(mode => (
@@ -448,7 +431,7 @@ export default function LoadBoardPage() {
             {dates.map(d => {
               const active = selectedDate === d.key;
               return (
-                <button key={d.key} onClick={() => setSelectedDate(d.key)}
+                <button key={d.key} onClick={() => setSelectedDate(active ? null : d.key)}
                   className="shrink-0 flex flex-col items-center justify-center rounded-2xl transition-all"
                   style={{ width: 76, height: 92, background: active ? C.green : C.card, border: `1px solid ${active ? C.green : C.border}` }}>
                   <span className="text-[14px]" style={{ color: active ? "#0b3d10" : C.dim }}>{d.day}</span>
@@ -460,60 +443,61 @@ export default function LoadBoardPage() {
           </div>
 
           {/* Filters */}
-          <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 mb-3">
-            {[
-              { key: "all",      label: "All Types",   icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg> },
-              { key: "dry",      label: "Dry",         icon: <DryIcon size={16} /> },
-              { key: "reefer",   label: "Reefer",      icon: <ReeferIcon size={16} /> },
-              { key: "flat",     label: "Flatbed",     icon: <FlatRackIcon size={16} /> },
-              { key: "hot_load", label: "Hot Load",    icon: <HotIcon size={16} /> },
-              { key: "urgent",   label: "Urgent",      icon: <UrgentIcon size={16} /> },
-              { key: "hazmat",   label: "Hazmat",      icon: <HazmatIcon size={16} /> },
-              { key: "tank",     label: "Tank",        icon: <TankIcon size={16} /> },
-            ].map(t => (
-              <Pill key={t.key} active={activeType === t.key} onClick={() => setActiveType(t.key)}>{t.icon}{t.label}</Pill>
+          {/* Filters (the API's load-board tabs) */}
+          <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 mb-6">
+            {([
+              { key: "all",          label: "All Loads",  icon: <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg> },
+              { key: "import",       label: "Import",     icon: <ImportIcon size={16} /> },
+              { key: "export",       label: "Export",     icon: <ExportIcon size={16} /> },
+              { key: "refrigerated", label: "Reefer",     icon: <ReeferIcon size={16} /> },
+              { key: "flat_rack",    label: "Flat Rack",  icon: <FlatRackIcon size={16} /> },
+              { key: "hot_load",     label: "Hot Load",   icon: <HotIcon size={16} /> },
+              { key: "urgent_load",  label: "Urgent",     icon: <UrgentIcon size={16} /> },
+              { key: "hazmat",       label: "Hazmat",     icon: <HazmatIcon size={16} /> },
+            ] as { key: BoardTab; label: string; icon: React.ReactNode }[]).map(t => (
+              <Pill key={t.key} active={activeTab === t.key} onClick={() => setActiveTab(t.key)}>{t.icon}{t.label}</Pill>
             ))}
           </div>
-          <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1 mb-6">
-            {[
-              { key: "all",        label: "All Modes" },
-              { key: "drayage",    label: "Drayage" },
-              { key: "intermodal", label: "Intermodal" },
-              { key: "pp",         label: "Port→Port" },
-            ].map(t => (
-              <button key={t.key} onClick={() => setActiveMode(t.key)}
-                className="shrink-0 text-[12px] font-semibold rounded-lg transition"
-                style={{
-                  padding: "6px 14px",
-                  background: activeMode === t.key ? "rgba(52,211,58,0.14)" : "transparent",
-                  color: activeMode === t.key ? C.green : C.faint,
-                  border: `1px solid ${activeMode === t.key ? "rgba(52,211,58,0.45)" : C.border}`,
-                }}>
-                {t.label}
-              </button>
-            ))}
-          </div>
+
+          {error && (
+            <div className="rounded-xl px-4 py-3 mb-5 text-[13px]" style={{ background: "rgba(239,68,68,0.10)", border: "1px solid rgba(239,68,68,0.35)", color: "#fca5a5" }}>
+              Couldn&apos;t reach the load board ({error}). Retrying automatically.
+            </div>
+          )}
 
           {/* Map or cards */}
           {viewMode === "map" ? (
             <div className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
-              <LoadMapView loads={filtered} onMarkerClick={() => setShowDialog(true)} />
+              <LoadMapView loads={loads} live onMarkerClick={() => setShowDialog(true)} />
             </div>
-          ) : filtered.length === 0 && !showSkeleton ? (
+          ) : loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {Array.from({ length: 6 }, (_, i) => <LoadCard key={`skeleton-${i}`} idx={i} onClick={() => {}} refreshing />)}
+            </div>
+          ) : loads.length === 0 ? (
             <div className="rounded-2xl py-16 text-center" style={{ background: C.card, border: `1px solid ${C.border}`, color: C.dim }}>
               No loads match these filters right now.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-              {showSkeleton && <LoadCard key="__skeleton__" load={LOADS[0]} idx={0} onClick={() => {}} refreshing />}
-              {filtered.slice(0, showSkeleton ? 8 : 9).map((load, idx) => (
-                <LoadCard key={load.id} load={load} idx={showSkeleton ? idx + 1 : idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
+              {loads.map((load, idx) => (
+                <LoadCard key={load.id} load={load} idx={idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
               ))}
             </div>
           )}
 
+          {viewMode === "list" && cursor && !loading && (
+            <div className="flex justify-center mt-6">
+              <button onClick={loadMore} disabled={loadingMore}
+                className="text-[13px] font-bold rounded-lg transition hover:bg-white/5 disabled:opacity-60"
+                style={{ padding: "11px 22px", border: `1px solid ${C.border}`, background: C.card, color: C.text }}>
+                {loadingMore ? "Loading…" : "Load more"}
+              </button>
+            </div>
+          )}
+
           <div className="flex items-center justify-between mt-6 text-[13px]">
-            <span style={{ color: C.faint }}>{filtered.length} loads · live feed</span>
+            <span style={{ color: C.faint }}>Showing {loads.length} of {count} loads · live feed</span>
             <button onClick={() => setShowDialog(true)} className="font-bold transition hover:opacity-80" style={{ color: C.green }}>+ Post a Load</button>
           </div>
         </div>
