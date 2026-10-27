@@ -96,49 +96,20 @@ export default function DraychainPlans() {
     <section id="draychain" style={{ background: "radial-gradient(ellipse 70% 90% at 15% 50%, rgba(252,11,5,0.10) 0%, transparent 65%), radial-gradient(ellipse 60% 70% at 85% 30%, rgba(252,11,5,0.06) 0%, transparent 55%), #060f1e", padding: "80px 24px 96px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
       <style>{`
         .dc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-        .dc-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
         @media (max-width:1024px){.dc-grid{grid-template-columns:repeat(2,1fr)}}
-        @media (max-width:640px){.dc-grid,.dc-steps{grid-template-columns:1fr}}
+        @media (max-width:640px){.dc-grid{grid-template-columns:1fr}}
         .dc-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:12px 14px;color:#fff;font-size:15px;outline:none}
         .dc-input:focus{border-color:${ACCENT}}
       `}</style>
       <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 48 }}>
-          <img src={asset("/logo-draychain.png")} alt="DrayChain" style={{ height: 96, width: "auto", margin: "0 auto 20px", display: "block" }} />
-          <h2 style={{ fontSize: "clamp(32px,4vw,52px)", fontWeight: 900, color: "#fff", lineHeight: 1.05, margin: "0 0 14px" }}>
-            Pricing
-          </h2>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[11px] font-semibold mb-5 rounded" style={{ background: "rgba(252,11,5,0.12)", border: "1px solid rgba(252,11,5,0.4)", color: "#fff" }}>
-            <span style={{ width: 6, height: 6, borderRadius: "50%", background: ACCENT, display: "inline-block" }} />
-            Powered by DrayChain
-          </div>
-          <p style={{ color: "rgba(255,255,255,0.55)", fontSize: 16, maxWidth: 560, margin: "0 auto" }}>
-            Connect your company&apos;s DrayChain organization once, then buy credits for tolls, permits and verified documents. Every shipper, carrier and broker on your team draws from the same balance.
-          </p>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10, marginTop: 20, padding: "8px 16px", borderRadius: 999, background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.12)", fontSize: 14, color: "rgba(255,255,255,0.75)" }}>
-            <b style={{ color: "#fff" }}>{money(custom.centsPerCredit)}</b>
-            <span style={{ color: ACCENT }}>=</span>
-            <b style={{ color: ACCENT }}>1 credit</b>
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
+          <div className="inline-flex items-center flex-wrap justify-center gap-3 font-semibold rounded-lg" style={{ padding: "10px 20px", fontSize: 17, background: "rgba(252,11,5,0.12)", border: "1px solid rgba(252,11,5,0.4)", color: "#fff" }}>
+            <img src={asset("/draychain-coin.png")} alt="" style={{ width: 30, height: 30 }} />
+            <span>Prices powered by</span>
+            <img src={asset("/draychain-wordmark.png")} alt="DrayChain" style={{ height: 22, width: "auto" }} />
+            <span>platform</span>
           </div>
         </div>
-
-        {/* How it works */}
-        <div className="dc-steps" style={{ maxWidth: 960, margin: "0 auto 56px" }}>
-          {[
-            { t: "Connect your company", d: "Enter the email of a DrayChain member who can buy credits for your organization." },
-            { t: "Verify the code", d: "DrayChain emails a 6-digit code to that member. Enter it to link the two accounts." },
-            { t: "Checkout securely", d: "Pick a plan and pay on DrayChain checkout. Credits land on your DrayGo account." },
-          ].map((s, i) => (
-            <div key={s.t} style={{ display: "flex", gap: 14, alignItems: "flex-start", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "18px 20px" }}>
-              <span style={{ flexShrink: 0, width: 28, height: 28, borderRadius: "50%", background: "rgba(252,11,5,0.14)", border: "1px solid rgba(252,11,5,0.5)", color: ACCENT, fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{i + 1}</span>
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", marginBottom: 4 }}>{s.t}</div>
-                <div style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>{s.d}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-
         <div className="dc-grid">
           {plans.map((p) => {
             const hi = p.isRecommended;
