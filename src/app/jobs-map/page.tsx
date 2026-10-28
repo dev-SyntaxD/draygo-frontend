@@ -448,7 +448,7 @@ export default function JobsMapPage() {
   const visibleLoads = filtered.slice(0, SIDEBAR_MAX);
 
   return (
-    <div style={{ position: "relative", background: "#05101c", overflow: "hidden" }}>
+    <div style={{ position: "relative", background: "#05101c", overflow: "clip" }}>
       <div style={{ position: "relative" }}>
       <Nav />
 

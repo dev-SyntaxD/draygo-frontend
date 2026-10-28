@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: "How it Works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact", highlight: true },
+  { label: "Contact", href: "/contact" },
 ];
 
 const linkCls = "text-[13px] font-medium text-white/80 hover:text-white transition-colors whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none active:outline-none";
@@ -33,6 +33,10 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   else if (isCarriers) currentRole = "carriers";
 
   const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : "#fc0b05";
+
+  // Static export uses trailing slashes ("/pricing/"), so compare without them.
+  const current = (pathname || "/").replace(/\/+$/, "") || "/";
+  const isActive = (href: string) => (href === "/" ? current === "/" : current === href || current.startsWith(`${href}/`));
 
   return (
     <>
@@ -70,12 +74,12 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
         {/* Desktop nav links — always centered col */}
         <nav className="hidden lg:flex items-center gap-0 text-[13px]">
           {NAV_LINKS.map((l) => (
-            l.highlight ? (
-              <Link key={l.label} href={l.href}
-                className="text-[13px] font-semibold whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none active:outline-none relative"
-                style={{ padding: "6px 12px", color: "#fc0b05", animation: "navContactPulse 2.8s ease-in-out infinite" }}>
+            isActive(l.href) ? (
+              <Link key={l.label} href={l.href} aria-current="page"
+                className="text-[13px] font-semibold text-white whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none active:outline-none relative"
+                style={{ padding: "6px 12px" }}>
                 {l.label}
-                <span className="absolute bottom-0 left-3 right-3 h-[1.5px] rounded-full" style={{ background: "#fc0b05", animation: "navUnderline 2.8s ease-in-out infinite" }} />
+                <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full" style={{ background: accentColor }} />
               </Link>
             ) : (
               <Link key={l.label} href={l.href} className={linkCls} style={{ padding: "6px 12px" }}>
@@ -84,13 +88,9 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
             )
           ))}
         </nav>
-        <style>{`
-          @keyframes navContactPulse { 0%,100%{opacity:1;text-shadow:none} 50%{opacity:0.7;text-shadow:0 0 12px rgba(252,11,5,0.6)} }
-          @keyframes navUnderline { 0%,100%{transform:scaleX(1);opacity:0.6} 50%{transform:scaleX(0.4);opacity:1} }
-        `}</style>
 
-        {/* Right actions — right col */}
-        <div className="flex items-center gap-2 justify-end">
+        {/* Right actions — right col (pinned, since the centered nav is hidden on mobile) */}
+        <div className="col-start-3 flex items-center gap-2 justify-end">
           <a href={getLoginUrl(currentRole)} className="hidden sm:inline text-[13px] font-semibold text-white/90 hover:text-white transition whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none" style={{ padding: "6px 12px" }}>
             Sign in
           </a>
@@ -124,7 +124,14 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
         <div className="lg:hidden border-t border-white/10 px-6 py-4 space-y-1" style={{ background: "#08192b" }}>
           <div className="border-t border-white/10 pt-1">
             {NAV_LINKS.map((l) => (
-              <Link key={l.label} href={l.href} className="block py-2.5 px-3 text-[14px] text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
+              <Link
+                key={l.label}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`block py-2.5 px-3 text-[14px] rounded-md ${isActive(l.href) ? "font-semibold text-white bg-white/5" : "text-white/80 hover:text-white"}`}
+                style={{ borderLeft: `3px solid ${isActive(l.href) ? accentColor : "transparent"}` }}
+                onClick={() => setMobileOpen(false)}
+              >
                 {l.label}
               </Link>
             ))}
