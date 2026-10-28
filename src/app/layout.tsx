@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
       </head>
-      <body className="overflow-x-hidden">{children}</body>
+      <body className="overflow-x-clip">{children}</body>
     </html>
   );
 }
