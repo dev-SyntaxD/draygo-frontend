@@ -398,3 +398,10 @@
   .est-select{appearance:none;-webkit-appearance:none;padding:0.72rem 2.3rem 0.72rem 0.95rem;border:1px solid rgba(11,35,80,0.14);border-radius:10px;background-color:#fff;font-size:0.9rem;font-weight:600;color:var(--navy);cursor:pointer;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230B2350'%3e%3cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.06l3.71-3.83a.75.75 0 111.08 1.04l-4.25 4.39a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right .7rem center;background-size:1.05rem;}
   .est-empty{padding:46px;text-align:center;color:var(--muted);font-size:14px;}
   .no-scrollbar::-webkit-scrollbar{display:none;} .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+
+/* ===== DrayChain buy-credits flow (/pricing) — same look as draychain.com/buy-coins ===== */
+.dc-buy{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:#091631;background:#fff;}
+/* The site is flat (no shadows), but this flow uses rings for its selected state and the original's card shadows. */
+.dc-buy *{box-shadow:var(--tw-inset-shadow,0 0 #0000),var(--tw-inset-ring-shadow,0 0 #0000),var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow,0 0 #0000) !important;}
+.dc-buy :focus-visible{outline:2px solid #fc0b05;outline-offset:2px;border-radius:4px;}
+.dc-buy ::selection{background:rgba(252,11,5,0.25);}
