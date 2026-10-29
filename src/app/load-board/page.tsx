@@ -5,6 +5,9 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "./LoadMapView";
 import { fetchBoardJobs, toBoardLoad, type BoardLoad, type BoardTab } from "@/lib/load-board-api";
+import { ExplainerBand } from "@/components/marketing/Sections";
+import { getRegisterUrl as registerUrl } from "@/lib/site";
+import MarketingMotion from "@/components/marketing/MarketingMotion";
 
 const POLL_MS = 30_000;
 
@@ -133,7 +136,7 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
             </svg>
           </div>
           <p className="text-white font-semibold text-[16px]">Want to book this load?</p>
-          <p className="text-[13px] mt-2 leading-relaxed" style={{ color: C.dim }}>Sign in or create a free account to claim loads, view full details, and get paid in 48h.</p>
+          <p className="text-[13px] mt-2 leading-relaxed" style={{ color: C.dim }}>Sign in or create a free account to bid on loads and see full job details.</p>
         </div>
         <div className="px-6 pb-6 flex gap-3">
           <Link href="/login" className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</Link>
@@ -199,7 +202,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
         </div>
         <div className="text-center">
           <p className="text-[17px] font-bold text-white">Sign in to see details</p>
-          <p className="text-[13px] mt-1" style={{ color: C.dim }}>Claim loads, view full route &amp; get paid in 48h</p>
+          <p className="text-[13px] mt-1" style={{ color: C.dim }}>Bid on loads and see the full route</p>
         </div>
         <div className="flex gap-3 w-full mt-2" style={{ maxWidth: 340 }}>
           <Link href="/login" tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</Link>
@@ -401,6 +404,7 @@ export default function LoadBoardPage() {
         }
       `}</style>
       <Nav />
+      <MarketingMotion />
       {showDialog && <BookingDialog count={count} onClose={() => setShowDialog(false)} />}
 
       <section className="py-10">
@@ -503,6 +507,20 @@ export default function LoadBoardPage() {
         </div>
       </section>
 
+      <ExplainerBand
+        image="/media/container-truck-yard.jpg"
+        eyebrow="About the load board"
+        title="Live drayage loads, posted on DrayGo."
+        sub="Every load here is a real container job posted by a shipper or broker on DrayGo. Carriers bid with their rate; shippers and brokers compare bids and book."
+        points={[
+          { icon: "board", title: "For carriers", desc: "Filter by distance, container type, weight and size, then bid with your rate.", href: "/features/load-board" },
+          { icon: "gavel", title: "For shippers & brokers", desc: "Post a container job and collect bids from verified carriers.", href: "/features/carrier-bids" },
+          { icon: "badge", title: "Verified carriers", desc: "Carriers sign up with their MC/DOT number, checked against FMCSA data.", href: "/features/mc-dot-verification" },
+          { icon: "map", title: "Tracked to delivery", desc: "Booked loads are tracked live, with arrival and departure events at every stop.", href: "/features/live-tracking" },
+        ]}
+        primary={{ label: "Start hauling, free", href: registerUrl("carrier") }}
+        secondary={{ label: "Post a load", href: registerUrl("shipper") }}
+      />
       <Footer />
     </div>
   );

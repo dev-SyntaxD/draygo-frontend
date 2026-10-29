@@ -3,16 +3,18 @@ import { useState, useEffect } from "react";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import RevealInit from "@/components/RevealInit";
+import { BG, ImageSplit, Section } from "@/components/marketing/Sections";
+import MarketingMotion from "@/components/marketing/MarketingMotion";
 
 // ─── Get your FREE key: go to web3forms.com → enter info@draygo.net → click the email link ───
 const WEB3FORMS_KEY = "70a957d6-a4a7-44b0-a150-3e0f166f8100";
 
 const BULLETS = [
-  "Instant Drayage Rate Quotes",
-  "40+ U.S. Port & Rail Coverage",
-  "Real-Time Container Tracking",
-  "Carrier & Broker Platform",
-  "24/7 Network Support",
+  "Instant Itemised Drayage Quotes",
+  "Load Board & Verified Carriers",
+  "Live Container Tracking",
+  "Fleet, IFTA & 1099 Tools",
+  "Onboarding Help for Your Team",
 ];
 
 const ROLES = [
@@ -77,8 +79,8 @@ export default function ContactPage() {
   }
 
   const inputBase = {
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(255,255,255,0.10)",
+    background: "#ffffff",
+    border: "1px solid rgba(11,18,32,0.10)",
     outline: "none",
     transition: "border-color 0.2s ease, box-shadow 0.2s ease",
   };
@@ -93,6 +95,7 @@ export default function ContactPage() {
   return (
     <>
       <Nav />
+      <MarketingMotion />
       <RevealInit />
 
       <style>{`
@@ -105,7 +108,7 @@ export default function ContactPage() {
         @keyframes spin   { to{transform:rotate(360deg)} }
         @keyframes bulletIn { from{opacity:0;transform:translateX(-18px)} to{opacity:1;transform:translateX(0)} }
         @keyframes tickDraw { from{stroke-dashoffset:20} to{stroke-dashoffset:0} }
-        .field-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.38);margin-bottom:6px;display:block;text-transform:uppercase;transition:color .2s}
+        .field-label{font-size:11px;font-weight:600;letter-spacing:.08em;color:rgba(11,18,32,.55);margin-bottom:6px;display:block;text-transform:uppercase;transition:color .2s}
         .field-wrap:focus-within .field-label{color:rgba(252,11,5,.75)}
         .g1{animation:float 4s ease-in-out infinite}
         .g2{animation:float 5.5s ease-in-out .8s infinite}
@@ -118,8 +121,8 @@ export default function ContactPage() {
         .bullet-item.animated .tick-circle{transform:scale(1)}
       `}</style>
 
-      <section className="relative overflow-hidden min-h-screen flex items-center py-24"
-        style={{ background: "linear-gradient(150deg,#040d1a 0%,#081929 55%,#060e20 100%)" }}>
+      <section className="mk-light relative overflow-hidden min-h-screen flex items-center py-24"
+        style={{ background: "linear-gradient(150deg,#ffffff 0%,#f5f7fb 55%,#eef2f8 100%)" }}>
 
         {/* Background glows */}
         {mounted && (
@@ -127,8 +130,8 @@ export default function ContactPage() {
             <div className="g1 absolute w-[480px] h-[480px] rounded-full" style={{ background: "radial-gradient(circle,rgba(252,11,5,.08) 0%,transparent 70%)", top: "-5%", left: "-8%" }} />
             <div className="g2 absolute w-[340px] h-[340px] rounded-full" style={{ background: "radial-gradient(circle,rgba(58,95,192,.07) 0%,transparent 70%)", bottom: "8%", right: "3%" }} />
             <div className="g3 absolute w-[200px] h-[200px] rounded-full" style={{ background: "radial-gradient(circle,rgba(252,11,5,.06) 0%,transparent 70%)", top: "55%", left: "40%" }} />
-            <div className="g4 absolute w-[140px] h-[140px] rounded-full" style={{ background: "radial-gradient(circle,rgba(255,255,255,.03) 0%,transparent 70%)", top: "12%", right: "18%" }} />
-            <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px)", backgroundSize: "64px 64px" }} />
+            <div className="g4 absolute w-[140px] h-[140px] rounded-full" style={{ background: "radial-gradient(circle,rgba(11,18,32,.03) 0%,transparent 70%)", top: "12%", right: "18%" }} />
+            <div className="absolute inset-0" style={{ backgroundImage: "linear-gradient(rgba(11,18,32,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(11,18,32,.012) 1px,transparent 1px)", backgroundSize: "64px 64px" }} />
           </div>
         )}
 
@@ -145,7 +148,7 @@ export default function ContactPage() {
               <h1 className="display text-white leading-[1.06] mb-5"
                 style={{ fontSize: "clamp(34px, 4.5vw, 58px)" }}>
                 Get in Touch<br />
-                <span style={{ color: "rgba(255,255,255,0.45)" }}>with DrayGo</span>
+                <span style={{ color: "rgba(11,18,32,0.6)" }}>with DrayGo</span>
               </h1>
 
               <p className="text-white/50 mb-10 leading-relaxed" style={{ fontSize: 16, maxWidth: 390 }}>
@@ -168,12 +171,12 @@ export default function ContactPage() {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </div>
-                    <span className="text-[14px] font-medium" style={{ color: `rgba(255,255,255,${0.6 + i * 0.06})` }}>{b}</span>
+                    <span className="text-[14px] font-medium" style={{ color: "rgba(11,18,32,0.82)" }}>{b}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="pt-8" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="pt-8" style={{ borderTop: "1px solid rgba(11,18,32,0.06)" }}>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/25 mb-4">Direct Contact</p>
                 <a href="mailto:info@draygo.net"
                   className="group inline-flex items-center gap-3 transition-all"
@@ -186,7 +189,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div className="text-[14px] font-bold text-white transition-colors group-hover:text-white/75">info@draygo.net</div>
-                    <div className="text-[11px] text-white/30 mt-0.5">Reply within a few hours</div>
+                    <div className="text-[11px] text-white/30 mt-0.5">Reply within one business day</div>
                   </div>
                 </a>
               </div>
@@ -196,10 +199,10 @@ export default function ContactPage() {
             <div className="reveal reveal-delay-1">
               <div className="relative rounded-3xl p-8 md:p-10 overflow-hidden"
                 style={{
-                  background: "rgba(255,255,255,0.028)",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  background: "#ffffff",
+                  border: "1px solid rgba(11,18,32,0.07)",
                   backdropFilter: "blur(20px)",
-                  boxShadow: "0 28px 90px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.07)",
+                  boxShadow: "0 28px 90px rgba(0,0,0,0.45), inset 0 1px 0 rgba(11,18,32,0.07)",
                 }}>
 
                 {/* Top shimmer line */}
@@ -229,7 +232,7 @@ export default function ContactPage() {
                     <button
                       onClick={() => { setStatus("idle"); setForm({ firstName: "", lastName: "", email: "", company: "", role: "", message: "" }); }}
                       className="rounded-xl px-6 py-2.5 text-[13px] font-semibold transition-colors"
-                      style={{ border: "1px solid rgba(255,255,255,0.10)", color: "rgba(255,255,255,0.5)" }}>
+                      style={{ border: "1px solid rgba(11,18,32,0.10)", color: "rgba(11,18,32,0.6)" }}>
                       Send another
                     </button>
                   </div>
@@ -237,7 +240,7 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit}>
                     <div className="mb-7">
                       <h2 className="text-[20px] font-bold text-white mb-1">Send us a message</h2>
-                      <p className="text-[13px] text-white/35">We reply fast — usually within a few hours.</p>
+                      <p className="text-[13px] text-white/35">We reply within one business day.</p>
                     </div>
 
                     {/* Name */}
@@ -268,7 +271,7 @@ export default function ContactPage() {
 
                     {/* Company */}
                     <div className="field-wrap mb-3">
-                      <label className="field-label">Company <span style={{ color: "rgba(255,255,255,0.18)", fontWeight: 400, textTransform: "none" }}>optional</span></label>
+                      <label className="field-label">Company <span style={{ color: "rgba(11,18,32,0.42)", fontWeight: 400, textTransform: "none" }}>optional</span></label>
                       <input type="text" placeholder="Your company"
                         value={form.company}
                         onChange={(e) => setForm({ ...form, company: e.target.value })}
@@ -285,12 +288,12 @@ export default function ContactPage() {
                           onChange={(e) => setForm({ ...form, role: e.target.value })}
                           onFocus={() => setFocused("role")} onBlur={() => setFocused(null)}
                           className="w-full rounded-xl px-4 py-3 text-[14px] appearance-none"
-                          style={{ ...inputStyle("role"), color: form.role ? "#fff" : "rgba(255,255,255,0.22)" }}>
+                          style={{ ...inputStyle("role"), color: form.role ? "#0b1220" : "rgba(11,18,32,0.42)" }}>
                           {ROLES.map((r) => (
-                            <option key={r.value} value={r.value} style={{ background: "#0d2040", color: "#fff" }}>{r.label}</option>
+                            <option key={r.value} value={r.value} style={{ background: "#fff", color: "#0b1220" }}>{r.label}</option>
                           ))}
                         </select>
-                        <svg className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="2.5" strokeLinecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        <svg className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(11,18,32,0.45)" strokeWidth="2.5" strokeLinecap="round"><polyline points="6 9 12 15 18 9"/></svg>
                       </div>
                     </div>
 
@@ -299,7 +302,7 @@ export default function ContactPage() {
                       <label className="field-label">
                         Message
                         {form.message.length > 0 && (
-                          <span className="ml-2 font-normal normal-case" style={{ color: form.message.length > 4800 ? "#fc0b05" : "rgba(255,255,255,0.18)" }}>
+                          <span className="ml-2 font-normal normal-case" style={{ color: form.message.length > 4800 ? "#fc0b05" : "rgba(11,18,32,0.42)" }}>
                             {form.message.length}/5000
                           </span>
                         )}
@@ -313,7 +316,7 @@ export default function ContactPage() {
                     </div>
 
                     <button type="submit" disabled={status === "sending"}
-                      className="w-full rounded-xl py-3.5 text-[15px] font-bold text-white flex items-center justify-center gap-2.5 transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
+                      className="on-color w-full rounded-xl py-3.5 text-[15px] font-bold text-white flex items-center justify-center gap-2.5 transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
                       style={{ background: "linear-gradient(135deg,#fc0b05 0%,#c20a04 100%)", boxShadow: "0 6px 24px rgba(252,11,5,0.32)" }}>
                       {status === "sending" ? (
                         <>
@@ -332,7 +335,7 @@ export default function ContactPage() {
                       )}
                     </button>
 
-                    <p className="text-center text-[11px] mt-4" style={{ color: "rgba(255,255,255,0.2)" }}>
+                    <p className="text-center text-[11px] mt-4" style={{ color: "rgba(11,18,32,0.45)" }}>
                       Replies go to info@draygo.net · We never share your data
                     </p>
                   </form>
@@ -343,6 +346,14 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <Section bg={BG.navy}>
+        <ImageSplit image="/media/truck-container-sunset.jpg" alt="A truck hauling a container through a port at sunset" caption="Your lanes, in a live demo"
+          eyebrow="Prefer to see it live?" flip
+          title="Book a 30-minute demo with a drayage specialist."
+          text="We'll walk through DrayGo using your ports and lanes: instant quotes, posting and booking, live tracking and the tools for your role. Bring your team, it's free and there's no obligation."
+          points={["Built around your role and your lanes", "Instant quotes, load board and live tracking", "Pricing, credits and plans explained"]}
+          cta={{ label: "Book a demo", href: "/demo" }} />
+      </Section>
       <Footer />
     </>
   );

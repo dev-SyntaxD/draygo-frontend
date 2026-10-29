@@ -405,3 +405,123 @@
 .dc-buy *{box-shadow:var(--tw-inset-shadow,0 0 #0000),var(--tw-inset-ring-shadow,0 0 #0000),var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow,0 0 #0000) !important;}
 .dc-buy :focus-visible{outline:2px solid #fc0b05;outline-offset:2px;border-radius:4px;}
 .dc-buy ::selection{background:rgba(252,11,5,0.25);}
+
+/* ===== Marketing theme: dark heroes/nav/footer, white content sections =====
+   Content sections get .mk-light; anything inside .mk-dark (product mockups) stays dark.
+   Inline styles use the --mk-* variables; class-based white text/borders are remapped below. */
+:root{
+  --mk-fg:#fff; --mk-muted:rgba(255,255,255,0.6);
+  --mk-card:rgba(255,255,255,0.035); --mk-card-2:rgba(255,255,255,0.06);
+  --mk-line:rgba(255,255,255,0.09); --mk-line-2:rgba(255,255,255,0.14);
+}
+.mk-light{
+  color:#0b1220;
+  --mk-fg:#0b1220; --mk-muted:rgba(11,18,32,0.64);
+  --mk-card:#ffffff; --mk-card-2:rgba(11,18,32,0.05);
+  --mk-line:rgba(11,18,32,0.1); --mk-line-2:rgba(11,18,32,0.16);
+}
+.mk-dark{
+  color:#fff;
+  --mk-fg:#fff; --mk-muted:rgba(255,255,255,0.6);
+  --mk-card:rgba(255,255,255,0.035); --mk-card-2:rgba(255,255,255,0.06);
+  --mk-line:rgba(255,255,255,0.09); --mk-line-2:rgba(255,255,255,0.14);
+}
+.mk-light .mk-card-shadow{box-shadow:0 1px 2px rgba(11,18,32,0.04) !important;}
+
+.mk-light .text-white:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:#0b1220;}
+.mk-light .text-white\/90:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.95);}
+.mk-light .text-white\/85:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.93);}
+.mk-light .text-white\/80:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.88);}
+.mk-light .text-white\/75:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.83);}
+.mk-light .text-white\/70:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.78);}
+.mk-light .text-white\/65:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.73);}
+.mk-light .text-white\/60:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.68);}
+.mk-light .text-white\/55:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.63);}
+.mk-light .text-white\/50:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.58);}
+.mk-light .text-white\/45:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.53);}
+.mk-light .text-white\/40:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.48);}
+.mk-light .text-white\/35:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.43);}
+.mk-light .text-white\/30:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.38);}
+.mk-light .bg-white\/\[0\.02\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.018);}
+.mk-light .hover\:bg-white\/\[0\.02\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.018);}
+.mk-light .bg-white\/\[0\.025\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.023);}
+.mk-light .hover\:bg-white\/\[0\.025\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.023);}
+.mk-light .bg-white\/\[0\.03\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.027);}
+.mk-light .hover\:bg-white\/\[0\.03\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.027);}
+.mk-light .bg-white\/\[0\.035\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.032);}
+.mk-light .hover\:bg-white\/\[0\.035\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.032);}
+.mk-light .bg-white\/\[0\.04\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.036);}
+.mk-light .hover\:bg-white\/\[0\.04\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.036);}
+.mk-light .bg-white\/\[0\.05\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.045);}
+.mk-light .hover\:bg-white\/\[0\.05\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.045);}
+.mk-light .bg-white\/\[0\.06\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.054);}
+.mk-light .hover\:bg-white\/\[0\.06\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.054);}
+.mk-light .bg-white\/\[0\.07\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.063);}
+.mk-light .hover\:bg-white\/\[0\.07\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.063);}
+.mk-light .bg-white\/\[0\.08\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.072);}
+.mk-light .hover\:bg-white\/\[0\.08\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.072);}
+.mk-light .bg-white\/\[0\.1\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.090);}
+.mk-light .hover\:bg-white\/\[0\.1\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.090);}
+.mk-light .bg-white\/\[0\.12\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.108);}
+.mk-light .hover\:bg-white\/\[0\.12\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.108);}
+.mk-light .bg-white\/\[0\.2\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.120);}
+.mk-light .hover\:bg-white\/\[0\.2\]:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.120);}
+.mk-light .bg-white\/5:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.045);}
+.mk-light .hover\:bg-white\/5:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.045);}
+.mk-light .bg-white\/10:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.090);}
+.mk-light .hover\:bg-white\/10:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.090);}
+.mk-light .border-white\/10:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.12);}
+.mk-light .border-white\/15:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.16);}
+.mk-light .border-white\/20:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.20);}
+.mk-light .border-white\/25:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.24);}
+.mk-light .border-white\/40:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.36);}
+.mk-light .border-white\/\[0\.07\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.09);}
+.mk-light .divide-white\/\[0\.07\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *) > :not(:last-child){border-color:rgba(11,18,32,0.09);}
+.mk-light .border-white\/\[0\.08\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.09);}
+.mk-light .divide-white\/\[0\.08\]:not(.mk-dark, .mk-dark *, .on-color, .on-color *) > :not(:last-child){border-color:rgba(11,18,32,0.09);}
+.mk-light .divide-white\/10:not(.mk-dark, .mk-dark *, .on-color, .on-color *) > :not(:last-child){border-color:rgba(11,18,32,0.1);}
+.mk-light .placeholder-white\/35:not(.mk-dark, .mk-dark *, .on-color, .on-color *)::placeholder{color:rgba(11,18,32,0.4);}
+.mk-light .hover\:text-white:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:#0b1220;}
+.mk-light .group:hover .group-hover\:text-white:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:#0b1220;}
+.mk-light .text-amber-300:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:#b45309;}
+.mk-light .border-amber-300\/30:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(180,83,9,0.35);}
+.mk-light .text-white\/25:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.35);}
+.mk-light .text-white\/20:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.3);}
+.mk-light .hover\:text-white\/80:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){color:rgba(11,18,32,0.88);}
+.mk-light .placeholder-white\/20:not(.mk-dark, .mk-dark *, .on-color, .on-color *)::placeholder{color:rgba(11,18,32,0.4);}
+/* Coloured buttons/chips inside light sections keep white text. */
+.mk-light .on-color{color:#fff;}
+.mk-light .bg-white\/20:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.12);}
+.mk-light .hover\:bg-white\/20:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.12);}
+.mk-light .hover\:border-white\/40:hover:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.4);}
+.mk-light .border-white\/15:not(.mk-dark, .mk-dark *, .on-color, .on-color *){border-color:rgba(11,18,32,0.16);}
+.mk-light .bg-white\/15:not(.mk-dark, .mk-dark *, .on-color, .on-color *){background-color:rgba(11,18,32,0.1);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.animate-\[fadeIn_\.4s_ease\]{animation:none}}
+
+/* ===== Marketing motion =====
+   .mk-reveal fades/slides in when scrolled into view (MarketingMotion adds .is-in).
+   Hidden state only applies once html has .mk-js (set by an inline script), and a delayed
+   animation reveals everything after 3s even if the observer never runs. */
+html.mk-js .mk-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms);animation:mkRevealFallback 0s 3s forwards}
+html.mk-js .mk-reveal.is-in{opacity:1;transform:none;animation:none}
+@keyframes mkRevealFallback{to{opacity:1;transform:none}}
+@keyframes mkFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.mk-hero-in > *{animation:mkFadeUp .8s cubic-bezier(.2,.7,.2,1) both}
+.mk-hero-in > *:nth-child(2){animation-delay:.08s}
+.mk-hero-in > *:nth-child(3){animation-delay:.16s}
+.mk-hero-in > *:nth-child(4){animation-delay:.24s}
+.mk-hero-in > *:nth-child(5){animation-delay:.32s}
+.mk-hero-in > *:nth-child(6){animation-delay:.4s}
+@keyframes mkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.mk-float{animation:mkFloat 6s ease-in-out infinite}
+.mk-zoom{overflow:hidden}
+.mk-zoom img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mk-zoom:hover img{transform:scale(1.05)}
+@keyframes mkKenBurns{from{transform:scale(1.08)}to{transform:scale(1)}}
+.mk-kenburns{animation:mkKenBurns 14s ease-out both}
+@media (prefers-reduced-motion: reduce){
+  html.mk-js .mk-reveal{opacity:1;transform:none;transition:none;animation:none}
+  .mk-hero-in > *,.mk-float,.mk-kenburns{animation:none}
+  .mk-zoom img{transition:none}
+}

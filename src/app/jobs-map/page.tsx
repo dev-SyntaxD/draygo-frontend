@@ -5,6 +5,10 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "@/app/load-board/LoadMapView";
 import { fetchContainerJobs, toBoardLoad, type BoardLoad } from "@/lib/load-board-api";
+import { getRegisterUrl } from "@/lib/site";
+import { ExplainerBand } from "@/components/marketing/Sections";
+import { getRegisterUrl as registerUrl } from "@/lib/site";
+import MarketingMotion from "@/components/marketing/MarketingMotion";
 
 /* ─── Load data: GET /jobs, same query as the dashboard's Container Jobs (public board view) ── */
 const PAGE_SIZE = 50;
@@ -239,14 +243,14 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             <div className="px-6 pt-6 pb-4 flex flex-col items-center">
               {/* Title */}
-              <div className="text-white font-bold text-[18px] mb-1">Scan to Get this Job</div>
-              <div className="text-white/40 text-[12px] mb-5">Open DrayGo app and scan to instantly book</div>
+              <div className="text-white font-bold text-[18px] mb-1">Scan to open DrayGo</div>
+              <div className="text-white/40 text-[12px] mb-5">Sign up free to bid on this job</div>
 
               {/* QR scanner frame */}
               <div style={{ position: "relative", padding: 6, background: "rgba(255,255,255,0.06)", borderRadius: 16, border: "1px solid rgba(255,255,255,0.10)" }}>
 
                 {/* QR code */}
-                <QRCodeSVG value={`draygo://book/${load.id}?rate=${load.rate}&origin=${encodeURIComponent(originLabel(load))}`} />
+                <QRCodeSVG value={getRegisterUrl("carrier")} />
 
                 {/* corner brackets */}
                 {([["top","left"],["top","right"],["bottom","left"],["bottom","right"]] as const).map(([v, h]) => (
@@ -451,6 +455,7 @@ export default function JobsMapPage() {
     <div style={{ position: "relative", background: "#05101c", overflow: "clip" }}>
       <div style={{ position: "relative" }}>
       <Nav />
+      <MarketingMotion />
 
       {/* Page header */}
       <div style={{ background: "#08192b", borderBottom: "1px solid rgba(255,255,255,0.08)", padding: "18px 24px" }}>
@@ -654,6 +659,21 @@ export default function JobsMapPage() {
         </div>
       </div>
 
+      <ExplainerBand
+        image="/media/port-aerial.jpg"
+        eyebrow="About the jobs map"
+        title="Open container jobs, on the map."
+        sub="See where drayage work is right now. Every pin is an open job posted on DrayGo. Sign up as a carrier to see full details and bid."
+        points={[
+          { icon: "pin", title: "See where the work is", desc: "Spot clusters of jobs around the ports and ramps you serve." },
+          { icon: "board", title: "Prefer a list?", desc: "The load board shows the same jobs with filters for distance, type, weight and size.", href: "/load-board" },
+          { icon: "gavel", title: "Bid in a tap", desc: "Send your rate on any job and track your bids until they're accepted.", href: "/features/carrier-bids" },
+          { icon: "phone", title: "Run it from the app", desc: "Drivers get job details, stop events and POD upload in the DrayGo app.", href: "/features/driver-app" },
+        ]}
+        primary={{ label: "Start hauling, free", href: registerUrl("carrier") }}
+        secondary={{ label: "Book a demo", href: "/demo" }}
+        color="#27b30a"
+      />
       <Footer />
       </div>
 

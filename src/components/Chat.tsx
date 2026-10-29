@@ -12,17 +12,17 @@ const SHORTCUTS = ["Get an instant quote", "Which ports do you cover?", "Talk to
 function botReply(t: string): { text: string; nextStep?: Step } {
   const l = t.toLowerCase();
   if (/quote|rate|price|cost|pricing/.test(l))
-    return { text: "Our rate engine gives instant locked drayage prices for any U.S. port-to-inland lane. Want me to connect you with a specialist for a custom quote?" };
+    return { text: "Sign up free and the quote calculator gives you an itemised drayage price in seconds: mileage, fuel, tolls, terminal rate and chassis. Want me to connect you with our team for a custom quote?" };
   if (/port|lane|coverage|cover/.test(l))
-    return { text: "We cover 40+ U.S. sea ports & rail ramps — LA/Long Beach, NY/NJ, Houston, Savannah, Seattle and more. Need a rate on a specific lane?" };
+    return { text: "We price and post drayage, intermodal and port-to-port moves across major U.S. container ports and rail ramps. Tell me your lane and I'll get you to the right person." };
   if (/track|status|where|container/.test(l))
-    return { text: "Container tracking is under our Tools menu — just enter a container or booking number. Need help with something specific?" };
+    return { text: "Every booked job has live GPS tracking, ETA and automatic arrival/departure events in your dashboard. Need help with a specific container?" };
   if (/sales|talk|human|agent|call|speak|contact/.test(l) || t === "Talk to sales")
     return { text: "I'd love to connect you with our team. What's your name?", nextStep: "ask_name" };
   if (/broker/.test(l))
-    return { text: "DrayGo Broker gives you a full drayage TMS — dispatch, carrier matching, real-time status and instant billing. Want to talk to our team?" };
+    return { text: "Brokers get instant quotes with branded PDFs, a load board, bids from MC-verified carriers and live tracking to share with customers. Want to talk to our team?" };
   if (/carrier|driver|truck/.test(l))
-    return { text: "Carriers get access to live drayage loads, instant booking and DrayPay — 24-hour payment. Interested in signing up?" };
+    return { text: "Carriers get a live drayage load board, fleet and truck management, and IFTA and 1099 record keeping. Drivers run jobs from the DrayGo app. Interested in signing up?" };
   return { text: "Great question! Let me connect you with a specialist who can help. What's your name?", nextStep: "ask_name" };
 }
 
@@ -121,7 +121,7 @@ export default function Chat() {
         .chat-panel{
           position:fixed;bottom:90px;right:24px;width:360px;max-height:560px;
           border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
-          background:#0d1f35;border:1px solid rgba(255,255,255,0.09);
+          background:#ffffff;border:1px solid rgba(11,18,32,0.12);
           box-shadow:0 24px 80px rgba(0,0,0,0.55),0 0 0 1px rgba(252,11,5,0.08);
           transform:scale(0.92) translateY(12px);opacity:0;pointer-events:none;
           transition:transform 0.28s cubic-bezier(0.34,1.56,0.64,1),opacity 0.22s ease;
@@ -139,22 +139,22 @@ export default function Chat() {
         .chat-body{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
         .chat-body::-webkit-scrollbar{display:none}
         .chat-msg{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.45;animation:chatIn 0.3s cubic-bezier(0.22,1,0.36,1) both}
-        .chat-msg.bot{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9);border-radius:14px 14px 14px 4px;align-self:flex-start}
+        .chat-msg.bot{background:#f1f4f8;color:#0b1220;border-radius:14px 14px 14px 4px;align-self:flex-start}
         .chat-msg.me{background:#fc0b05;color:#fff;border-radius:14px 14px 4px 14px;align-self:flex-end;box-shadow:0 4px 14px rgba(252,11,5,0.3)}
         .chat-shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-self:flex-start}
         .chat-chip{
           padding:7px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;
-          border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);
-          color:rgba(255,255,255,0.85);transition:all 0.18s ease;white-space:nowrap;
+          border:1px solid rgba(11,18,32,0.14);background:#fff;
+          color:#0b1220;transition:all 0.18s ease;white-space:nowrap;
         }
-        .chat-chip:hover{background:rgba(252,11,5,0.15);border-color:rgba(252,11,5,0.4);color:#fff}
-        .chat-typing{display:flex;align-items:center;gap:4px;padding:12px 14px;align-self:flex-start;background:rgba(255,255,255,0.07);border-radius:14px 14px 14px 4px}
-        .chat-typing-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.5);animation:chatBounce 1.2s ease-in-out infinite}
+        .chat-chip:hover{background:rgba(252,11,5,0.08);border-color:rgba(252,11,5,0.4);color:#fc0b05}
+        .chat-typing{display:flex;align-items:center;gap:4px;padding:12px 14px;align-self:flex-start;background:#f1f4f8;border-radius:14px 14px 14px 4px}
+        .chat-typing-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:rgba(11,18,32,0.35);animation:chatBounce 1.2s ease-in-out infinite}
         .chat-typing-dot:nth-child(2){animation-delay:.18s}
         .chat-typing-dot:nth-child(3){animation-delay:.36s}
-        .chat-foot{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,0.07);flex-shrink:0}
-        .chat-input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 14px;font-size:13px;color:#fff;outline:none;transition:border-color .2s}
-        .chat-input::placeholder{color:rgba(255,255,255,0.3)}
+        .chat-foot{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(11,18,32,0.08);flex-shrink:0}
+        .chat-input{flex:1;background:#f7f9fc;border:1px solid rgba(11,18,32,0.12);border-radius:12px;padding:10px 14px;font-size:13px;color:#0b1220;outline:none;transition:border-color .2s}
+        .chat-input::placeholder{color:rgba(11,18,32,0.4)}
         .chat-input:focus{border-color:rgba(252,11,5,0.4)}
         .chat-send{width:38px;height:38px;border-radius:12px;background:#fc0b05;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;flex-shrink:0;transition:opacity .18s,transform .18s}
         .chat-send:hover{opacity:0.85;transform:scale(1.05)}
@@ -166,8 +166,8 @@ export default function Chat() {
           transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow .2s;
         }
         .chat-fab:hover{transform:scale(1.1);box-shadow:0 8px 36px rgba(252,11,5,0.55)}
-        .chat-fab-ping{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #0d1f35;animation:chatPing 2s ease-in-out infinite}
-        .chat-fab-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#22c55e;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #0d1f35}
+        .chat-fab-ping{position:absolute;top:2px;right:2px;width:13px;height:13px;border-radius:50%;background:#22c55e;border:2px solid #fff;animation:chatPing 2s ease-in-out infinite}
+        .chat-fab-badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#22c55e;font-size:10px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
         .chat-icon-chat{transition:opacity .2s,transform .2s}
         .chat-icon-close{position:absolute;transition:opacity .2s,transform .2s;opacity:0;transform:rotate(-90deg)}
         .chat-fab.open .chat-icon-chat{opacity:0;transform:rotate(90deg)}
@@ -182,7 +182,7 @@ export default function Chat() {
         className={`chat-widget chat-panel${open ? " open" : ""}`}
         role="dialog"
         aria-label="DrayGo Assistant"
-        style={{ background: "#0d1f35" }}
+        style={{ background: "#ffffff" }}
       >
         {/* Header */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px", background: "linear-gradient(135deg,#fc0b05 0%,#b00904 100%)", flexShrink: 0 }}>
@@ -208,7 +208,7 @@ export default function Chat() {
         {/* Body */}
         <div
           ref={bodyRef}
-          style={{ flex: 1, overflowY: "auto", padding: "14px 14px 8px", display: "flex", flexDirection: "column", gap: 8, scrollbarWidth: "none", background: "#0d1f35" }}
+          style={{ flex: 1, overflowY: "auto", padding: "14px 14px 8px", display: "flex", flexDirection: "column", gap: 8, scrollbarWidth: "none", background: "#ffffff" }}
         >
           {msgs.map((m, i) => (
             <div key={i} style={{
@@ -218,8 +218,8 @@ export default function Chat() {
               fontSize: 13.5,
               lineHeight: 1.45,
               alignSelf: m.who === "bot" ? "flex-start" : "flex-end",
-              background: m.who === "bot" ? "rgba(255,255,255,0.09)" : "#fc0b05",
-              color: m.who === "bot" ? "rgba(255,255,255,0.92)" : "#fff",
+              background: m.who === "bot" ? "#f1f4f8" : "#fc0b05",
+              color: m.who === "bot" ? "#0b1220" : "#fff",
               boxShadow: m.who === "me" ? "0 4px 14px rgba(252,11,5,0.3)" : "none",
               animation: "chatIn 0.3s cubic-bezier(0.22,1,0.36,1) both",
             }}>{m.text}</div>
@@ -228,14 +228,14 @@ export default function Chat() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4, alignSelf: "flex-start" }}>
               {SHORTCUTS.map((s) => (
                 <button key={s} className="chat-chip" onClick={() => send(s)}
-                  style={{ padding: "7px 12px", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer", border: "1px solid rgba(255,255,255,0.18)", background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.88)", whiteSpace: "nowrap" }}>
+                  style={{ padding: "7px 12px", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer", border: "1px solid rgba(11,18,32,0.14)", background: "#fff", color: "#0b1220", whiteSpace: "nowrap" }}>
                   {s}
                 </button>
               ))}
             </div>
           )}
           {typing && (
-            <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "12px 14px", alignSelf: "flex-start", background: "rgba(255,255,255,0.09)", borderRadius: "14px 14px 14px 4px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 4, padding: "12px 14px", alignSelf: "flex-start", background: "#f1f4f8", borderRadius: "14px 14px 14px 4px" }}>
               <span className="chat-typing-dot" /><span className="chat-typing-dot" /><span className="chat-typing-dot" />
             </div>
           )}
@@ -243,7 +243,7 @@ export default function Chat() {
 
         {/* Footer */}
         <form
-          style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", borderTop: "1px solid rgba(255,255,255,0.08)", flexShrink: 0, background: "#0d1f35" }}
+          style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 12px", borderTop: "1px solid rgba(11,18,32,0.08)", flexShrink: 0, background: "#ffffff" }}
           onSubmit={(e) => { e.preventDefault(); send(val); }}
         >
           <input
@@ -258,7 +258,7 @@ export default function Chat() {
             }
             autoComplete="off"
             disabled={step === "done"}
-            style={{ flex: 1, background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", borderRadius: 6, padding: "10px 14px", fontSize: 13, color: "#fff", outline: "none" }}
+            style={{ flex: 1, background: "#f7f9fc", border: "1px solid rgba(11,18,32,0.12)", borderRadius: 6, padding: "10px 14px", fontSize: 13, color: "#0b1220", outline: "none" }}
           />
           <button
             type="submit"
