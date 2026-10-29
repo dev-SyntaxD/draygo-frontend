@@ -45,7 +45,7 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <div style={{ background: "#050e1c" }}>
+      <div className="mk-light" style={{ background: "#ffffff" }}>
         <div className="max-w-[1100px] mx-auto px-6 py-16 lg:grid lg:grid-cols-[220px_1fr] lg:gap-14">
 
           {/* Sticky TOC */}
@@ -56,7 +56,7 @@ export default function TermsPage() {
                 {SECTIONS.map((s, i) => (
                   <a key={s} href={`#s${i + 1}`}
                     className="block text-[12px] text-white/45 hover:text-white/80 transition-colors py-1 leading-snug"
-                    style={{ borderLeft: "2px solid rgba(255,255,255,0.06)", paddingLeft: 10 }}>
+                    style={{ borderLeft: "2px solid rgba(11,18,32,0.1)", paddingLeft: 10 }}>
                     <span className="text-white/25 mr-1.5">{String(i + 1).padStart(2, "0")}.</span>{s}
                   </a>
                 ))}
@@ -67,14 +67,14 @@ export default function TermsPage() {
           {/* Content */}
           <article className="prose-legal">
             <style>{`
-              .prose-legal h2{font-size:22px;font-weight:700;color:#fff;margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06)}
+              .prose-legal h2{font-size:22px;font-weight:700;color:#0b1220;margin:2.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid rgba(11,18,32,0.08)}
               .prose-legal h2:first-child{border-top:none;margin-top:0;padding-top:0}
-              .prose-legal h3{font-size:14px;font-weight:700;color:rgba(255,255,255,0.85);margin:1.25rem 0 0.5rem;text-transform:uppercase;letter-spacing:0.08em}
-              .prose-legal p{font-size:14.5px;color:rgba(255,255,255,0.6);line-height:1.75;margin-bottom:0.85rem}
+              .prose-legal h3{font-size:14px;font-weight:700;color:rgba(11,18,32,0.85);margin:1.25rem 0 0.5rem;text-transform:uppercase;letter-spacing:0.08em}
+              .prose-legal p{font-size:14.5px;color:rgba(11,18,32,0.72);line-height:1.75;margin-bottom:0.85rem}
               .prose-legal ul{margin:0.5rem 0 1rem 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-              .prose-legal ul li{font-size:14px;color:rgba(255,255,255,0.55);padding-left:18px;position:relative;line-height:1.55}
+              .prose-legal ul li{font-size:14px;color:rgba(11,18,32,0.68);padding-left:18px;position:relative;line-height:1.55}
               .prose-legal ul li::before{content:'';position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#fc0b05;opacity:0.7}
-              .prose-legal strong{color:rgba(255,255,255,0.9);font-weight:600}
+              .prose-legal strong{color:rgba(11,18,32,0.92);font-weight:600}
               .prose-legal a{color:#fc0b05;text-decoration:none}
               .prose-legal a:hover{text-decoration:underline}
               .prose-legal .info-box{background:rgba(252,11,5,0.06);border:1px solid rgba(252,11,5,0.15);border-radius:8px;padding:14px 18px;margin:1rem 0}

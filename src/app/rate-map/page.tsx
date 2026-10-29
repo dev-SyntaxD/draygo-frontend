@@ -4,6 +4,9 @@ import Footer from "@/components/Footer";
 import { geoAlbersUsa, geoPath } from "d3-geo";
 import * as topojson from "topojson-client";
 import usTopo from "@/data/us-states-10m.json";
+import { ExplainerBand } from "@/components/marketing/Sections";
+import { getRegisterUrl as registerUrl } from "@/lib/site";
+import MarketingMotion from "@/components/marketing/MarketingMotion";
 
 const W = 960;
 const H = 600;
@@ -73,6 +76,7 @@ export default function RateMapPage() {
   return (
     <>
       <Nav />
+      <MarketingMotion />
       <section className="py-9 md:py-12" style={{ background: "linear-gradient(160deg,#061A38 0%,#0B2350 60%,#0d3570 100%)" }}>
         <div className="max-w-[1400px] mx-auto px-5">
           <div className="max-w-2xl mb-7">
@@ -109,6 +113,20 @@ export default function RateMapPage() {
           </div>
         </div>
       </section>
+      <ExplainerBand
+        image="/media/truck-highway.jpg"
+        eyebrow="How pricing works"
+        title="Where you deliver shapes the price."
+        sub="DrayGo groups coverage into service regions. Region and county charges for the delivery address are part of every instant quote, alongside route mileage, fuel, the terminal's drayage rate and tolls."
+        points={[
+          { icon: "calculator", title: "Instant quotes", desc: "An itemised price for any move in seconds.", href: "/features/instant-quotes" },
+          { icon: "fuel", title: "Fuel by state", desc: "State fuel prices and the fuel surcharge on every leg.", href: "/features/fuel-pricing" },
+          { icon: "anchor", title: "Terminal rates", desc: "Each terminal's drayage rate by distance band.", href: "/features/terminal-directory" },
+          { icon: "route", title: "Tolls included", desc: "Tolls on the route are added automatically.", href: "/features/toll-list" },
+        ]}
+        primary={{ label: "Get an instant quote", href: registerUrl("shipper") }}
+        secondary={{ label: "How quotes work", href: "/features/instant-quotes" }}
+      />
       <Footer />
     </>
   );

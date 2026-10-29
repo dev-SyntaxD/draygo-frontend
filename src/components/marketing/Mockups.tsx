@@ -1,0 +1,141 @@
+import Icon from "@/components/marketing/Icon";
+
+// Illustrative product cards (light) for heroes and content sections. Figures are samples, labelled as such;
+// the line items mirror the real quote formula (apps/api quote-calculator).
+
+const card = "mk-light rounded-2xl p-6 w-full max-w-[400px] ml-auto";
+const cardStyle = { background: "#ffffff", border: "1px solid rgba(11,18,32,0.1)" } as const;
+
+function SampleTag() {
+  return <span className="rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em] text-white/50 border border-white/15">Sample</span>;
+}
+
+export function QuoteMock({ color = "#fc0b05" }: { color?: string }) {
+  const lines: [string, string][] = [
+    ["Linehaul · 58 mi round trip", "$412.00"],
+    ["Fuel surcharge", "$74.16"],
+    ["Terminal drayage rate", "$185.00"],
+    ["Tolls", "$18.40"],
+    ["Chassis · 2 days × $50", "$100.00"],
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Instant quote · 40&apos; dry · Round trip</div>
+          <div className="mt-1 text-[15px] font-bold">Port of Long Beach → Ontario, CA</div>
+        </div>
+        <SampleTag />
+      </div>
+      <div className="mt-5">
+        {lines.map(([k, v]) => (
+          <div key={k} className="flex justify-between py-2.5 border-b border-white/[0.07] text-[13px]">
+            <span className="text-white/60">{k}</span><span className="font-semibold text-white/90 tabular-nums">{v}</span>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-end justify-between pt-4">
+        <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/45">All-in total</span>
+        <span className="text-[30px] font-black tracking-tight tabular-nums">$789.56</span>
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-[12.5px] font-bold">
+        <div className="on-color rounded-lg py-2.5 text-center" style={{ background: color }}>Post this job</div>
+        <div className="rounded-lg py-2.5 text-center border border-white/20 text-white/85">Export PDF</div>
+      </div>
+    </div>
+  );
+}
+
+export function TrackingMock({ color = "#00a5e7" }: { color?: string }) {
+  const events = [
+    { t: "08:12", label: "Arrived at pickup", sub: "LBCT, Long Beach", done: true },
+    { t: "08:47", label: "Departed pickup", sub: "Container MSCU 482916-3 loaded", done: true },
+    { t: "09:58", label: "Arrived at delivery", sub: "Detention clock started", done: true, live: true },
+    { t: "ETA", label: "Empty return", sub: "LBCT, Long Beach", done: false },
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Job DR-10482 · Live tracking</div>
+          <div className="mt-1 text-[15px] font-bold">At delivery · 34 min on site</div>
+        </div>
+        <SampleTag />
+      </div>
+      <div className="mt-5 rounded-xl h-24 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #eef3fa, #f7f9fc)", border: "1px solid rgba(11,18,32,0.08)" }}>
+        <svg viewBox="0 0 300 90" className="absolute inset-0 w-full h-full" aria-hidden="true">
+          <path d="M20 70 C 80 60, 110 20, 170 30 S 250 60, 280 22" fill="none" stroke={color} strokeWidth="3" strokeDasharray="0" opacity="0.9" />
+          <circle cx="20" cy="70" r="5" fill="#0b1220" /><circle cx="280" cy="22" r="6" fill={color} /><circle cx="280" cy="22" r="12" fill={color} opacity="0.25" />
+        </svg>
+      </div>
+      <ol className="mt-5 space-y-3.5">
+        {events.map((e) => (
+          <li key={e.label} className="flex gap-3">
+            <span className="mt-1 h-2.5 w-2.5 rounded-full shrink-0" style={{ background: e.done ? color : "rgba(11,18,32,0.15)", boxShadow: e.live ? `0 0 0 4px ${color}33` : undefined }} />
+            <div className="flex-1 min-w-0">
+              <div className="flex justify-between gap-2 text-[13px]"><span className={e.done ? "font-semibold" : "text-white/50"}>{e.label}</span><span className="text-white/40 tabular-nums">{e.t}</span></div>
+              <div className="text-[12px] text-white/45 truncate">{e.sub}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function LoadBoardMock({ color = "#27b30a" }: { color?: string }) {
+  const loads = [
+    { lane: "Port of Savannah → Atlanta, GA", meta: "40' HC · 42,000 lb · 248 mi", type: "Drayage" },
+    { lane: "Port Houston → Dallas, TX", meta: "20' Reefer · 38,500 lb · 240 mi", type: "Express" },
+    { lane: "Port Newark → Edison, NJ", meta: "40' Dry · 31,200 lb · 22 mi", type: "Drayage" },
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Load board</div>
+          <div className="mt-1 text-[15px] font-bold">Loads matching your lanes</div>
+        </div>
+        <SampleTag />
+      </div>
+      <div className="mt-5 space-y-3">
+        {loads.map((l) => (
+          <div key={l.lane} className="rounded-xl p-4" style={{ background: "#f7f9fc", border: "1px solid rgba(11,18,32,0.08)" }}>
+            <div className="flex justify-between gap-2">
+              <div className="text-[13.5px] font-semibold">{l.lane}</div>
+              <span className="text-[10px] font-bold uppercase rounded px-1.5 py-0.5 h-fit" style={l.type === "Express" ? { background: "rgba(245,158,11,0.15)", color: "#f59e0b" } : { background: `${color}22`, color }}>{l.type}</span>
+            </div>
+            <div className="mt-1 text-[12px] text-white/50">{l.meta}</div>
+            <div className="mt-3 flex justify-end"><span className="on-color text-[12px] font-bold rounded-md px-3 py-1.5" style={{ background: color }}>Place bid</span></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function DriverJobMock({ color = "#65a30d" }: { color?: string }) {
+  return (
+    <div className="mk-light ml-auto w-[290px] rounded-[36px] p-3" style={{ background: "#e8edf4", border: "1px solid rgba(11,18,32,0.1)" }}>
+      <div className="rounded-[28px] overflow-hidden" style={{ background: "#ffffff" }}>
+        <div className="px-5 pt-5 pb-4">
+          <div className="flex justify-between items-center"><span className="text-[10px] uppercase tracking-[0.14em] text-white/45">Current job</span><SampleTag /></div>
+          <div className="mt-2 text-[17px] font-bold">TGHU 771204-5</div>
+          <div className="text-[12px] text-white/50">40&apos; Dry · Round trip</div>
+        </div>
+        <div className="px-5 space-y-3">
+          {[["Pickup", "APM Terminals, Elizabeth NJ", true], ["Delivery", "Warehouse 14, Secaucus NJ", false], ["Empty return", "APM Terminals", false]].map(([k, v, done]) => (
+            <div key={k as string} className="flex gap-3 items-start">
+              <span className="mt-1 h-6 w-6 rounded-full flex items-center justify-center shrink-0" style={{ background: done ? color : "rgba(11,18,32,0.08)", color: "#08192b" }}>{done && <Icon name="check" size={14} strokeWidth={3} />}</span>
+              <div><div className="text-[11px] uppercase tracking-[0.1em] text-white/45">{k as string}</div><div className="text-[13px] font-medium">{v as string}</div></div>
+            </div>
+          ))}
+        </div>
+        <div className="p-5 mt-2 grid grid-cols-2 gap-2 text-[12px] font-bold">
+          <div className="rounded-xl py-3 text-center flex items-center justify-center gap-1.5" style={{ background: color, color: "#08192b" }}><Icon name="camera" size={15} />Upload POD</div>
+          <div className="rounded-xl py-3 text-center border border-white/15 text-white/80 flex items-center justify-center gap-1.5"><Icon name="file" size={15} />Job details</div>
+        </div>
+      </div>
+    </div>
+  );
+}
