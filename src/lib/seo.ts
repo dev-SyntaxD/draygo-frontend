@@ -15,6 +15,6 @@ export function pageMeta(path: string, title: string, description: string): Meta
 
 // Public marketing routes, for the sitemap.
 export const SITEMAP_ROUTES = [
-  "/", "/shipper", "/broker", "/carriers", "/drivers", "/features", "/pricing",
+  "/", "/shipper", "/broker", "/carriers", "/dispatch", "/drivers", "/features", "/pricing",
   "/demo", "/about", "/security", "/faq", "/support", "/contact", "/load-board", "/jobs-map", "/rate-map", "/privacy", "/terms",
 ];

@@ -8,7 +8,7 @@
 
 import type { IconName } from "@/components/marketing/Icon";
 
-export type RoleKey = "shipper" | "broker" | "carrier" | "driver";
+export type RoleKey = "shipper" | "broker" | "carrier" | "dispatch" | "driver";
 export type FeatureStatus = "live" | "soon";
 export type Feature = { icon: IconName; title: string; desc: string; status?: FeatureStatus; href?: string };
 export type Step = { title: string; desc: string };
@@ -19,6 +19,10 @@ export type Role = {
   href: string;
   /** Slug passed to getRegisterUrl/getLoginUrl. Drivers have no role-specific flow. */
   registerRole?: string;
+  /** Pricing tab to link to when the role has no plans of its own (dispatchers work under a carrier's plan). */
+  planRole?: RoleKey;
+  /** Closing CTA line for roles without their own sign-up flow. */
+  joinNote?: string;
   label: string;
   plural: string;
   color: string;
@@ -181,6 +185,54 @@ export const ROLES: Record<RoleKey, Role> = {
     ],
     cta: "Start hauling",
   },
+  dispatch: {
+    key: "dispatch",
+    href: "/dispatch",
+    planRole: "carrier",
+    joinNote: "Ask your carrier to add you as a dispatcher, or sign up your fleet as a carrier.",
+    label: "Dispatcher",
+    plural: "Dray Dispatchers",
+    color: "#f5b800",
+    logo: "/logo-dispatch-yellow.png",
+    heroMedia: "/carrier-hero.mp4",
+    eyebrow: "For dray dispatchers & dispatch desks",
+    headline: "Every container, every driver.",
+    highlight: "One dispatch board.",
+    sub: "See your port jobs, put the right driver on each container, and follow every truck live from terminal to empty return, without a whiteboard or a hundred check-in calls.",
+    pains: [
+      { before: "A whiteboard and a spreadsheet to know who's on what", after: "Port jobs and your drivers team side by side in one dashboard" },
+      { before: "Calling drivers every hour for a status", after: "Live GPS, ETA and automatic arrival/departure events at every stop" },
+      { before: "Finding open loads by phone and text", after: "The live load board and Driver Express jobs in the same screen" },
+      { before: "Chasing PODs and gate tickets after the move", after: "Photos and PODs land on the job straight from the driver app" },
+    ],
+    features: [
+      { icon: "board", title: "Live load board", desc: "Drayage, intermodal and port-to-port loads, filterable by distance, container type, weight and size." },
+      { icon: "bolt", title: "Driver Express", desc: "Time-critical containers flagged by shippers, ready to put a driver on first." },
+      { icon: "gavel", title: "Bid on loads", desc: "Send your carrier's rate on a load and follow each bid until it's accepted." },
+      { icon: "users", title: "Drivers team", desc: "Your carrier's drivers in one list, so you know who's free before you assign a container." },
+      { icon: "map", title: "Live tracking & ETA", desc: "Every truck on the map, with ETA to the next stop and full route history." },
+      { icon: "pin", title: "Geofence events", desc: "Arrived and departed at pickup, delivery and empty return, logged automatically." },
+      { icon: "clock", title: "Detention clock", desc: "Wait time at the dock is clocked from the driver's arrival event." },
+      { icon: "folder", title: "Job documents & timeline", desc: "PODs, seal photos and gate tickets on the job, with a time-stamped status history." },
+      { icon: "bell", title: "Job notifications", desc: "Get notified about new jobs and status changes as they happen." },
+      { icon: "message", title: "Chat with drivers", desc: "Message a driver about a job, with photos.", status: "soon" },
+      { icon: "calendar", title: "Terminal appointments", desc: "Book and manage terminal appointments for your trucks.", status: "soon" },
+      { icon: "sparkle", title: "Empty Return AI", desc: "Suggests where to return empties to cut miles and dwell time.", status: "soon" },
+    ],
+    steps: [
+      { title: "Get added to your fleet", desc: "Your carrier adds you as a dispatcher from their DrayGo dashboard." },
+      { title: "Pick up the work", desc: "See your port jobs, the load board and Driver Express containers." },
+      { title: "Assign your drivers", desc: "Put a driver from your team on each container; they get it in the app." },
+      { title: "Watch it run", desc: "Follow each truck live, with stop events, detention and the POD on the job." },
+    ],
+    faqs: [
+      { q: "How do I get a dispatcher account?", a: "Dispatchers work inside a carrier's account. Your carrier adds you as a dispatcher from the dashboard. If you run your own fleet, sign up as a carrier and add your dispatchers there." },
+      { q: "What can a dispatcher see?", a: "Your carrier's port jobs, its drivers team, the load board and Driver Express jobs, plus live tracking and documents on each job. Billing and company settings stay with the carrier account." },
+      { q: "Do I need to call drivers for updates?", a: "No. Drivers share their location from the DrayGo app while on a job, and arrivals and departures at each stop are logged automatically." },
+      { q: "What does it cost?", a: "Dispatchers are covered by their carrier's DrayGo plan. See the carrier plans on the Pricing page." },
+    ],
+    cta: "Start dispatching",
+  },
   driver: {
     key: "driver",
     href: "/drivers",
@@ -284,6 +336,11 @@ export const USE_CASES: Record<RoleKey, UseCase[]> = {
     { situation: "Onboarding a new owner-operator", story: "You add the driver to your fleet, keep their truck's registration, insurance and inspection records on file, and store their 1099 by year.", outcome: "Paperwork lives in one place instead of a filing cabinet.", features: ["fleet-management", "trucks-chassis", "tax-1099"] },
     { situation: "An IFTA decal is about to expire", story: "Every truck's IFTA sticker number, state, expiry date and photo is on file, so you see what's expiring before it's a problem.", outcome: "No trucks stopped with an expired decal.", features: ["ifta-records", "trucks-chassis"] },
   ],
+  dispatch: [
+    { situation: "Six containers, four drivers, one morning", story: "Port jobs and your drivers team sit side by side, so you see who's free and put a driver on each container. They get the job in the app.", outcome: "The board is set before the first truck leaves the yard.", features: ["container-jobs", "fleet-management", "driver-app"] },
+    { situation: "A shipper flags a box as Driver Express", story: "The urgent container shows up in Driver Express alongside the load board, so you can put your nearest driver on it right away.", outcome: "You win the hot load instead of hearing about it later.", features: ["driver-express", "load-board"] },
+    { situation: "\"Is my truck at the terminal yet?\"", story: "Every truck is on the map with its ETA, and arrival and departure at each stop are logged automatically, with the detention clock running from arrival.", outcome: "You answer from the screen instead of calling the driver.", features: ["live-tracking", "geofence-events", "detention-tracking"] },
+  ],
   driver: [
     { situation: "Waiting at a busy warehouse", story: "Your arrival was logged automatically when you pulled in, so the detention clock is already running and everyone can see it.", outcome: "Your wait time is on record without a single phone call.", features: ["geofence-events", "detention-tracking"] },
     { situation: "Delivered and ready to close out", story: "You snap the POD and seal photos in the app and they land on the job straight away.", outcome: "The office has the paperwork before you leave the dock.", features: ["job-documents", "driver-app"] },
@@ -310,6 +367,12 @@ export const ROLE_PHOTOS: Record<RoleKey, { image: string; alt: string; caption:
     eyebrow: "Keep trucks moving", title: "More loaded miles. Less paperwork.",
     text: "Find container loads that fit your lanes and equipment, put the right driver on each one, and keep every truck's records in order, all from the same dashboard.",
     points: ["Loads filtered to your lanes, equipment and capacity", "Drivers, dispatchers, trucks and chassis in one fleet view", "Registration, insurance, IFTA and 1099 records on file"],
+  },
+  dispatch: {
+    image: "/media/dashboard-laptop.jpg", alt: "A laptop showing a logistics dashboard", caption: "The whole board, live",
+    eyebrow: "Run the board", title: "Know where every truck is, without picking up the phone.",
+    text: "DrayGo puts your port jobs, your drivers and their live positions on one screen. Assign the container, watch the stops log themselves, and find the POD on the job when it's done.",
+    points: ["Port jobs and your drivers team in one view", "Live GPS, ETA and automatic stop events", "Load board and Driver Express jobs a click away"],
   },
   driver: {
     image: "/media/truck-dusk.jpg", alt: "A truck on the road at dusk seen from a side mirror", caption: "Less phone time, more drive time",

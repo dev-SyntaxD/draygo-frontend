@@ -19,6 +19,7 @@ const NAV: (NavItem | NavGroup)[] = [
       { label: "For Shippers", href: "/shipper", desc: "Instant quotes, bookings and live container tracking", icon: "container", color: "#fc0b05" },
       { label: "For Brokers", href: "/broker", desc: "Quote customers, cover loads, vet carriers", icon: "gavel", color: "#00a5e7" },
       { label: "For Carriers", href: "/carriers", desc: "Live loads, fleet, IFTA & 1099 records", icon: "truck", color: "#27b30a" },
+      { label: "For Dray Dispatch", href: "/dispatch", desc: "Assign drivers and track every truck live", icon: "route", color: "#f5b800" },
       { label: "For Drivers", href: "/drivers", desc: "Every job, stop and POD in the driver app", icon: "phone", color: "#65a30d" },
     ],
   },
@@ -60,7 +61,7 @@ const ANNOUNCEMENTS: { tag: string; text: string; short: string; cta: string; hr
   { tag: "Demo", text: "See DrayGo on your lanes in a free 30-minute demo with a drayage specialist.", short: "Book a free 30-minute demo.", cta: "Book a demo", href: "/demo" },
 ];
 
-function AnnouncementBar() {
+function AnnouncementBar({ ink = "#fff" }: { ink?: string }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -72,15 +73,15 @@ function AnnouncementBar() {
   return (
     <div className="flex items-center gap-2.5 min-w-0 flex-1" aria-live="polite"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <span className="shrink-0 rounded-sm bg-white/20 px-1.5 py-[1px] text-[9.5px] font-bold uppercase tracking-[0.12em]">{a.tag}</span>
+      <span className="shrink-0 rounded-sm px-1.5 py-[1px] text-[9.5px] font-bold uppercase tracking-[0.12em]" style={{ background: `${ink}33` }}>{a.tag}</span>
       <span key={i} className="truncate animate-[fadeIn_.4s_ease]">
         <span className="hidden sm:inline">{a.text}</span><span className="sm:hidden">{a.short}</span>
       </span>
-      <Link href={a.href} className="shrink-0 font-semibold underline underline-offset-2 hover:opacity-85" style={{ color: "#fff" }}>{a.cta} →</Link>
+      <Link href={a.href} className="shrink-0 font-semibold underline underline-offset-2 hover:opacity-85" style={{ color: ink }}>{a.cta} →</Link>
       <div className="hidden lg:flex items-center gap-1 ml-1 shrink-0" role="group" aria-label="Announcements">
         {ANNOUNCEMENTS.map((x, k) => (
           <button key={x.tag} type="button" onClick={() => setI(k)} aria-label={`Show announcement ${k + 1}`} aria-current={k === i}
-            className="h-1.5 rounded-full transition-all" style={{ width: k === i ? 14 : 6, background: k === i ? "#fff" : "rgba(255,255,255,0.45)" }} />
+            className="h-1.5 rounded-full transition-all" style={{ width: k === i ? 14 : 6, background: ink, opacity: k === i ? 1 : 0.45 }} />
         ))}
       </div>
     </div>
@@ -105,13 +106,16 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   const isBroker = pathname?.startsWith("/broker");
   const isCarriers = pathname?.startsWith("/carriers");
   const isShipper = pathname?.startsWith("/shipper");
+  const isDispatch = pathname?.startsWith("/dispatch");
 
   let currentRole: string | undefined = undefined;
   if (isShipper) currentRole = "shipper";
   else if (isBroker) currentRole = "broker";
   else if (isCarriers) currentRole = "carriers";
 
-  const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : "#fc0b05";
+  const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : isDispatch ? "#f5b800" : "#fc0b05";
+  // Text on the accent: the dispatch yellow is too bright for white.
+  const accentInk = isDispatch ? "#08192b" : "#fff";
 
   // Static export uses trailing slashes ("/pricing/"), so compare without them.
   const current = (pathname || "/").replace(/\/+$/, "") || "/";
@@ -123,15 +127,15 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
     <>
     <header className="sticky top-0 z-40" style={{ background: "#08192b" }}>
       <div style={{ overflow: "hidden", transition: "height 0.22s ease", height: showBar ? 32 : 0 }}>
-        <div className="text-[11px] font-medium" style={{ background: accentColor, color: "#fff", height: 32 }}>
+        <div className="text-[11px] font-medium" style={{ background: accentColor, color: accentInk, height: 32 }}>
           <div className="max-w-[1400px] mx-auto px-6 h-8 flex items-center justify-between">
-            <AnnouncementBar />
+            <AnnouncementBar ink={accentInk} />
             <nav aria-label="Quick links" className="hidden md:flex shrink-0 items-center gap-4" style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.14em" }}>
-              <span className="hidden xl:inline-flex items-center gap-1.5 text-white/90"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Free to sign up · No credit card</span>
+              <span className="hidden xl:inline-flex items-center gap-1.5 opacity-90"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Free to sign up · No credit card</span>
               <span className="hidden xl:inline opacity-50">·</span>
-              <Link href="/features" className="text-white/90 hover:text-white">All features</Link>
+              <Link href="/features" className="opacity-90 hover:opacity-100">All features</Link>
               <span className="opacity-50">·</span>
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-white/90 hover:text-white normal-case tracking-normal" style={{ fontSize: 11 }}>{CONTACT_EMAIL}</a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="opacity-90 hover:opacity-100 normal-case tracking-normal" style={{ fontSize: 11 }}>{CONTACT_EMAIL}</a>
             </nav>
           </div>
         </div>
@@ -214,8 +218,8 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
           </a>
           <a
             href={getRegisterUrl(currentRole)}
-            className="hidden sm:inline-flex text-[13px] font-semibold text-white rounded-lg items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
-            style={{ background: accentColor, padding: "8px 16px", transition: "background 0.22s ease" }}
+            className="hidden sm:inline-flex text-[13px] font-semibold rounded-lg items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
+            style={{ background: accentColor, color: accentInk, padding: "8px 16px", transition: "background 0.22s ease" }}
           >
             Get Started Free
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -271,7 +275,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
             <a href={getLoginUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => setMobileOpen(false)}>
               Sign in
             </a>
-            <a href={getRegisterUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold text-white" style={{ background: accentColor }} onClick={() => setMobileOpen(false)}>
+            <a href={getRegisterUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold" style={{ background: accentColor, color: accentInk }} onClick={() => setMobileOpen(false)}>
               Get Started Free →
             </a>
           </div>

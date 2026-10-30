@@ -2,17 +2,18 @@
 import Link from "next/link";
 import { FEATURE_BY_SLUG, featureHref, hrefForTitle } from "@/content/features";
 import { asset, getRegisterUrl } from "@/lib/site";
-import { CREDIT_ACTIONS, ROLE_PHOTOS, USE_CASES, inSentence, type Role } from "@/content/platform";
+import { CREDIT_ACTIONS, ROLES, ROLE_PHOTOS, USE_CASES, inSentence, type Role } from "@/content/platform";
 import { BG, BeforeAfter, ImageSplit, Btn, CtaBand, FaqList, FeatureGrid, PageHero, PageShell, Section, SectionHeading, Steps, AppBadges } from "@/components/marketing/Sections";
 import Icon from "@/components/marketing/Icon";
 
-// One template for the Shipper, Broker, Carrier and Driver pages, driven by content/platform.ts.
+// One template for the Shipper, Broker, Carrier, Dispatch and Driver pages, driven by content/platform.ts.
 export default function RolePage({ role, mock, creditActions }: { role: Role; mock: React.ReactNode; creditActions?: string[] }) {
   const signup = getRegisterUrl(role.registerRole);
   const credits = creditActions ? CREDIT_ACTIONS.filter((c) => creditActions.includes(c.action)) : [];
+  const pricingHref = `/pricing?role=${role.planRole ?? role.key}`;
 
   return (
-    <PageShell logoSrc={role.key === "broker" || role.key === "carrier" ? asset(role.logo) : undefined}>
+    <PageShell logoSrc={role.key === "broker" || role.key === "carrier" || role.key === "dispatch" ? asset(role.logo) : undefined}>
       <PageHero
         eyebrow={role.eyebrow}
         title={role.headline}
@@ -74,7 +75,7 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
               <SectionHeading eyebrow="Pricing" color={role.color} title="Free to join. Pay only when you act."
                 sub="Sign up at no cost. Paid actions use credits ($1 each), or pick a subscription plan that covers them." />
               <div className="flex flex-wrap gap-3 -mt-4">
-                <Btn href={`/pricing?role=${role.key}`} color={role.color}>Compare plans</Btn>
+                <Btn href={pricingHref} color={role.color}>Compare plans</Btn>
                 <Btn href={signup} variant="ghost">Create free account</Btn>
               </div>
             </div>
@@ -99,10 +100,12 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
             style={{ background: `linear-gradient(120deg, ${role.color}1a, rgba(255,255,255,0.02))`, border: `1px solid ${role.color}40` }}>
             <div className="max-w-xl">
               <h2 className="text-[24px] md:text-[30px] font-black tracking-tight">Free to join. Plans when you grow.</h2>
-              <p className="mt-2 text-[15px] text-white/60 leading-relaxed">Start on the free plan and move up to a paid {role.label.toLowerCase()} plan when you need more.</p>
+              <p className="mt-2 text-[15px] text-white/60 leading-relaxed">{role.planRole
+                ? `${role.plural} are covered by their ${ROLES[role.planRole].label.toLowerCase()}'s plan. Start free and move up when the fleet needs more.`
+                : `Start on the free plan and move up to a paid ${role.label.toLowerCase()} plan when you need more.`}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Btn href={`/pricing?role=${role.key}`} color={role.color}>Compare plans</Btn>
+              <Btn href={pricingHref} color={role.color}>Compare plans</Btn>
               <Btn href={signup} variant="ghost">Create free account</Btn>
             </div>
           </div>
@@ -119,7 +122,7 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
 
       <CtaBand color={role.color}
         title={<>Ready to {role.cta.toLowerCase()}?</>}
-        sub={role.registerRole ? `Create your free ${role.label.toLowerCase()} account in a few steps.` : "Download the app, or ask your carrier to add you to their fleet."}
+        sub={role.registerRole ? `Create your free ${role.label.toLowerCase()} account in a few steps.` : role.joinNote ?? "Download the app, or ask your carrier to add you to their fleet."}
         primary={{ label: `${role.cta}, free`, href: signup }}
         secondary={{ label: "Book a demo", href: "/demo" }} />
     </PageShell>

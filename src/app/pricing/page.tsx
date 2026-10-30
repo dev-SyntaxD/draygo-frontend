@@ -95,7 +95,7 @@ export default function PricingPage() {
 
   const role = ALL_ROLES.find((r) => r.key === roleKey)!;
   const rolePlans = plans
-    .filter((p) => p.userRoleIds?.includes(PLAN_ROLE_IDS[roleKey]))
+    .filter((p) => p.userRoleIds?.includes(PLAN_ROLE_IDS[roleKey as keyof typeof PLAN_ROLE_IDS]))
     .sort((a, b) => a.price - b.price);
   const signup = getRegisterUrl(role.registerRole);
 

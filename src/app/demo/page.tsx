@@ -21,6 +21,7 @@ const AUDIENCES: Audience[] = [
   { key: "shipper", label: "Shipper / BCO", color: ROLES.shipper.color, agenda: ["Instant itemised quotes and PDF export", "Posting jobs, bulk upload and Driver Express", "Live tracking, geofence events and detention", "Analytics and monthly reports"] },
   { key: "broker", label: "Freight broker", color: ROLES.broker.color, agenda: ["Quoting customers with branded PDFs", "Posting loads and managing bids", "MC/DOT verification of carriers", "Sharing live tracking with customers"] },
   { key: "carrier", label: "Carrier / fleet", color: ROLES.carrier.color, agenda: ["The load board and bidding", "Drivers, dispatchers, trucks and chassis", "Driver app and tracking", "Truck, IFTA and 1099 records"] },
+  { key: "dispatch", label: "Dray dispatcher", color: ROLES.dispatch.color, agenda: ["Port jobs and your drivers team", "Load board and Driver Express", "Live tracking, stop events and detention", "PODs and documents on every job"] },
   { key: "other", label: "Something else", color: "#8b5cf6", agenda: ["A tour of the whole platform", "Pricing, credits and plans", "Your questions about your operation"] },
 ];
 

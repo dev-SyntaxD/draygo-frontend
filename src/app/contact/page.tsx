@@ -22,6 +22,7 @@ const ROLES = [
   { value: "Shipper / Importer", label: "Shipper / Importer" },
   { value: "Freight Broker", label: "Freight Broker" },
   { value: "Carrier / Owner-Operator", label: "Carrier / Owner-Operator" },
+  { value: "Dray Dispatcher", label: "Dray Dispatcher" },
   { value: "Logistics Manager", label: "Logistics Manager" },
   { value: "Other", label: "Other" },
 ];
@@ -152,7 +153,7 @@ export default function ContactPage() {
               </h1>
 
               <p className="text-white/50 mb-10 leading-relaxed" style={{ fontSize: 16, maxWidth: 390 }}>
-                Shipper, carrier, or broker — our team is ready to help you move containers faster and smarter.
+                Shipper, broker, carrier or dispatcher — our team is ready to help you move containers faster and smarter.
               </p>
 
               <ul className="space-y-3.5 mb-10">

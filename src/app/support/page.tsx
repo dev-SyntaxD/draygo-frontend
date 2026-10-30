@@ -30,7 +30,7 @@ const PRIORITIES = [
   { value: "High", hint: "Something isn't working and it's affecting a job" },
   { value: "Urgent", hint: "A container is moving now and you're blocked" },
 ];
-const ROLES = ["Shipper / BCO", "Freight broker", "Carrier / fleet", "Driver", "Not a customer yet"];
+const ROLES = ["Shipper / BCO", "Freight broker", "Carrier / fleet", "Dispatcher", "Driver", "Not a customer yet"];
 
 type Status = "idle" | "sending" | "sent" | "error";
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());

@@ -12,6 +12,7 @@ const FOOTER_LINKS = [
             { label: "For Shippers", href: "/shipper" },
             { label: "For Brokers", href: "/broker" },
             { label: "For Carriers", href: "/carriers" },
+            { label: "For Dray Dispatch", href: "/dispatch" },
             { label: "For Drivers", href: "/drivers" },
             { label: "All Features", href: "/features" },
         ],
@@ -44,6 +45,7 @@ export default function Footer() {
     const isBroker = pathname?.startsWith("/broker");
     const isCarriers = pathname?.startsWith("/carriers");
     const isShipper = pathname?.startsWith("/shipper");
+    const isDispatch = pathname?.startsWith("/dispatch");
 
     let currentRole: string | undefined = undefined;
     if (isShipper) currentRole = "shipper";
@@ -55,12 +57,16 @@ export default function Footer() {
         ? asset("/logo-broker-blue.png")
         : isCarriers
           ? asset("/logo-carrier-green.png")
-          : asset("/logo-draygo.png");
+          : isDispatch
+            ? asset("/logo-dispatch-yellow.png")
+            : asset("/logo-draygo.png");
     const borderColor = isBroker
         ? "#00a5e7"
         : isCarriers
           ? "#27b30a"
-          : "#fc0b05";
+          : isDispatch
+            ? "#f5b800"
+            : "#fc0b05";
 
     return (
         <footer
@@ -85,8 +91,8 @@ export default function Footer() {
                         </p>
                         <a
                             href={getRegisterUrl(currentRole)}
-                            className="inline-flex items-center gap-2 mt-5 rounded-lg px-5 py-2.5 text-[13px] font-semibold text-white transition hover:opacity-90"
-                            style={{ background: borderColor }}
+                            className="inline-flex items-center gap-2 mt-5 rounded-lg px-5 py-2.5 text-[13px] font-semibold transition hover:opacity-90"
+                            style={{ background: borderColor, color: isDispatch ? "#08192b" : "#fff" }}
                         >
                             Get Started Free →
                         </a>
