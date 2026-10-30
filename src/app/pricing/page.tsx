@@ -21,32 +21,62 @@ function usePlans() {
   return state;
 }
 
-function PlanCard({ plan, color, signup }: { plan: ApiPlan; color: string; signup: string }) {
+const COVERAGE_ROW = "Paid actions included, no credits needed";
+const planItems = (p: ApiPlan) => (p.features?.length ? p.features : p.serviceItems.map((x) => x.name));
+const planIncludes = (p: ApiPlan, row: string) => (row === COVERAGE_ROW ? p.creditCoverage?.length > 0 : planItems(p).includes(row));
+
+/** Every feature offered across a role's plans, cheapest plan's features first, so all cards list the same rows. */
+function featureRows(plans: ApiPlan[]): string[] {
+  const rows: string[] = [];
+  if (plans.some((p) => p.creditCoverage?.length)) rows.push(COVERAGE_ROW);
+  plans.forEach((p) => planItems(p).forEach((f) => { if (!rows.includes(f)) rows.push(f); }));
+  return rows;
+}
+
+// Plans are priced in DrayChain credits (1 credit = $1).
+const fmtCredits = (n: number) => (n % 1 ? n.toFixed(2) : n.toLocaleString());
+
+function PlanCard({ plan, rows, color, signup }: { plan: ApiPlan; rows: string[]; color: string; signup: string }) {
   const featured = plan.isFeatured || /popular/i.test(plan.badge ?? "");
-  const items = plan.features?.length ? plan.features : plan.serviceItems.map((s) => s.name);
-  const covers = plan.creditCoverage?.length > 0;
+  const free = plan.isFree || plan.price <= 0;
+  const included = rows.filter((r) => planIncludes(plan, r)).length;
   return (
-    <div className="relative flex flex-col rounded-2xl p-7" style={featured
-      ? { background: `linear-gradient(180deg, ${color}22, rgba(255,255,255,0.03))`, border: `1.5px solid ${color}` }
+    <div className="mk-reveal relative flex flex-col rounded-2xl p-7 transition hover:-translate-y-1" style={featured
+      ? { background: `linear-gradient(180deg, ${color}1c, rgba(255,255,255,0.03))`, border: `1.5px solid ${color}` }
       : { background: "var(--mk-card)", border: "1px solid var(--mk-line)" }}>
       {plan.badgeStatus && plan.badge && (
         <span className="absolute -top-3 left-6 rounded-full px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em]" style={{ background: featured ? color : "#eef2f7", color: featured ? (color === "#65a30d" ? "#08192b" : "#fff") : "#0b1220", border: featured ? "none" : "1px solid rgba(11,18,32,0.1)" }}>{plan.badge}</span>
       )}
-      <h3 className="text-[18px] font-bold">{plan.name}</h3>
+      <h3 className="text-[18px] font-bold min-h-[54px]">{plan.name}</h3>
       {plan.description && <p className="mt-1.5 text-[13.5px] text-white/55">{plan.description}</p>}
-      <div className="mt-5 flex items-end gap-1">
-        <span className="text-[40px] font-black tracking-tight leading-none tabular-nums">{plan.isFree || plan.price <= 0 ? "Free" : `$${plan.price % 1 ? plan.price.toFixed(2) : plan.price}`}</span>
-        {!(plan.isFree || plan.price <= 0) && <span className="mb-1 text-[14px] text-white/50">{cycleLabel(plan.billingCycle)}</span>}
+      <div className="mt-4 flex items-end gap-1.5">
+        {free ? (
+          <span className="text-[40px] font-black tracking-tight leading-none">Free</span>
+        ) : (
+          <>
+            <span className="text-[40px] font-black tracking-tight leading-none tabular-nums">{fmtCredits(plan.price)}</span>
+            <span className="mb-1 text-[14px] font-semibold text-white/60">credits{cycleLabel(plan.billingCycle)}</span>
+          </>
+        )}
       </div>
-      {plan.trialDays > 0 && <p className="mt-2 text-[12.5px] font-semibold" style={{ color }}>{plan.trialDays}-day free trial</p>}
-      <ul className="mt-6 mb-8 space-y-2.5">
-        {covers && <li className="flex gap-2.5 text-[13.5px] font-semibold"><span style={{ color }} className="mt-0.5 shrink-0"><Icon name="check" size={15} strokeWidth={2.6} /></span>Paid actions included, no credits needed</li>}
-        {items.map((s) => (
-          <li key={s} className="flex gap-2.5 text-[13.5px] text-white/80"><span style={{ color }} className="mt-0.5 shrink-0"><Icon name="check" size={15} strokeWidth={2.6} /></span>{s}</li>
-        ))}
+      <p className="mt-2 text-[12.5px] text-white/50 min-h-[18px]">{free ? "No credits needed" : `= $${fmtCredits(plan.price * CREDIT_PRICE_USD)} ${cycleLabel(plan.billingCycle) === "/mo" ? "per month" : cycleLabel(plan.billingCycle)} · 1 credit = $${CREDIT_PRICE_USD}`}</p>
+      {plan.trialDays > 0 && <p className="mt-1 text-[12.5px] font-semibold" style={{ color }}>{plan.trialDays}-day free trial</p>}
+      <div className="mt-5 pt-5 border-t border-white/[0.08] text-[11.5px] font-bold uppercase tracking-[0.12em] text-white/45">{included} of {rows.length} features</div>
+      <ul className="mt-3 mb-8 space-y-2.5">
+        {rows.map((r) => {
+          const yes = planIncludes(plan, r);
+          return (
+            <li key={r} className={`flex gap-2.5 text-[13.5px] ${yes ? (r === COVERAGE_ROW ? "font-semibold" : "text-white/85") : "text-white/35 line-through decoration-1"}`}>
+              <span className="mt-0.5 shrink-0" style={{ color: yes ? color : "rgba(11,18,32,0.3)" }} aria-label={yes ? "Included" : "Not included"}>
+                <Icon name={yes ? "check" : "x"} size={15} strokeWidth={yes ? 2.6 : 2.2} />
+              </span>
+              {r}
+            </li>
+          );
+        })}
       </ul>
       <div className="mt-auto">
-        <Btn href={signup} color={color} variant={featured ? "solid" : "ghost"} className="w-full">{plan.ctaLabel || (plan.isFree ? "Get started" : "Choose plan")}</Btn>
+        <Btn href={signup} color={color} variant={featured ? "solid" : "ghost"} className="w-full">{plan.ctaLabel || (free ? "Get started" : "Choose plan")}</Btn>
         {plan.ctaSubtitle && <p className="mt-2 text-center text-[12px] text-white/45">{plan.ctaSubtitle}</p>}
       </div>
     </div>
@@ -108,7 +138,7 @@ export default function PricingPage() {
         )}
         {status !== "loading" && rolePlans.length > 0 && (
           <div className={`grid gap-5 pt-3 sm:grid-cols-2 ${rolePlans.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-            {rolePlans.map((p) => <PlanCard key={p.id} plan={p} color={role.color} signup={signup} />)}
+            {rolePlans.map((p) => <PlanCard key={p.id} plan={p} rows={featureRows(rolePlans)} color={role.color} signup={signup} />)}
           </div>
         )}
         {status !== "loading" && rolePlans.length === 0 && (
@@ -118,7 +148,7 @@ export default function PricingPage() {
             <div className="mt-6 flex justify-center"><Btn href={signup} color={role.color}>Create free account</Btn></div>
           </div>
         )}
-        <p className="mt-6 text-center text-[13px] text-white/45">Prices in USD. Subscriptions are managed from My Account → Subscription in your dashboard.</p>
+        <p className="mt-6 text-center text-[13px] text-white/45">Prices in DrayChain credits (1 credit = $1). ✓ included · ✗ not included. Subscriptions are managed from My Account → Subscription in your dashboard.</p>
       </Section>
 
       <Section>
