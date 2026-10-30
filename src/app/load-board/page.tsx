@@ -276,7 +276,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
       </div>
 
       {/* Footer: status · actions */}
-      <div className="px-5 pb-5 mt-auto flex items-center gap-3">
+      <div className="px-5 pb-5 mt-auto flex items-center gap-2">
         <div className="flex-1 min-w-0">
           <div className="text-[14px] font-bold text-white truncate">{load.statusLabel || "Available"}</div>
           <div className="text-[11px] mt-1 truncate" style={{ color: C.faint }}>
@@ -284,11 +284,11 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
           </div>
         </div>
         <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-lg transition hover:bg-white/5"
-          style={{ background: C.inset, padding: "11px 18px", letterSpacing: "0.12em" }}>
+          style={{ background: C.inset, padding: "10px 13px", letterSpacing: "0.04em" }}>
           Details
         </button>
         <button onClick={onClick} className="shrink-0 text-[13px] font-bold rounded-lg transition hover:brightness-110"
-          style={{ background: C.green, color: "#06200a", padding: "11px 22px", letterSpacing: "0.16em" }}>
+          style={{ background: C.green, color: "#06200a", padding: "10px 15px", letterSpacing: "0.1em" }}>
           ACCEPT
         </button>
       </div>
@@ -475,15 +475,15 @@ export default function LoadBoardPage() {
               <LoadMapView loads={loads} live onMarkerClick={() => setShowDialog(true)} />
             </div>
           ) : loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-              {Array.from({ length: 6 }, (_, i) => <LoadCard key={`skeleton-${i}`} idx={i} onClick={() => {}} refreshing />)}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {Array.from({ length: 8 }, (_, i) => <LoadCard key={`skeleton-${i}`} idx={i} onClick={() => {}} refreshing />)}
             </div>
           ) : loads.length === 0 ? (
             <div className="rounded-2xl py-16 text-center" style={{ background: C.card, border: `1px solid ${C.border}`, color: C.dim }}>
               No loads match these filters right now.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {loads.map((load, idx) => (
                 <LoadCard key={load.id} load={load} idx={idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
               ))}

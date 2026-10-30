@@ -70,7 +70,7 @@ export default function LoadBoard() {
   });
 
   return (
-    <div className="reveal rounded-lg bg-white/[0.08] border border-[var(--red)]/30 backdrop-blur-sm shadow-2xl p-5 md:p-6 w-full max-w-[460px] mx-auto lg:mx-0">
+    <div className="reveal rounded-lg bg-[#08192b]/90 border border-[var(--red)]/30 backdrop-blur-md shadow-2xl p-5 md:p-6 w-full max-w-[460px] mx-auto lg:mx-0">
       <style>{`
         @keyframes lbSlideIn { 0%{opacity:0;transform:translateY(-12px) scale(0.97)} 60%{opacity:1;transform:translateY(2px) scale(1.01)} 100%{opacity:1;transform:translateY(0) scale(1)} }
         @keyframes lbShimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
@@ -174,10 +174,10 @@ export default function LoadBoard() {
               <div className="text-white/45 text-[11px] mt-0.5 truncate">→ {load.dest}</div>
               {/* Bottom chips */}
               <div className="flex items-center gap-1.5 mt-2 overflow-hidden">
-                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>{MODE_LABELS[load.mode]}</span>
-                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>{N(load.miles)} mi</span>
-                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>{N(load.weight)} lbs</span>
-                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.45)" }}>{load.size}</span>
+                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}>{MODE_LABELS[load.mode]}</span>
+                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}>{N(load.miles)} mi</span>
+                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}>{N(load.weight)} lbs</span>
+                <span className="text-[10px] px-1.5 py-0.5 font-medium shrink-0" style={{ borderRadius: 2, background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.7)" }}>{load.size}</span>
                 {isHot && <span className="text-[10px] px-1.5 py-0.5 font-bold shrink-0 ml-auto" style={{ borderRadius: 2, background: "rgba(252,11,5,0.18)", color: "#fc0b05" }}>🔥 HOT</span>}
               </div>
             </div>
