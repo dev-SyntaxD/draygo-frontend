@@ -10,7 +10,6 @@ import Icon from "@/components/marketing/Icon";
 export default function RolePage({ role, mock, creditActions }: { role: Role; mock: React.ReactNode; creditActions?: string[] }) {
   const signup = getRegisterUrl(role.registerRole);
   const credits = creditActions ? CREDIT_ACTIONS.filter((c) => creditActions.includes(c.action)) : [];
-  const pricingHref = `/pricing?role=${role.planRole ?? role.key}`;
 
   return (
     <PageShell logoSrc={role.key === "broker" || role.key === "carrier" || role.key === "dispatch" ? asset(role.logo) : undefined}>
@@ -75,7 +74,7 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
               <SectionHeading eyebrow="Pricing" color={role.color} title="Free to join. Pay only when you act."
                 sub="Sign up at no cost. Paid actions use credits ($1 each), or pick a subscription plan that covers them." />
               <div className="flex flex-wrap gap-3 -mt-4">
-                <Btn href={pricingHref} color={role.color}>Compare plans</Btn>
+                <Btn href="/pricing#buy-credits" color={role.color}>Buy credits</Btn>
                 <Btn href={signup} variant="ghost">Create free account</Btn>
               </div>
             </div>
@@ -105,7 +104,7 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
                 : `Start on the free plan and move up to a paid ${role.label.toLowerCase()} plan when you need more.`}</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Btn href={pricingHref} color={role.color}>Compare plans</Btn>
+              <Btn href="/pricing#buy-credits" color={role.color}>Buy credits</Btn>
               <Btn href={signup} variant="ghost">Create free account</Btn>
             </div>
           </div>

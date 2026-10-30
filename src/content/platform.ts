@@ -302,7 +302,7 @@ export const TRUST_POINTS: Feature[] = [
 
 export const GENERAL_FAQS: Faq[] = [
   { q: "Who is DrayGo for?", a: "Shippers and BCOs who need containers moved, freight brokers who arrange drayage for customers, carriers and fleets who haul containers, and the drivers who run the jobs." },
-  { q: "How much does DrayGo cost?", a: "You can sign up for free. Paid actions such as posting a load, booking a driver or exporting a PDF quote cost 3 credits each, and 1 credit costs $1. Subscription plans cover those actions instead. See the Pricing page for the current plans for your role." },
+  { q: "How much does DrayGo cost?", a: "You can sign up for free. Paid actions such as posting a load, booking a driver or exporting a PDF quote cost 3 credits each, and 1 credit costs $1. Subscription plans cover those actions instead; you'll find them in your dashboard under My Account → Subscription." },
   { q: "What are credits and where do I buy them?", a: "Credits are DrayGo's pay-as-you-go balance. You buy them through DrayChain on the Pricing page at $1 per credit, as a one-time purchase with no subscription." },
   { q: "What kinds of moves can I quote and post?", a: "Port and rail drayage, intermodal and port-to-port moves, one-way or round trip, for dry and reefer containers." },
   { q: "How does tracking work?", a: "Drivers share their location from the DrayGo app while on a job. You see the live position, ETA, route history, automatic arrival and departure events at each stop, and the detention clock." },

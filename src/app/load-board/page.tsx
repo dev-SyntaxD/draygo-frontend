@@ -413,10 +413,10 @@ export default function LoadBoardPage() {
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
 
           {/* Title + view toggle */}
-          <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
-            <div>
+          <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
+            <div className="flex items-baseline gap-3 flex-wrap">
               <h1 className="text-[32px] font-bold text-white leading-tight">Load Board</h1>
-              <p className="text-[16px] mt-1" style={{ color: C.dim }}>{loading ? "Loading loads…" : `${count} ${count === 1 ? "load" : "loads"} available`}</p>
+              <p className="text-[16px]" style={{ color: C.dim }}>{loading ? "Loading loads…" : `${count} ${count === 1 ? "load" : "loads"} available`}</p>
             </div>
             <div className="flex rounded-md overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
               {(["list", "map"] as const).map(mode => (
