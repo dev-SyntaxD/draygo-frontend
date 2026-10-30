@@ -1,12 +1,11 @@
 "use client";
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "./LoadMapView";
 import { fetchBoardJobs, toBoardLoad, type BoardLoad, type BoardTab } from "@/lib/load-board-api";
 import { ExplainerBand } from "@/components/marketing/Sections";
-import { getRegisterUrl as registerUrl } from "@/lib/site";
+import { getLoginUrl, getRegisterUrl as registerUrl } from "@/lib/site";
 import MarketingMotion from "@/components/marketing/MarketingMotion";
 
 const POLL_MS = 30_000;
@@ -139,8 +138,8 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
           <p className="text-[13px] mt-2 leading-relaxed" style={{ color: C.dim }}>Sign in or create a free account to bid on loads and see full job details.</p>
         </div>
         <div className="px-6 pb-6 flex gap-3">
-          <Link href="/login" className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</Link>
-          <Link href="/register" className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:opacity-90" style={{ background: C.green, color: "#06200a" }}>Sign Up Free</Link>
+          <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</a>
+          <a href={registerUrl()} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:opacity-90" style={{ background: C.green, color: "#06200a" }}>Sign Up Free</a>
         </div>
       </div>
     </div>
@@ -205,8 +204,8 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
           <p className="text-[13px] mt-1" style={{ color: C.dim }}>Bid on loads and see the full route</p>
         </div>
         <div className="flex gap-3 w-full mt-2" style={{ maxWidth: 340 }}>
-          <Link href="/login" tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</Link>
-          <Link href="/register" tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</Link>
+          <a href={getLoginUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</a>
+          <a href={registerUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</a>
         </div>
       </div>
 

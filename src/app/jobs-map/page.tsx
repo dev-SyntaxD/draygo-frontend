@@ -5,7 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "@/app/load-board/LoadMapView";
 import { fetchContainerJobs, toBoardLoad, type BoardLoad } from "@/lib/load-board-api";
-import { getRegisterUrl } from "@/lib/site";
+import { getLoginUrl, getRegisterUrl } from "@/lib/site";
 import { ExplainerBand } from "@/components/marketing/Sections";
 import { getRegisterUrl as registerUrl } from "@/lib/site";
 import MarketingMotion from "@/components/marketing/MarketingMotion";
@@ -210,9 +210,9 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             <div style={{ height: 1, background: "rgba(255,255,255,0.07)" }} />
             <div className="px-6 py-5 flex gap-3">
-              <Link href="/login" className="flex-1 flex items-center justify-center py-3 rounded-xl text-[14px] font-semibold text-white transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>
+              <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-xl text-[14px] font-semibold text-white transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>
                 Sign In
-              </Link>
+              </a>
               <button
                 onClick={() => setView("qr")}
                 className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-[14px] font-bold text-white transition hover:opacity-90"
@@ -290,7 +290,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
               </div>
 
               <div className="text-white/25 text-[11px] mt-4 mb-2 text-center">
-                Don&apos;t have the app? <Link href="/register" className="text-white/50 underline hover:text-white transition">Sign up at draygo.net</Link>
+                Don&apos;t have the app? <a href={getRegisterUrl()} className="text-white/50 underline hover:text-white transition">Sign up at draygo.io</a>
               </div>
             </div>
           </>
