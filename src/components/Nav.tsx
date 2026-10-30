@@ -104,7 +104,8 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   const pathname = usePathname();
   const showBar = true;
   const isBroker = pathname?.startsWith("/broker");
-  const isCarriers = pathname?.startsWith("/carriers");
+  // The load board is for carriers, so it gets the carrier green theme too.
+  const isCarriers = pathname?.startsWith("/carriers") || pathname?.startsWith("/load-board");
   const isShipper = pathname?.startsWith("/shipper");
   const isDispatch = pathname?.startsWith("/dispatch");
 
@@ -145,7 +146,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
 
         {/* Logo — left col */}
         <Link href="/" className="flex items-center shrink-0 min-w-[96px]">
-          <img src={logoSrc ?? asset("/logo-draygo.png")} alt="DrayGo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
+          <img src={logoSrc ?? asset(isCarriers ? "/logo-carrier-green.png" : "/logo-draygo.png")} alt="DrayGo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
         </Link>
 
         {/* Desktop nav links — always centered col */}

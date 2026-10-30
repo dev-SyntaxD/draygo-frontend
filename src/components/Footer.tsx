@@ -43,7 +43,8 @@ const FOOTER_LINKS = [
 export default function Footer() {
     const pathname = usePathname();
     const isBroker = pathname?.startsWith("/broker");
-    const isCarriers = pathname?.startsWith("/carriers");
+    // The load board is for carriers, so it gets the carrier green theme too.
+    const isCarriers = pathname?.startsWith("/carriers") || pathname?.startsWith("/load-board");
     const isShipper = pathname?.startsWith("/shipper");
     const isDispatch = pathname?.startsWith("/dispatch");
 
