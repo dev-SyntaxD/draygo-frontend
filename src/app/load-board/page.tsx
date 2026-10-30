@@ -104,13 +104,14 @@ const C = {
   faint:   "rgba(255,255,255,0.38)",
 };
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const localKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function BookingDialog({ count, onClose }: { count: number; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
       style={{ background: "rgba(4,7,14,0.78)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }}
       onClick={onClose}>
-      <div className="w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl"
+      <div className="w-full max-w-sm rounded-md overflow-hidden shadow-2xl"
         style={{ background: C.card, border: `1px solid ${C.border}` }}
         onClick={e => e.stopPropagation()}>
         <div className="px-6 pt-6 pb-5 flex items-start justify-between" style={{ borderBottom: `1px solid ${C.border}` }}>
@@ -121,14 +122,14 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
               <span className="text-[12px]" style={{ color: C.dim }}>{count} {count === 1 ? "load" : "loads"} available now</span>
             </div>
           </div>
-          <button onClick={onClose} aria-label="Close" className="w-9 h-9 rounded-lg flex items-center justify-center transition hover:bg-white/10" style={{ border: `1px solid ${C.border}` }}>
+          <button onClick={onClose} aria-label="Close" className="w-9 h-9 rounded-md flex items-center justify-center transition hover:bg-white/10" style={{ border: `1px solid ${C.border}` }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
           </button>
         </div>
         <div className="px-6 py-7 text-center">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(52,211,58,0.12)", border: "1px solid rgba(52,211,58,0.35)" }}>
+          <div className="w-14 h-14 rounded-md flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(52,211,58,0.12)", border: "1px solid rgba(52,211,58,0.35)" }}>
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
               <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
@@ -138,8 +139,8 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
           <p className="text-[13px] mt-2 leading-relaxed" style={{ color: C.dim }}>Sign in or create a free account to bid on loads and see full job details.</p>
         </div>
         <div className="px-6 pb-6 flex gap-3">
-          <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</a>
-          <a href={registerUrl()} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:opacity-90" style={{ background: C.green, color: "#06200a" }}>Sign Up Free</a>
+          <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold text-white transition hover:bg-white/5" style={{ background: C.inset, border: `1px solid ${C.border}` }}>Sign In</a>
+          <a href={registerUrl()} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold transition hover:opacity-90" style={{ background: C.green, color: "#06200a" }}>Sign Up Free</a>
         </div>
       </div>
     </div>
@@ -148,14 +149,14 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
 
 function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load?: BoardLoad; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
   const [hovered, setHovered] = useState(false);
-  const cardStyle: React.CSSProperties = { background: C.card, border: `1px solid ${C.border}`, borderRadius: 16 };
+  const cardStyle: React.CSSProperties = { background: C.card, border: `1px solid ${C.border}`, borderRadius: 6 };
 
   if (refreshing || !load) {
     return (
       <div className="relative overflow-hidden flex flex-col" style={{ ...cardStyle, minHeight: 360 }}>
         <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: "linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%)", backgroundSize: "200% 100%", animation: "shimmerSweep 1.1s ease-in-out infinite" }} />
         <div className="p-5 flex items-start gap-4">
-          <div style={{ width: 60, height: 66, borderRadius: 12, background: "rgba(255,255,255,0.06)" }} />
+          <div style={{ width: 60, height: 66, borderRadius: 6, background: "rgba(255,255,255,0.06)" }} />
           <div style={{ flex: 1, paddingTop: 4 }}>
             <div style={{ height: 14, width: "50%", borderRadius: 4, background: "rgba(255,255,255,0.07)", marginBottom: 10 }} />
             <div style={{ height: 10, width: "70%", borderRadius: 4, background: "rgba(255,255,255,0.05)" }} />
@@ -165,7 +166,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
           <div style={{ width: 26, height: 26, borderRadius: "50%", border: "2.5px solid rgba(255,255,255,0.10)", borderTopColor: C.green, animation: "spin 0.75s linear infinite" }} />
           <span style={{ color: C.faint, fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", fontFamily: MONO }}>New job loading</span>
         </div>
-        <div className="p-5"><div style={{ height: 60, borderRadius: 10, background: C.inset }} /></div>
+        <div className="p-5"><div style={{ height: 60, borderRadius: 6, background: C.inset }} /></div>
       </div>
     );
   }
@@ -194,7 +195,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
           transform: hovered ? "translateX(0)" : "translateX(-100%)",
           transition: "transform 0.32s cubic-bezier(0.23,1,0.32,1)",
         }}>
-        <div className="flex items-center justify-center rounded-xl" style={{ width: 52, height: 52, background: "rgba(52,211,58,0.14)", border: "1px solid rgba(52,211,58,0.40)" }}>
+        <div className="flex items-center justify-center rounded-md" style={{ width: 52, height: 52, background: "rgba(52,211,58,0.14)", border: "1px solid rgba(52,211,58,0.40)" }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
@@ -204,8 +205,8 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
           <p className="text-[13px] mt-1" style={{ color: C.dim }}>Bid on loads and see the full route</p>
         </div>
         <div className="flex gap-3 w-full mt-2" style={{ maxWidth: 340 }}>
-          <a href={getLoginUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</a>
-          <a href={registerUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-lg text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</a>
+          <a href={getLoginUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</a>
+          <a href={registerUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</a>
         </div>
       </div>
 
@@ -215,7 +216,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
       {/* Header: badge · id · price */}
       <div className="p-5 pb-4 flex items-start gap-4">
         <div className="shrink-0 flex flex-col items-center justify-center gap-1"
-          style={{ width: 60, height: 66, borderRadius: 12, background: isHot ? "rgba(239,68,68,0.16)" : "rgba(52,211,58,0.10)" }}>
+          style={{ width: 60, height: 66, borderRadius: 6, background: isHot ? "rgba(239,68,68,0.16)" : "rgba(52,211,58,0.10)" }}>
           {icon}
           <span className="text-[20px] font-extrabold leading-none" style={{ color: isHot ? C.red : C.text }}>{num}</span>
         </div>
@@ -260,7 +261,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
 
       {/* Stats panel */}
       <div className="px-5 pb-4">
-        <div className="grid grid-cols-3 rounded-lg py-3" style={{ background: C.inset }}>
+        <div className="grid grid-cols-3 rounded-md py-3" style={{ background: C.inset }}>
           {[
             { label: "DISTANCE", value: load.miles ? `${load.miles}Mi` : "—", color: C.blue },
             { label: "WEIGHT",   value: load.weight.toLowerCase(), color: C.orange },
@@ -282,11 +283,11 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
             {isHot ? "Driver Express" : "Port board"}
           </div>
         </div>
-        <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-lg transition hover:bg-white/5"
+        <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-md transition hover:bg-white/5"
           style={{ background: C.inset, padding: "10px 13px", letterSpacing: "0.04em" }}>
           Details
         </button>
-        <button onClick={onClick} className="shrink-0 text-[13px] font-bold rounded-lg transition hover:brightness-110"
+        <button onClick={onClick} className="shrink-0 text-[13px] font-bold rounded-md transition hover:brightness-110"
           style={{ background: C.green, color: "#06200a", padding: "10px 15px", letterSpacing: "0.1em" }}>
           ACCEPT
         </button>
@@ -299,7 +300,7 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button onClick={onClick}
-      className="inline-flex items-center gap-2 shrink-0 text-[14px] font-semibold rounded-xl transition-all"
+      className="inline-flex items-center gap-2 shrink-0 text-[14px] font-semibold rounded-md transition-all"
       style={{
         padding: "10px 18px",
         background: active ? C.yellow : C.card,
@@ -315,8 +316,10 @@ export default function LoadBoardPage() {
   const [showDialog, setShowDialog] = useState(false);
   const [activeTab, setActiveTab]   = useState<BoardTab>("all");
   const [viewMode, setViewMode]     = useState<"list" | "map">("list");
-  // null = every date; clicking the active date clears it.
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  // null = every date; clicking the active date clears it. Starts on today, set after mount so the
+  // statically exported HTML (built on another day) doesn't decide it; undefined until then.
+  const [selectedDate, setSelectedDate] = useState<string | null | undefined>(undefined);
+  useEffect(() => { setSelectedDate(localKey(new Date())); }, []);
   const [loads, setLoads]           = useState<BoardLoad[]>([]);
   const [total, setTotal]           = useState<number | null>(null);
   const [cursor, setCursor]         = useState<string | null>(null);
@@ -328,18 +331,18 @@ export default function LoadBoardPage() {
 
   const dates = useMemo(() => {
     const today = new Date();
-    const localKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    const todayKey = localKey(today);
-    return Array.from({ length: 14 }, (_, i) => {
+    // Today plus the next 29 days.
+    return Array.from({ length: 30 }, (_, i) => {
       const d = new Date(today);
-      d.setDate(today.getDate() + i - 1);
+      d.setDate(today.getDate() + i);
       const key = localKey(d);
-      return { key, day: d.toLocaleDateString("en-US", { weekday: "short" }), date: d.getDate(), past: key < todayKey };
+      return { key, day: d.toLocaleDateString("en-US", { weekday: "short" }), date: d.getDate() };
     });
   }, []);
 
   // First page on load / filter change, then refresh it every POLL_MS; loads not seen before get a NEW badge.
   useEffect(() => {
+    if (selectedDate === undefined) return;
     const ctrl = new AbortController();
     let first = true;
     knownIdsRef.current = new Set();
@@ -415,7 +418,7 @@ export default function LoadBoardPage() {
               <h1 className="text-[32px] font-bold text-white leading-tight">Load Board</h1>
               <p className="text-[16px] mt-1" style={{ color: C.dim }}>{loading ? "Loading loads…" : `${count} ${count === 1 ? "load" : "loads"} available`}</p>
             </div>
-            <div className="flex rounded-xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
+            <div className="flex rounded-md overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
               {(["list", "map"] as const).map(mode => (
                 <button key={mode} onClick={() => setViewMode(mode)}
                   className="flex items-center gap-2 text-[13px] font-bold transition"
@@ -430,16 +433,16 @@ export default function LoadBoardPage() {
           </div>
 
           {/* Date strip */}
-          <div className="flex gap-3 overflow-x-auto hide-scrollbar pb-1 mb-5">
+          <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1 mb-5">
             {dates.map(d => {
               const active = selectedDate === d.key;
               return (
                 <button key={d.key} onClick={() => setSelectedDate(active ? null : d.key)}
-                  className="shrink-0 flex flex-col items-center justify-center rounded-2xl transition-all"
-                  style={{ width: 76, height: 92, background: active ? C.green : C.card, border: `1px solid ${active ? C.green : C.border}` }}>
-                  <span className="text-[14px]" style={{ color: active ? "#0b3d10" : C.dim }}>{d.day}</span>
-                  <span className="text-[20px] font-bold leading-tight" style={{ color: active ? "#06200a" : C.text }}>{d.date}</span>
-                  <span className="mt-1.5 rounded-full" style={{ width: 7, height: 7, background: active ? "#06200a" : d.past ? C.red : C.green }} />
+                  className="shrink-0 flex flex-col items-center justify-center rounded-md transition-all"
+                  style={{ width: 58, height: 68, background: active ? C.green : C.card, border: `1px solid ${active ? C.green : C.border}` }}>
+                  <span className="text-[12px]" style={{ color: active ? "#0b3d10" : C.dim }}>{d.day}</span>
+                  <span className="text-[17px] font-bold leading-tight" style={{ color: active ? "#06200a" : C.text }}>{d.date}</span>
+                  <span className="mt-1 rounded-full" style={{ width: 6, height: 6, background: active ? "#06200a" : C.green }} />
                 </button>
               );
             })}
@@ -463,14 +466,14 @@ export default function LoadBoardPage() {
           </div>
 
           {error && (
-            <div className="rounded-xl px-4 py-3 mb-5 text-[13px]" style={{ background: "rgba(239,68,68,0.10)", border: "1px solid rgba(239,68,68,0.35)", color: "#fca5a5" }}>
+            <div className="rounded-md px-4 py-3 mb-5 text-[13px]" style={{ background: "rgba(239,68,68,0.10)", border: "1px solid rgba(239,68,68,0.35)", color: "#fca5a5" }}>
               Couldn&apos;t reach the load board ({error}). Retrying automatically.
             </div>
           )}
 
           {/* Map or cards */}
           {viewMode === "map" ? (
-            <div className="rounded-2xl overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
+            <div className="rounded-md overflow-hidden" style={{ border: `1px solid ${C.border}`, background: C.card }}>
               <LoadMapView loads={loads} live onMarkerClick={() => setShowDialog(true)} />
             </div>
           ) : loading ? (
@@ -478,7 +481,7 @@ export default function LoadBoardPage() {
               {Array.from({ length: 8 }, (_, i) => <LoadCard key={`skeleton-${i}`} idx={i} onClick={() => {}} refreshing />)}
             </div>
           ) : loads.length === 0 ? (
-            <div className="rounded-2xl py-16 text-center" style={{ background: C.card, border: `1px solid ${C.border}`, color: C.dim }}>
+            <div className="rounded-md py-16 text-center" style={{ background: C.card, border: `1px solid ${C.border}`, color: C.dim }}>
               No loads match these filters right now.
             </div>
           ) : (
@@ -492,7 +495,7 @@ export default function LoadBoardPage() {
           {viewMode === "list" && cursor && !loading && (
             <div className="flex justify-center mt-6">
               <button onClick={loadMore} disabled={loadingMore}
-                className="text-[13px] font-bold rounded-lg transition hover:bg-white/5 disabled:opacity-60"
+                className="text-[13px] font-bold rounded-md transition hover:bg-white/5 disabled:opacity-60"
                 style={{ padding: "11px 22px", border: `1px solid ${C.border}`, background: C.card, color: C.text }}>
                 {loadingMore ? "Loading…" : "Load more"}
               </button>
@@ -508,6 +511,7 @@ export default function LoadBoardPage() {
 
       <ExplainerBand
         image="/media/container-truck-yard.jpg"
+        color="#27b30a"
         eyebrow="About the load board"
         title="Live drayage loads, posted on DrayGo."
         sub="Every load here is a real container job posted by a shipper or broker on DrayGo. Carriers bid with their rate; shippers and brokers compare bids and book."
