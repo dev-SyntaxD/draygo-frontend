@@ -114,6 +114,44 @@ export function LoadBoardMock({ color = "#27b30a" }: { color?: string }) {
   );
 }
 
+export function DispatchBoardMock({ color = "#f5b800" }: { color?: string }) {
+  const jobs = [
+    { box: "MSCU 418226-1", lane: "APM Elizabeth → Secaucus, NJ", driver: "R. Alvarez", status: "At pickup", live: true },
+    { box: "TGHU 771204-5", lane: "Maher Terminal → Edison, NJ", driver: "K. Patel", status: "En route · ETA 14 min", live: true },
+    { box: "CMAU 552019-8", lane: "Port Newark → Carteret, NJ", driver: null, status: "Driver Express", live: false },
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Dispatch board</div>
+          <div className="mt-1 text-[15px] font-bold">Today&apos;s port jobs</div>
+        </div>
+        <SampleTag />
+      </div>
+      <div className="mt-5 space-y-3">
+        {jobs.map((j) => (
+          <div key={j.box} className="rounded-xl p-4" style={{ background: "#f7f9fc", border: "1px solid rgba(11,18,32,0.08)" }}>
+            <div className="flex justify-between gap-2">
+              <div className="text-[13.5px] font-semibold">{j.box}</div>
+              <span className="text-[10px] font-bold uppercase rounded px-1.5 py-0.5 h-fit flex items-center gap-1" style={j.live ? { background: "rgba(39,179,10,0.12)", color: "#1f8f08" } : { background: `${color}26`, color: "#8a6700" }}>
+                {j.live && <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#27b30a" }} />}{j.status}
+              </span>
+            </div>
+            <div className="mt-1 text-[12px] text-white/50">{j.lane}</div>
+            <div className="mt-3 flex items-center justify-between">
+              {j.driver
+                ? <span className="flex items-center gap-1.5 text-[12px] font-medium text-white/70"><Icon name="truck" size={14} />{j.driver}</span>
+                : <span className="text-[12px] text-white/45">No driver yet</span>}
+              {!j.driver && <span className="text-[12px] font-bold rounded-md px-3 py-1.5" style={{ background: color, color: "#08192b" }}>Assign driver</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function DriverJobMock({ color = "#65a30d" }: { color?: string }) {
   return (
     <div className="mk-light ml-auto w-[290px] rounded-[36px] p-3" style={{ background: "#e8edf4", border: "1px solid rgba(11,18,32,0.1)" }}>

@@ -80,8 +80,8 @@ export function Btn({ href, children, color = "#fc0b05", variant = "solid", size
     : <Link href={href} className={cls} style={style}>{content}</Link>;
 }
 
-// Lime driver accent needs dark text.
-const isLight = (c: string) => c.toLowerCase() === "#65a30d";
+// Role colours bright enough to need dark text on top (driver green, dispatch yellow).
+const isLight = (c: string) => ["#65a30d", "#f5b800"].includes(c.toLowerCase());
 
 export function SoonBadge() {
   return <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] text-amber-300 bg-amber-300/10 border border-amber-300/30">Coming soon</span>;
