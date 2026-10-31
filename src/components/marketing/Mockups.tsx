@@ -177,3 +177,38 @@ export function DriverJobMock({ color = "#65a30d" }: { color?: string }) {
     </div>
   );
 }
+
+export function AiMock({ color = "#e84898" }: { color?: string }) {
+  const suggestions = [
+    { title: "Match · MSCU 482916-3", detail: "Apex Dray · 94% lane fit · 12 mi away", action: "Assign" },
+    { title: "Empty return", detail: "YTI Terminal · ~18 min wait vs 55 at LBCT", action: "Use" },
+    { title: "Alert · free time", detail: "TGHU 771204-5 · last free day tomorrow 17:00", action: "View" },
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="flex items-start justify-between">
+        <div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">DrayGo AI · Suggestions</div>
+          <div className="mt-1 text-[15px] font-bold">Today&apos;s recommendations</div>
+        </div>
+        <SampleTag />
+      </div>
+      <ul className="mt-5 space-y-3">
+        {suggestions.map((s) => (
+          <li key={s.title} className="rounded-xl px-3.5 py-3" style={{ background: `${color}0f`, border: `1px solid ${color}28` }}>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-[13px] font-bold">
+                  <span style={{ color }}><Icon name="sparkle" size={14} /></span>
+                  {s.title}
+                </div>
+                <div className="mt-1 text-[12.5px] text-white/55 leading-snug">{s.detail}</div>
+              </div>
+              <span className="shrink-0 rounded-md px-2.5 py-1 text-[11px] font-bold" style={{ background: color, color: "#fff" }}>{s.action}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

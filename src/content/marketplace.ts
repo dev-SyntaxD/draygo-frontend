@@ -231,7 +231,7 @@ export const SERVICES: MarketplaceService[] = [
     roles: ["shipper", "broker", "carrier"], connects: ["draygps", "draypay", "draychain"], features: ["draychain-records", "job-documents", "cargo-claims"],
   },
   {
-    slug: "drayai", image: "/about-hero.jpg", name: "DrayAI", label: "AI automation", icon: "sparkle", color: "#ec4899", status: "soon",
+    slug: "drayai", image: "/about-hero.jpg", name: "DrayAI", label: "AI automation", icon: "sparkle", color: "#e84898", status: "soon",
     summary: "AI that automates the repetitive work in drayage operations.",
     tagline: "Let AI handle the busywork.",
     problem: "Dispatchers and coordinators spend hours on repetitive work: matching loads to trucks, answering status questions and planning empty returns.",

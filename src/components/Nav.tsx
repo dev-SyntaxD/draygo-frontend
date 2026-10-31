@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL, SUPPORT_CENTER_URL, asset, getLoginUrl, getRegisterUrl } from "@/lib/site";
 import { SERVICES } from "@/content/marketplace";
+import { AI_COLOR, AI_LOGO } from "@/content/ai";
 import Icon, { type IconName } from "@/components/marketing/Icon";
 
 type NavItem = { label: string; href: string; desc?: string; icon?: IconName; color?: string; soon?: boolean; wide?: boolean };
@@ -21,6 +22,7 @@ const NAV: (NavItem | NavGroup)[] = [
       { label: "For Carriers", href: "/carriers", desc: "Live loads, fleet, IFTA & 1099 records", icon: "truck", color: "#27b30a" },
       { label: "For Dray Dispatch", href: "/dispatch", desc: "Assign drivers and track every truck live", icon: "route", color: "#f5b800" },
       { label: "For Drivers", href: "/drivers", desc: "Every job, stop and POD in the driver app", icon: "phone", color: "#65a30d" },
+      { label: "DrayGo AI", href: "/ai", desc: "Smart matching, empty returns and proactive alerts", icon: "sparkle", color: AI_COLOR, soon: true },
     ],
   },
   { label: "Features", href: "/features" },
@@ -56,6 +58,7 @@ const NAV: (NavItem | NavGroup)[] = [
 // Rotating announcements in the top bar. Each has a short form for small screens.
 const ANNOUNCEMENTS: { tag: string; text: string; short: string; cta: string; href: string }[] = [
   { tag: "New", text: "The DrayGo Marketplace is here: DrayRate, DrayRoute, DrayToll, DrayGPS and DrayChain in one place.", short: "The DrayGo Marketplace is here.", cta: "Explore", href: "/marketplace" },
+  { tag: "AI", text: "DrayGo AI is coming: smart matching, empty returns and alerts that catch detention before it costs you.", short: "DrayGo AI is coming soon.", cta: "Learn more", href: "/ai" },
   { tag: "Quotes", text: "Itemised drayage quotes in seconds: mileage, fuel, tolls, terminal rate and chassis on every line.", short: "Itemised drayage quotes in seconds.", cta: "See how", href: "/features/instant-quotes" },
   { tag: "Tracking", text: "Live GPS tracking with automatic arrival and departure events at every stop.", short: "Live GPS with automatic stop events.", cta: "Learn more", href: "/features/live-tracking" },
   { tag: "Demo", text: "See DrayGo on your lanes in a free 30-minute demo with a drayage specialist.", short: "Book a free 30-minute demo.", cta: "Book a demo", href: "/demo" },
@@ -108,13 +111,14 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   const isCarriers = pathname?.startsWith("/carriers") || pathname?.startsWith("/load-board");
   const isShipper = pathname?.startsWith("/shipper");
   const isDispatch = pathname?.startsWith("/dispatch");
+  const isAi = pathname?.startsWith("/ai");
 
   let currentRole: string | undefined = undefined;
   if (isShipper) currentRole = "shipper";
   else if (isBroker) currentRole = "broker";
   else if (isCarriers) currentRole = "carriers";
 
-  const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : isDispatch ? "#f5b800" : "#fc0b05";
+  const accentColor = isBroker ? "#00a5e7" : isCarriers ? "#27b30a" : isDispatch ? "#f5b800" : isAi ? AI_COLOR : "#fc0b05";
   // Text on the accent: the dispatch yellow is too bright for white.
   const accentInk = isDispatch ? "#08192b" : "#fff";
 
@@ -146,7 +150,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
 
         {/* Logo — left col */}
         <Link href="/" className="flex items-center shrink-0 min-w-[96px]">
-          <img src={logoSrc ?? asset(isCarriers ? "/logo-carrier-green.png" : "/logo-draygo.png")} alt="DrayGo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
+          <img src={logoSrc ?? asset(isAi ? AI_LOGO : isCarriers ? "/logo-carrier-green.png" : "/logo-draygo.png")} alt="DrayGo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
         </Link>
 
         {/* Desktop nav links — always centered col */}

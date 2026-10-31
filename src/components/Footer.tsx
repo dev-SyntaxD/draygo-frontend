@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { asset, getLoginUrl, getRegisterUrl } from "@/lib/site";
 import { openConsentSettings } from "@/lib/consent";
+import { AI_COLOR, AI_LOGO } from "@/content/ai";
 import AppBadges from "@/components/marketing/AppBadges";
 
 const FOOTER_LINKS = [
@@ -14,6 +15,7 @@ const FOOTER_LINKS = [
             { label: "For Carriers", href: "/carriers" },
             { label: "For Dray Dispatch", href: "/dispatch" },
             { label: "For Drivers", href: "/drivers" },
+            { label: "DrayGo AI", href: "/ai" },
             { label: "All Features", href: "/features" },
         ],
     },
@@ -47,6 +49,7 @@ export default function Footer() {
     const isCarriers = pathname?.startsWith("/carriers") || pathname?.startsWith("/load-board");
     const isShipper = pathname?.startsWith("/shipper");
     const isDispatch = pathname?.startsWith("/dispatch");
+    const isAi = pathname?.startsWith("/ai");
 
     let currentRole: string | undefined = undefined;
     if (isShipper) currentRole = "shipper";
@@ -60,14 +63,18 @@ export default function Footer() {
           ? asset("/logo-carrier-green.png")
           : isDispatch
             ? asset("/logo-dispatch-yellow.png")
-            : asset("/logo-draygo.png");
+            : isAi
+              ? asset(AI_LOGO)
+              : asset("/logo-draygo.png");
     const borderColor = isBroker
         ? "#00a5e7"
         : isCarriers
           ? "#27b30a"
           : isDispatch
             ? "#f5b800"
-            : "#fc0b05";
+            : isAi
+              ? AI_COLOR
+              : "#fc0b05";
 
     return (
         <footer
