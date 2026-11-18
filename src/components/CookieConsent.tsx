@@ -52,7 +52,7 @@ export default function CookieConsent() {
       <p className="mt-1.5 text-[13px] leading-relaxed text-white/70">
         We use essential cookies to run DrayGo. With your OK, we&apos;d also use analytics and marketing cookies.
         See our{" "}
-        <Link href="/privacy#s7" className="underline underline-offset-2 text-white hover:text-white/80">
+        <Link href="/privacy#cookies" className="underline underline-offset-2 text-white hover:text-white/80">
           Privacy Policy
         </Link>
         .

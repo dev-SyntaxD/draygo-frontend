@@ -153,7 +153,7 @@ export default function Footer() {
                             className="hover:text-white/70 transition-colors"
                             style={{ color: "inherit", textDecoration: "none" }}
                         >
-                            Terms &amp; Conditions
+                            Terms of Service
                         </a>
                         <button
                             type="button"
