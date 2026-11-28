@@ -32,6 +32,7 @@ lerna-debug.log*
 .env
 .env.local
 .env.*.local
+.env.production
 .env.production.local
 
 # IDE
