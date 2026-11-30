@@ -26,7 +26,6 @@ import type { QuoteApiResponse } from '@/dashboard/features/quote-calculator/typ
 import { usePaginatedList } from '@/dashboard/hooks/use-paginated-list';
 import { PAGINATION_DEFAULTS } from '@/dashboard/constants/pagination.constants';
 import { ApiError } from '@/dashboard/lib/api/client';
-import { CreditBalanceBar } from '@/dashboard/features/credits/components/credit-balance-bar';
 import { creditKeys } from '@/dashboard/features/credits/api/credits.queries';
 import { useQueryClient } from '@tanstack/react-query';
 import { takeQuoteDraft, type QuoteDraft } from '@/lib/quote-draft';
@@ -56,6 +55,9 @@ export function QuoteCalculator() {
     longitude: number;
   } | null>(null);
   const hasInitializedChargesRef = useRef(false);
+  // The final price card at the top of the form column: brought into view after each quote.
+  const priceRef = useRef<HTMLDivElement | null>(null);
+  const [topSlot, setTopSlot] = useState<HTMLDivElement | null>(null);
   const hasInitializedContainerTypeRef = useRef(false);
   const hasInitializedTerminalTypeRef = useRef(false);
   const previousTripTypeRef = useRef(tripType);
@@ -476,6 +478,20 @@ export function QuoteCalculator() {
   const responseData = fullRouteData as FullRouteResponse | undefined;
   const pricingData = responseData?.pricing;
 
+  // After a quote, show the final price (top of the column) instead of leaving the visitor at the
+  // bottom of the form. Runs once per calculation.
+  const shownTriggerRef = useRef(0);
+  useEffect(() => {
+    if (!pricingData || calculateTrigger === 0 || shownTriggerRef.current === calculateTrigger) return;
+    shownTriggerRef.current = calculateTrigger;
+    // The card is first in the scrolling form column: scroll that column and the page to the top
+    // (scrollIntoView would also push the page under the sticky site header).
+    requestAnimationFrame(() => {
+      priceRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }, [pricingData, calculateTrigger]);
+
   const calculations: QuoteCalculatorCalculations =
     responseData && pricingData
       ? {
@@ -588,7 +604,7 @@ export function QuoteCalculator() {
       <div className="flex flex-col gap-4 lg:flex-row" style={{ height: '100%' }}>
         {/* Left: the form, then the quote summary (everything except the map). */}
         <div
-          className="lg:w-[480px] lg:shrink-0"
+          className="lg:w-[560px] lg:shrink-0"
           style={{
             overflowY: 'auto',
             paddingRight: '8px',
@@ -596,7 +612,14 @@ export function QuoteCalculator() {
             height: '100%',
           }}
         >
-          <CreditBalanceBar />
+          {/* Final price + PDF / Send (rendered here by the Quote Summary once there is a price). */}
+          <div
+            ref={(el) => {
+              priceRef.current = el;
+              setTopSlot(el);
+            }}
+            className={pricingData ? 'mb-4' : ''}
+          />
           {prefill === 'loading' && (
             <p className="mb-4 rounded-lg border border-[var(--border)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
               Loading your quote from the home page…
@@ -661,6 +684,7 @@ export function QuoteCalculator() {
               selectedCharges={selectedCharges}
               calculations={calculations}
               weight={weight}
+              topSlot={topSlot}
             />
           </div>
         </div>

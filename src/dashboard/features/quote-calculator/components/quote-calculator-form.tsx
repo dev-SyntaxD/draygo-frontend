@@ -276,23 +276,23 @@ export function QuoteCalculatorForm({
   return (
     <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)]">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-[var(--color-primary)] px-6 py-5 text-white">
+      <div className="sticky top-0 z-20 bg-[var(--color-primary)] px-5 py-3.5 text-white">
         <h2 className="text-lg font-bold">Build a Quote</h2>
       </div>
 
       {/* Content */}
-      <div className="space-y-6 p-6">
+      <div className="space-y-4 p-5">
         {/* Shipment Type */}
-        <div className="space-y-3">
+        <div className="space-y-2">
           <Label className="font-medium text-[var(--foreground)]">Shipment Type</Label>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {(
               ['import', 'export', 'empty', 'street_turn', 'port_to_port'] as const
             ).map((type) => (
               <button
                 key={type}
                 onClick={() => onShipmentTypeChange(type)}
-                className={`cursor-pointer rounded-lg px-9 py-2 text-sm font-medium transition-all ${
+                className={`cursor-pointer rounded-lg px-2 py-2 text-sm font-medium whitespace-nowrap transition-all ${
                   shipmentType === type
                     ? 'border-2 border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
                     : 'border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:border-[var(--accent-brand)] hover:bg-[var(--accent-brand)] hover:text-white'
@@ -365,7 +365,7 @@ export function QuoteCalculatorForm({
         })()}
 
         {/* Terminal and Address */}
-        <div className="grid gap-4 grid-cols-1">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <Label className="font-medium text-[var(--foreground)]">Terminal</Label>
             <SearchableSelect
@@ -392,7 +392,7 @@ export function QuoteCalculatorForm({
               Delivery / Pickup Address
             </Label>
             <AddressAutocomplete
-              placeholder="e.g. 240 Industrial Ave, Edison NJ 08817"
+              placeholder="Street, city, state or ZIP"
               value={address}
               onChange={onAddressChange}
               onLocationSelect={onAddressLocationSelect}
@@ -402,7 +402,7 @@ export function QuoteCalculatorForm({
         </div>
 
         {/* Container Type and Weight */}
-        <div className="grid gap-4 grid-cols-1">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr]">
           <div>
             <Label className="font-medium text-[var(--foreground)]">
               Container Type
@@ -462,7 +462,7 @@ export function QuoteCalculatorForm({
         {/* Fuel Surcharge Mode */}
         <div className="space-y-3">
           <Label className="font-medium text-[var(--foreground)]">Surcharge Mode</Label>
-          <div className="grid w-full grid-cols-2 gap-2">
+          <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-4">
             {(['percent', 'permile', 'fixed', 'none'] as const).map((mode) => (
               <button
                 key={mode}
@@ -545,7 +545,7 @@ export function QuoteCalculatorForm({
         </div>
 
         {/* Get Instant Quote Button */}
-        <div className="sticky bottom-0 z-10 bg-[var(--surface)] pt-6 pb-6">
+        <div className="sticky bottom-0 z-10 bg-[var(--surface)] pt-3 pb-4">
           <button
             onClick={onGetQuote}
             disabled={!terminal || !address || isCalculating}
@@ -555,7 +555,7 @@ export function QuoteCalculatorForm({
                 : 'cursor-not-allowed bg-[var(--muted-foreground)] opacity-50'
             }`}
           >
-            {isCalculating ? 'CALCULATING...' : 'GET DETAILED QUOTE · 1 CREDIT'}
+            {isCalculating ? 'CALCULATING...' : 'GET INSTANT QUOTE'}
           </button>
         </div>
       </div>

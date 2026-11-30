@@ -113,6 +113,18 @@ export default function QuickActions() {
         <p className="mt-2 text-center text-[11.5px] text-white/45">Preview with sample data · live in the Draygo app</p>
       </form>
       )}
+
+      {open === "quote" && (
+        <div className="mt-3 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: "#fc0b05" }}>
+            <Icon name="bolt" size={17} />
+          </span>
+          <p className="text-[12.5px] leading-relaxed text-white/65">
+            Rates include linehaul, fuel surcharge, and chassis — benchmarked daily against{" "}
+            <strong className="font-bold text-white">12K+ priced lanes</strong> so you quote with real market data, not guesses.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

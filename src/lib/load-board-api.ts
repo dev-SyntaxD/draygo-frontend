@@ -5,6 +5,9 @@ export const DRAYGO_API_URL = (process.env.NEXT_PUBLIC_DRAYGO_API_URL || "https:
 // Shape of one item in GET /jobs (board view), see JobBoardViewDto in the API.
 export type BoardJob = {
   id: string;
+  jobNumber?: string;
+  statusPlace?: string;
+  updatedAt?: string | null;
   status: { value: string; label: string; color: string };
   jobStatus: string;
   jobType: string;
@@ -54,7 +57,9 @@ export async function fetchBoardJobs(query: BoardQuery, signal?: AbortSignal): P
   const res = await fetch(`${DRAYGO_API_URL}/jobs?${params}`, { signal, headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`Load board request failed (${res.status})`);
   const json = (await res.json()) as { data?: BoardPage };
-  return json.data ?? { data: [], nextCursor: null, hasMore: false, total: 0 };
+  const page = json.data ?? { data: [], nextCursor: null, hasMore: false, total: 0 };
+  rememberBoardJobs(page.data);
+  return page;
 }
 
 // Same query as the dashboard's container-jobs table (containerJobsApi.getAll): no scope, newest first.
@@ -149,4 +154,50 @@ export function toBoardLoad(job: BoardJob): BoardLoad {
     posted: postedAgo(job.createdAt),
     coords: job.originCoords ? [job.originCoords.lat, job.originCoords.lng] : null,
   };
+}
+
+// ------------------------------------------------------------------ one job (job tracking page)
+
+// The board jobs seen in this tab, so /load-board/job can show a job the visitor clicked without
+// another request (GET /jobs/:id needs a login; the board list is public).
+const SEEN_KEY = "draygo.boardJobs.v1";
+const SEEN_MAX = 300;
+
+function readSeen(): Record<string, BoardJob> {
+  try {
+    return JSON.parse(sessionStorage.getItem(SEEN_KEY) || "{}") as Record<string, BoardJob>;
+  } catch {
+    return {};
+  }
+}
+
+function rememberBoardJobs(jobs: BoardJob[]) {
+  if (typeof window === "undefined" || !jobs.length) return;
+  try {
+    const seen = readSeen();
+    for (const j of jobs) seen[String(j.id)] = j;
+    const ids = Object.keys(seen);
+    for (const id of ids.slice(0, Math.max(0, ids.length - SEEN_MAX))) delete seen[id];
+    sessionStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+  } catch {
+    // storage full or blocked: the job page looks the job up instead
+  }
+}
+
+/**
+ * The public board data for one job: from this tab's board pages, else by paging the public board
+ * (newest first, a few pages at most). null when it is not on the board.
+ */
+export async function findBoardJob(id: string, signal?: AbortSignal): Promise<BoardJob | null> {
+  const hit = typeof window === "undefined" ? undefined : readSeen()[id];
+  if (hit) return hit;
+  let cursor: string | undefined;
+  for (let i = 0; i < 5; i++) {
+    const page = await fetchBoardJobs({ cursor, limit: 100 }, signal);
+    const found = page.data.find((j) => String(j.id) === id);
+    if (found) return found;
+    if (!page.hasMore || !page.nextCursor) break;
+    cursor = page.nextCursor;
+  }
+  return null;
 }

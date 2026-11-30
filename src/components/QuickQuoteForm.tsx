@@ -344,7 +344,10 @@ export default function QuickQuoteForm() {
         Calculate instant quote <span aria-hidden>→</span>
       </button>
       <p className="!mt-1.5 text-center text-[11px] text-white/45">
-        {signedIn ? "Opens the quote calculator with your choices" : "Sign in on the next step to see your live price"}
+        Powered by{" "}
+        <a href="https://drayagerate.net" target="_blank" rel="noopener noreferrer" className="font-semibold text-white/70 underline-offset-2 hover:text-white hover:underline">
+          Drayagerate.net
+        </a>
       </p>
     </form>
   );

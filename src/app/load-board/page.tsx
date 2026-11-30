@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useRouter } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import LoadMapView from "./LoadMapView";
@@ -147,7 +148,7 @@ function BookingDialog({ count, onClose }: { count: number; onClose: () => void 
   );
 }
 
-function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { load?: BoardLoad; idx: number; onClick: () => void; refreshing?: boolean; isNew?: boolean }) {
+function LoadCard({ load, idx, onClick, onOpen, refreshing = false, isNew = false }: { load?: BoardLoad; idx: number; onClick: () => void; onOpen?: () => void; refreshing?: boolean; isNew?: boolean }) {
   const [hovered, setHovered] = useState(false);
   const cardStyle: React.CSSProperties = { background: C.card, border: `1px solid ${C.border}`, borderRadius: 6 };
 
@@ -177,7 +178,11 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
   const icon    = isHot ? <HotIcon size={22} /> : (TYPE_ICON[load.type] ?? TYPE_ICON.import);
 
   return (
-    <div className="relative flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
+    // The whole card opens the job's tracking page (/load-board/job); Accept asks to sign in.
+    <div className="relative flex cursor-pointer flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5"
+      role="link" tabIndex={0} aria-label={`Open job ${load.ref}`}
+      onClick={onOpen}
+      onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) onOpen?.(); }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -187,31 +192,8 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
         animation: isNew ? "slideInNew 0.4s ease" : undefined,
       }}>
 
-      {/* Hover: sign-in panel slides in from the left */}
-      <div aria-hidden={!hovered}
-        className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 px-6"
-        style={{
-          background: "linear-gradient(160deg, #182235 0%, #121a29 100%)",
-          transform: hovered ? "translateX(0)" : "translateX(-100%)",
-          transition: "transform 0.32s cubic-bezier(0.23,1,0.32,1)",
-        }}>
-        <div className="flex items-center justify-center rounded-md" style={{ width: 52, height: 52, background: "rgba(52,211,58,0.14)", border: "1px solid rgba(52,211,58,0.40)" }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={C.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </div>
-        <div className="text-center">
-          <p className="text-[17px] font-bold text-white">Sign in to see details</p>
-          <p className="text-[13px] mt-1" style={{ color: C.dim }}>Bid on loads and see the full route</p>
-        </div>
-        <div className="flex gap-3 w-full mt-2" style={{ maxWidth: 340 }}>
-          <a href={getLoginUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold text-white transition hover:bg-white/5" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>Sign In</a>
-          <a href={registerUrl()} tabIndex={hovered ? 0 : -1} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-bold transition hover:brightness-110" style={{ background: C.green, color: "#06200a" }}>Sign Up</a>
-        </div>
-      </div>
-
-      {/* Card content, faded out while the sign-in panel is showing */}
-      <div className="flex flex-col flex-1" style={{ opacity: hovered ? 0 : 1, transition: "opacity 0.2s ease" }}>
+      {/* Card content */}
+      <div className="flex flex-col flex-1">
 
       {/* Header: badge · id · price */}
       <div className="p-5 pb-4 flex items-start gap-4">
@@ -283,11 +265,11 @@ function LoadCard({ load, idx, onClick, refreshing = false, isNew = false }: { l
             {isHot ? "Driver Express" : "Port board"}
           </div>
         </div>
-        <button onClick={onClick} className="shrink-0 text-[13px] font-bold text-white rounded-md transition hover:bg-white/5"
+        <button onClick={(e) => { e.stopPropagation(); onOpen?.(); }} className="shrink-0 text-[13px] font-bold text-white rounded-md transition hover:bg-white/5"
           style={{ background: C.inset, padding: "10px 13px", letterSpacing: "0.04em" }}>
           Details
         </button>
-        <button onClick={onClick} className="shrink-0 text-[13px] font-bold rounded-md transition hover:brightness-110"
+        <button onClick={(e) => { e.stopPropagation(); onClick(); }} className="shrink-0 text-[13px] font-bold rounded-md transition hover:brightness-110"
           style={{ background: C.green, color: "#06200a", padding: "10px 15px", letterSpacing: "0.1em" }}>
           ACCEPT
         </button>
@@ -313,6 +295,7 @@ function Pill({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 export default function LoadBoardPage() {
+  const router = useRouter();
   const [showDialog, setShowDialog] = useState(false);
   const [activeTab, setActiveTab]   = useState<BoardTab>("all");
   const [viewMode, setViewMode]     = useState<"list" | "map">("list");
@@ -487,7 +470,7 @@ export default function LoadBoardPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {loads.map((load, idx) => (
-                <LoadCard key={load.id} load={load} idx={idx} onClick={() => setShowDialog(true)} isNew={newIds.has(load.id)} />
+                <LoadCard key={load.id} load={load} idx={idx} onClick={() => setShowDialog(true)} onOpen={() => router.push(`/load-board/job?id=${encodeURIComponent(load.id)}`)} isNew={newIds.has(load.id)} />
               ))}
             </div>
           )}

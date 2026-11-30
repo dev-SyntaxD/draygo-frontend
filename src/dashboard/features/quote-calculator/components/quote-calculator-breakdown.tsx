@@ -15,6 +15,7 @@ import {
 import { CalculationSummary } from '@/dashboard/components/common/calculation-summary';
 import { Button } from '@/dashboard/components/ui/button';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { useToast } from '@/dashboard/lib/toast/use-toast';
@@ -44,6 +45,8 @@ interface QuoteCalculatorBreakdownProps {
   selectedCharges: AccessorialCharge[];
   calculations: QuoteCalculatorCalculations;
   weight?: string;
+  /** Element at the top of the form column; the totals and actions render there once priced. */
+  topSlot?: HTMLElement | null;
 }
 
 function getWeatherIcon(condition: string) {
@@ -85,6 +88,7 @@ export function QuoteCalculatorBreakdown({
   selectedCharges,
   calculations,
   weight,
+  topSlot,
 }: QuoteCalculatorBreakdownProps) {
   const router = useRouter();
   const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
@@ -152,8 +156,10 @@ export function QuoteCalculatorBreakdown({
       window.URL.revokeObjectURL(url);
       document.body.removeChild(link);
 
-      void queryClient.invalidateQueries({ queryKey: creditKeys.balance });
-      toast.success('Quote PDF downloaded. 1 credit used.');
+      void queryClient.invalidateQueries({
+        queryKey: creditKeys.balance,
+      });
+      toast.success('Quote PDF downloaded.');
     } catch (error) {
       console.error('Error exporting PDF:', error);
       const errorMessage =
@@ -227,6 +233,81 @@ export function QuoteCalculatorBreakdown({
   };
 
   const hasQuote = calculations.quoteNumber;
+  // Once there is a price, the totals and actions move to the top of the form column (topSlot),
+  // so the final price is the first thing the visitor sees.
+  const priced = (calculations.loadBoardTotal ?? calculations.estimatedTotal) > 0;
+  const portalTop = priced && !!topSlot;
+  const totalsAndActions = (
+    <>
+      {/* Total: the two prices, like Laravel's Load Board / Driver Express options */}
+      <div className="border-t border-[var(--border)] bg-[var(--background)] px-6 py-5">
+        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border-2 border-[var(--accent-brand)] bg-[var(--accent-brand)]/10 px-4 py-3">
+            <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+              Load Board
+            </div>
+            <div className="font-tabular-nums text-2xl font-black tracking-tight text-[var(--color-primary)]">
+              ${(calculations.loadBoardTotal ?? calculations.estimatedTotal).toFixed(2)}
+            </div>
+            <div className="text-xs text-[var(--muted-foreground)]">
+              Posted to carriers on the load board
+            </div>
+          </div>
+          <div className="rounded-lg border-2 border-[var(--color-primary)] bg-[var(--color-primary)]/10 px-4 py-3">
+            <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+              Driver Express
+            </div>
+            <div className="font-tabular-nums text-2xl font-black tracking-tight text-[var(--color-primary)]">
+              $
+              {(calculations.driverExpressTotal ?? calculations.estimatedTotal).toFixed(
+                2,
+              )}
+            </div>
+            <div className="text-xs text-[var(--muted-foreground)]">
+              Priority matching with a driver
+            </div>
+          </div>
+        </div>
+        <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+          * Quote is valid for 30 days from date of issue. Excludes fuel adjustments,
+          detention charges, and port authority fees.
+        </p>
+      </div>
+
+      {/* Action Buttons */}
+      <div
+        className={`border-t border-[var(--border)] bg-[var(--surface)] px-6 py-4 ${portalTop ? '' : 'sticky bottom-0 z-10'}`}
+      >
+        <div className="flex gap-3">
+          <Button
+            variant="primary"
+            className="flex-1 gap-2 py-3"
+            onClick={handleDownloadPDF}
+            disabled={isGeneratingPDF || !hasQuote}
+          >
+            <Download size={16} />
+            {isGeneratingPDF ? 'Generating...' : 'PDF'}
+          </Button>
+          <Button
+            variant="primary"
+            className="flex-1 gap-2 py-3"
+            onClick={handleSendQuote}
+            disabled={!hasQuote || isSending}
+          >
+            <Send size={16} />
+            {isSending ? 'Saving...' : 'Send'}
+          </Button>
+          <Button
+            variant="primary"
+            className="flex-1 py-3"
+            onClick={() => router.push('/dashboard/container-jobs')}
+          >
+            Container Jobs
+          </Button>
+        </div>
+      </div>
+    </>
+  );
 
   return (
     <div className="sticky top-0 h-fit overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-lg">
@@ -321,227 +402,240 @@ export function QuoteCalculatorBreakdown({
           Itemized Breakdown
         </p>
 
-        <div className="space-y-2">
-          <div className="flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">Drayage Fee</span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${calculations.distanceFee.toFixed(2)}
-            </span>
-          </div>
-          {/* Drayage Breakdown Details */}
-          {(calculations.drayageTerminal ?? 0) > 0 && (
-            <div className="ml-3 space-y-1 border-l-2 border-[var(--accent-brand)]/30 pl-3 text-xs">
-              {(calculations.drayageTerminal ?? 0) > 0 && (
-                <div className="flex justify-between text-[var(--muted-foreground)]">
-                  <span>Terminal Rate</span>
-                  <span className="font-tabular-nums">
-                    ${(calculations.drayageTerminal ?? 0).toFixed(2)}
-                  </span>
-                </div>
-              )}
-              {(calculations.drayageCounty ?? 0) > 0 && (
-                <div className="flex justify-between text-[var(--muted-foreground)]">
-                  <span>County Charge</span>
-                  <span className="font-tabular-nums">
-                    ${(calculations.drayageCounty ?? 0).toFixed(2)}
-                  </span>
-                </div>
-              )}
-              {(calculations.drayageRegion ?? 0) > 0 && (
-                <div className="flex justify-between text-[var(--muted-foreground)]">
-                  <span>Region Surcharge</span>
-                  <span className="font-tabular-nums">
-                    ${(calculations.drayageRegion ?? 0).toFixed(2)}
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-
-        {(calculations.fuelCost ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">
-              Fuel Cost <span className="text-[var(--muted-foreground)]">(6 MPG)</span>
-            </span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.fuelCost ?? 0).toFixed(2)}
-            </span>
-          </div>
-        )}
-
-        {/* Fuel Price Info - Always Show */}
-        <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-          <span className="font-medium text-[var(--foreground)]">Fuel Price</span>
-          <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-            ${(calculations.fuelPrice || 0).toFixed(3)}/gal
-          </span>
-        </div>
-
-        <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-          <span className="font-medium text-[var(--foreground)]">Fuel Surcharge</span>
-          <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-            ${(calculations.fuelSurcharge || 0).toFixed(2)}
-          </span>
-        </div>
-
-        {/* Weather Forecast */}
-        {calculations.weather?.forecast && calculations.weather.forecast.length > 0 && (
-          <div className="mt-4 space-y-2 rounded-lg border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/5 p-3">
-            <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
-              3-Day Forecast
-            </div>
-            <div className="space-y-2">
-              {calculations.weather.forecast.slice(0, 3).map((day, idx) => (
-                <div
-                  key={`${day.date}-${idx}`}
-                  className="flex items-center justify-between text-xs"
-                >
-                  <div className="flex flex-col">
-                    <span className="font-medium text-[var(--foreground)]">
-                      {day.date}
-                    </span>
-                    <span className="text-[var(--muted-foreground)] capitalize">
-                      {day.condition}
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-medium text-[var(--foreground)]">
-                      {day.temperature}°F
-                    </div>
-                    <div className="text-[var(--muted-foreground)]">
-                      {day.minTemp}° - {day.maxTemp}°
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-          <span className="font-medium text-[var(--foreground)]">Chassis Charges</span>
-          <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-            ${(calculations.chassisCharges ?? 0).toFixed(2)}
-          </span>
-        </div>
-
-        <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-          <span className="font-medium text-[var(--foreground)]">
-            Long Haul (over 375 mi)
-          </span>
-          <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-            ${(calculations.prePull ?? 0).toFixed(2)}
-          </span>
-        </div>
-
-        {(calculations.congestionFee ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">
-              Port Congestion
-            </span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.congestionFee ?? 0).toFixed(2)}
-            </span>
-          </div>
-        )}
-
-        <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-          <span className="font-medium text-[var(--foreground)]">
-            Smart Contract Fee
-          </span>
-          <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-            ${(calculations.smartContractFee ?? 0).toFixed(2)}
-          </span>
-        </div>
-
-        {/* Tolls - Forward */}
-        {(calculations.forwardTolls ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">Forward Tolls</span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.forwardTolls ?? 0).toFixed(2)}
-            </span>
-          </div>
-        )}
-
-        {/* Tolls - Return */}
-        {(calculations.returnTolls ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">Return Tolls</span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.returnTolls ?? 0).toFixed(2)}
-            </span>
-          </div>
-        )}
-
-        {/* Tolls - Total Section */}
-        <div className="mt-2 space-y-2 rounded-lg border-l-4 border-[var(--color-primary)] bg-[var(--accent-brand)]/5 px-3 py-3">
-          <div className="text-sm font-semibold text-[var(--foreground)]">
-            Total
-            <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">
-              Combined on-route tolls (forward + return)
-            </span>
-          </div>
-
-          {/* Cash / Plate */}
-          <div className="flex justify-between text-sm">
-            <span className="text-[var(--muted-foreground)]">Cash / Plate</span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.tolls ?? 0).toFixed(2)}
-            </span>
-          </div>
-
-          {/* Transponder */}
-          {(calculations.tollsTransponder ?? 0) > 0 && (
-            <div className="flex justify-between text-sm">
-              <span className="text-[var(--muted-foreground)]">Transponder</span>
+        {/* Two cards per row, so the whole breakdown fits without a long scroll. */}
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="flex flex-col gap-1 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+            <div className="flex flex-col gap-0.5">
+              <span className="font-medium text-[var(--foreground)]">Drayage Fee</span>
               <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-                ${(calculations.tollsTransponder ?? 0).toFixed(2)}
+                ${calculations.distanceFee.toFixed(2)}
+              </span>
+            </div>
+            {/* Drayage Breakdown Details */}
+            {(calculations.drayageTerminal ?? 0) > 0 && (
+              <div className="space-y-0.5 border-l-2 border-[var(--accent-brand)]/30 pl-2 text-xs">
+                {(calculations.drayageTerminal ?? 0) > 0 && (
+                  <div className="flex justify-between text-[var(--muted-foreground)]">
+                    <span>Terminal Rate</span>
+                    <span className="font-tabular-nums">
+                      ${(calculations.drayageTerminal ?? 0).toFixed(2)}
+                    </span>
+                  </div>
+                )}
+                {(calculations.drayageCounty ?? 0) > 0 && (
+                  <div className="flex justify-between text-[var(--muted-foreground)]">
+                    <span>County Charge</span>
+                    <span className="font-tabular-nums">
+                      ${(calculations.drayageCounty ?? 0).toFixed(2)}
+                    </span>
+                  </div>
+                )}
+                {(calculations.drayageRegion ?? 0) > 0 && (
+                  <div className="flex justify-between text-[var(--muted-foreground)]">
+                    <span>Region Surcharge</span>
+                    <span className="font-tabular-nums">
+                      ${(calculations.drayageRegion ?? 0).toFixed(2)}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {(calculations.fuelCost ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">
+                Fuel Cost{' '}
+                <span className="text-[var(--muted-foreground)]">(6 MPG)</span>
+              </span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.fuelCost ?? 0).toFixed(2)}
               </span>
             </div>
           )}
 
-          {/* You Pay */}
-          <div className="flex justify-between border-t border-[var(--accent-brand)]/30 pt-2 text-sm">
-            <span className="font-semibold text-[var(--foreground)]">You pay</span>
+          {/* Fuel Price Info - Always Show */}
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+            <span className="font-medium text-[var(--foreground)]">Fuel Price</span>
             <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.tolls ?? 0).toFixed(2)}
+              ${(calculations.fuelPrice || 0).toFixed(3)}/gal
             </span>
           </div>
-        </div>
 
-        {/* Overweight */}
-        {(calculations.overweight ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">Overweight</span>
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+            <span className="font-medium text-[var(--foreground)]">Fuel Surcharge</span>
             <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.overweight ?? 0).toFixed(2)}
+              ${(calculations.fuelSurcharge || 0).toFixed(2)}
             </span>
           </div>
-        )}
 
-        {/* Reefer/Layover */}
-        {(calculations.reefer ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
-            <span className="font-medium text-[var(--foreground)]">Layover</span>
-            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.reefer ?? 0).toFixed(2)}
-            </span>
-          </div>
-        )}
+          {/* Weather Forecast */}
+          {calculations.weather?.forecast &&
+            calculations.weather.forecast.length > 0 && (
+              <div className="space-y-2 rounded-lg border border-[var(--accent-brand)]/30 bg-[var(--accent-brand)]/5 p-3 sm:col-span-2">
+                <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
+                  3-Day Forecast
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {calculations.weather.forecast.slice(0, 3).map((day, idx) => (
+                    <div
+                      key={`${day.date}-${idx}`}
+                      className="flex flex-col gap-1 text-xs"
+                    >
+                      <div className="flex flex-col">
+                        <span className="font-medium text-[var(--foreground)]">
+                          {day.date}
+                        </span>
+                        <span className="text-[var(--muted-foreground)] capitalize">
+                          {day.condition}
+                        </span>
+                      </div>
+                      <div>
+                        <div className="font-medium text-[var(--foreground)]">
+                          {day.temperature}°F
+                        </div>
+                        <div className="text-[var(--muted-foreground)]">
+                          {day.minTemp}° - {day.maxTemp}°
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
-        {/* Storage */}
-        {(calculations.storage ?? 0) > 0 && (
-          <div className="mt-2 flex justify-between rounded-lg bg-[var(--accent-brand)]/5 px-3 py-3 text-sm">
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
             <span className="font-medium text-[var(--foreground)]">
-              Storage/Parking
+              Chassis Charges
             </span>
             <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
-              ${(calculations.storage ?? 0).toFixed(2)}
+              ${(calculations.chassisCharges ?? 0).toFixed(2)}
             </span>
           </div>
-        )}
+
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+            <span className="font-medium text-[var(--foreground)]">
+              Long Haul (over 375 mi)
+            </span>
+            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+              ${(calculations.prePull ?? 0).toFixed(2)}
+            </span>
+          </div>
+
+          {(calculations.congestionFee ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">
+                Port Congestion
+              </span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.congestionFee ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+            <span className="font-medium text-[var(--foreground)]">
+              Smart Contract Fee
+            </span>
+            <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+              ${(calculations.smartContractFee ?? 0).toFixed(2)}
+            </span>
+          </div>
+
+          {/* Tolls - Forward */}
+          {(calculations.forwardTolls ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">
+                Forward Tolls
+              </span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.forwardTolls ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {/* Tolls - Return */}
+          {(calculations.returnTolls ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">Return Tolls</span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.returnTolls ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {/* Tolls - Total Section */}
+          <div className="space-y-1.5 rounded-lg border-l-4 border-[var(--color-primary)] bg-[var(--accent-brand)]/5 px-3 py-2.5 sm:col-span-2">
+            <div className="text-sm font-semibold text-[var(--foreground)]">
+              Total
+              <span className="ml-2 text-xs font-normal text-[var(--muted-foreground)]">
+                Combined on-route tolls (forward + return)
+              </span>
+            </div>
+
+            {/* Cash / Plate · Transponder · You pay, side by side */}
+            <div className="grid grid-cols-3 gap-2 text-sm">
+              <div className="flex flex-col">
+                <span className="text-xs text-[var(--muted-foreground)]">
+                  Cash / Plate
+                </span>
+                <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                  ${(calculations.tolls ?? 0).toFixed(2)}
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-[var(--muted-foreground)]">
+                  Transponder
+                </span>
+                <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                  {(calculations.tollsTransponder ?? 0) > 0
+                    ? `$${(calculations.tollsTransponder ?? 0).toFixed(2)}`
+                    : '—'}
+                </span>
+              </div>
+              <div className="flex flex-col border-l border-[var(--accent-brand)]/30 pl-2">
+                <span className="text-xs font-semibold text-[var(--foreground)]">
+                  You pay
+                </span>
+                <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                  ${(calculations.tolls ?? 0).toFixed(2)}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Overweight */}
+          {(calculations.overweight ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">Overweight</span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.overweight ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {/* Reefer/Layover */}
+          {(calculations.reefer ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">Layover</span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.reefer ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+
+          {/* Storage */}
+          {(calculations.storage ?? 0) > 0 && (
+            <div className="flex flex-col gap-0.5 rounded-lg bg-[var(--accent-brand)]/5 px-3 py-2.5 text-sm">
+              <span className="font-medium text-[var(--foreground)]">
+                Storage/Parking
+              </span>
+              <span className="font-tabular-nums font-bold text-[var(--color-primary)]">
+                ${(calculations.storage ?? 0).toFixed(2)}
+              </span>
+            </div>
+          )}
+        </div>
 
         {/* Subtotal */}
         <div className="my-4 flex justify-between rounded-lg border-2 border-[var(--accent-brand)] bg-[var(--accent-brand)]/15 px-4 py-3 text-sm">
@@ -591,71 +685,15 @@ export function QuoteCalculatorBreakdown({
         )}
       </div>
 
-      {/* Total: the two prices, like Laravel's Load Board / Driver Express options */}
-      <div className="border-t border-[var(--border)] bg-[var(--background)] px-6 py-5">
-        <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border-2 border-[var(--accent-brand)] bg-[var(--accent-brand)]/10 px-4 py-3">
-            <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
-              Load Board
-            </div>
-            <div className="font-tabular-nums text-2xl font-black tracking-tight text-[var(--color-primary)]">
-              ${(calculations.loadBoardTotal ?? calculations.estimatedTotal).toFixed(2)}
-            </div>
-            <div className="text-xs text-[var(--muted-foreground)]">
-              Posted to carriers on the load board
-            </div>
-          </div>
-          <div className="rounded-lg border-2 border-[var(--color-primary)] bg-[var(--color-primary)]/10 px-4 py-3">
-            <div className="text-xs font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
-              Driver Express
-            </div>
-            <div className="font-tabular-nums text-2xl font-black tracking-tight text-[var(--color-primary)]">
-              $
-              {(calculations.driverExpressTotal ?? calculations.estimatedTotal).toFixed(
-                2,
-              )}
-            </div>
-            <div className="text-xs text-[var(--muted-foreground)]">
-              Priority matching with a driver
-            </div>
-          </div>
-        </div>
-        <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-          * Quote is valid for 30 days from date of issue. Excludes fuel adjustments,
-          detention charges, and port authority fees.
-        </p>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="sticky bottom-0 z-10 border-t border-[var(--border)] bg-[var(--surface)] px-6 py-4">
-        <div className="flex gap-3">
-          <Button
-            variant="primary"
-            className="flex-1 gap-2 py-3"
-            onClick={handleDownloadPDF}
-            disabled={isGeneratingPDF || !hasQuote}
-          >
-            <Download size={16} />
-            {isGeneratingPDF ? 'Generating...' : 'PDF · 1 credit'}
-          </Button>
-          <Button
-            variant="primary"
-            className="flex-1 gap-2 py-3"
-            onClick={handleSendQuote}
-            disabled={!hasQuote || isSending}
-          >
-            <Send size={16} />
-            {isSending ? 'Saving...' : 'Send'}
-          </Button>
-          <Button
-            variant="primary"
-            className="flex-1 py-3"
-            onClick={() => router.push('/dashboard/container-jobs')}
-          >
-            Container Jobs
-          </Button>
-        </div>
-      </div>
+      {!portalTop && totalsAndActions}
+      {portalTop &&
+        topSlot &&
+        createPortal(
+          <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
+            {totalsAndActions}
+          </div>,
+          topSlot,
+        )}
     </div>
   );
 }
