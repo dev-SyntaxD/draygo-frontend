@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 
-// Port of draychain.com/buy-coins (choose package → review order → payment). DrayGo can't place a
+// Port of draychain.com/buy-coins (choose package → review order → payment). Draygo can't place a
 // Draychain order itself (that needs a Draychain session), so the last step hands off to Draychain's
 // /buy-coins with the same selection, where the buyer signs in and pays on Stripe.
 

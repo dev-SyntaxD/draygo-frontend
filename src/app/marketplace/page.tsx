@@ -13,7 +13,7 @@ const FLOWS: { title: string; desc: string; chain: string[] }[] = [
 ];
 
 const WHY: [IconName, string, string][] = [
-  ["users", "One account", "Every service works with your DrayGo sign-in. No extra logins."],
+  ["users", "One account", "Every service works with your Draygo sign-in. No extra logins."],
   ["wallet", "One balance", "DrayChain credits pay for paid services across the platform."],
   ["route", "Shared data", "Routes, jobs and tracking flow between services automatically."],
   ["shield", "Verified network", "Phone-verified accounts and FMCSA-checked carriers and brokers."],
@@ -25,24 +25,24 @@ export default function MarketplacePage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="DrayGo Marketplace"
+        eyebrow="Draygo Marketplace"
         title="Connected services for"
         highlight="every part of the move."
-        sub="Rates, routes, tolls, GPS, credits, permits, payments, smart contracts and AI. Each DrayGo service does one job well, and they all work together on one platform."
+        sub="Rates, routes, tolls, GPS, credits, permits, payments, smart contracts and AI. Each Draygo service does one job well, and they all work together on one platform."
         media="/ecosystem-hero.mp4"
         primary={{ label: "Explore services", href: "#services" }}
         secondary={{ label: "Book a demo", href: "/demo" }}
       />
 
       <Section id="services" className="scroll-mt-28">
-        <SectionHeading eyebrow="Available now" title={`${available.length} services you can use today.`} sub="Live on DrayGo and ready the moment you sign up." />
+        <SectionHeading eyebrow="Available now" title={`${available.length} services you can use today.`} sub="Live on Draygo and ready the moment you sign up." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {available.map((s) => <ServiceCard key={s.slug} s={s} />)}
         </div>
       </Section>
 
       <Section bg={BG.navy}>
-        <SectionHeading eyebrow="Coming soon" color="#f59e0b" title="Next on the marketplace." sub="In development and coming to DrayGo. Book a demo to hear about early access." />
+        <SectionHeading eyebrow="Coming soon" color="#f59e0b" title="Next on the marketplace." sub="In development and coming to Draygo. Book a demo to hear about early access." />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {soon.map((s) => <ServiceCard key={s.slug} s={s} />)}
         </div>
@@ -78,7 +78,7 @@ export default function MarketplacePage() {
 
       <Section bg={BG.navy}>
         <ImageSplit image="/media/port-cranes-ship.jpg" alt="Container ship under cranes at a terminal" caption="From the ship to the warehouse"
-          eyebrow="Built on DrayGo" flip
+          eyebrow="Built on Draygo" flip
           title="Every service shares the same job, route and record."
           text="A rate from DrayRate, a route from DrayRoute, tolls from DrayToll and live position from DrayGPS all attach to the same container job. Nothing is re-entered, and everyone in the move works from the same facts."
           points={["One job record shared by every service", "One sign-in across the marketplace", "One DrayChain balance for paid services"]}
@@ -101,7 +101,7 @@ export default function MarketplacePage() {
         </p>
       </Section>
 
-      <CtaBand roles title="Start with one service. Grow into all of them." sub="Create a free DrayGo account and the marketplace is ready when you are." />
+      <CtaBand roles title="Start with one service. Grow into all of them." sub="Create a free Draygo account and the marketplace is ready when you are." />
     </PageShell>
   );
 }

@@ -15,8 +15,8 @@ export const PRIVACY: LegalDoc = {
   effective: EFFECTIVE,
   intro: (
     <p>
-      This policy explains what information DrayGo collects when you use draygo.net, the DrayGo dashboard and the
-      DrayGo mobile apps, how we use and share it, how long we keep it, and the choices you have.{" "}
+      This policy explains what information Draygo collects when you use draygo.net, the Draygo dashboard and the
+      Draygo mobile apps, how we use and share it, how long we keep it, and the choices you have.{" "}
       <strong>We do not sell your personal information.</strong>
     </p>
   ),
@@ -29,12 +29,12 @@ export const PRIVACY: LegalDoc = {
       body: (
         <>
           <p>
-            DrayGo LLC (&ldquo;DrayGo,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) runs the DrayGo platform for drayage
+            Draygo LLC (&ldquo;Draygo,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;) runs the Draygo platform for drayage
             and intermodal container moves. This policy covers the website at draygo.net, the dashboard at draygo.io, the
-            DrayGo mobile apps and our support channels (together, the &ldquo;Platform&rdquo;).
+            Draygo mobile apps and our support channels (together, the &ldquo;Platform&rdquo;).
           </p>
           <p>
-            DrayGo is built for businesses: shippers, brokers, carriers, dispatchers and drivers. When a company uses DrayGo,
+            Draygo is built for businesses: shippers, brokers, carriers, dispatchers and drivers. When a company uses Draygo,
             it decides who it adds to its account, and we process its team&apos;s information to provide the Platform to
             that company.
           </p>
@@ -92,7 +92,7 @@ export const PRIVACY: LegalDoc = {
       body: (
         <>
           <p>
-            The DrayGo driver app shares the driver&apos;s location <strong>only while the driver is on a job</strong>, and
+            The Draygo driver app shares the driver&apos;s location <strong>only while the driver is on a job</strong>, and
             only with the driver&apos;s permission on their phone. Locations are sent in small batches rather than as a
             constant stream.
           </p>
@@ -148,7 +148,7 @@ export const PRIVACY: LegalDoc = {
           <List items={[
             <><strong>Strictly necessary:</strong> sign-in, security, and remembering your cookie choice. Always on.</>,
             <><strong>Analytics:</strong> anonymous traffic statistics that help us improve the site. Only with your consent.</>,
-            <><strong>Marketing:</strong> measuring campaigns and showing relevant DrayGo ads on other sites. Only with your consent.</>,
+            <><strong>Marketing:</strong> measuring campaigns and showing relevant Draygo ads on other sites. Only with your consent.</>,
           ]} />
           <p>
             You choose in the cookie banner when you first visit. Your choice is saved for 180 days, and you can change it
@@ -170,8 +170,8 @@ export const PRIVACY: LegalDoc = {
             <><strong>Your company.</strong> Carriers can see the dispatchers and drivers on their account and the jobs they handle.</>,
             <><strong>Service providers</strong> that work for us under contract: cloud hosting, SMS and email delivery, maps and routing, error monitoring, form delivery (Web3Forms) and customer support tools.</>,
             <><strong>DrayChain and payment processors.</strong> Credit purchases are completed on DrayChain and paid through Stripe. We share what they need to apply credits to your account; we do not receive or store full card numbers.</>,
-            <><strong>Legal and safety.</strong> When required by law or legal process, or to protect the rights, property or safety of DrayGo, our users or others.</>,
-            <><strong>Business transfers.</strong> If DrayGo is involved in a merger, acquisition or sale of assets, information may transfer as part of it, under this policy.</>,
+            <><strong>Legal and safety.</strong> When required by law or legal process, or to protect the rights, property or safety of Draygo, our users or others.</>,
+            <><strong>Business transfers.</strong> If Draygo is involved in a merger, acquisition or sale of assets, information may transfer as part of it, under this policy.</>,
           ]} />
         </>
       ),
@@ -228,7 +228,7 @@ export const PRIVACY: LegalDoc = {
           <p>
             To make a request, email <a href="mailto:privacy@draygo.net">privacy@draygo.net</a> from the address on your
             account. We will verify your request and reply within the time the law requires, usually 30 to 45 days. If you
-            work for a company that uses DrayGo, you can also ask your company&apos;s account owner.
+            work for a company that uses Draygo, you can also ask your company&apos;s account owner.
           </p>
           <h3>California residents</h3>
           <p>
@@ -248,7 +248,7 @@ export const PRIVACY: LegalDoc = {
     {
       id: "international",
       title: "Where We Process Information",
-      body: <p>DrayGo operates in the United States, and information is stored and processed there and wherever our service providers operate. If you use the Platform from outside the United States, you understand that your information will be transferred to the United States, where privacy laws may differ from those where you live.</p>,
+      body: <p>Draygo operates in the United States, and information is stored and processed there and wherever our service providers operate. If you use the Platform from outside the United States, you understand that your information will be transferred to the United States, where privacy laws may differ from those where you live.</p>,
     },
     {
       id: "links",
@@ -267,7 +267,7 @@ export const PRIVACY: LegalDoc = {
         <>
           <p>Questions or requests about your privacy:</p>
           <Note>
-            <p><strong>DrayGo LLC</strong></p>
+            <p><strong>Draygo LLC</strong></p>
             <p>Privacy: <a href="mailto:privacy@draygo.net">privacy@draygo.net</a></p>
             <p>Support: <a href="mailto:support@draygo.net">support@draygo.net</a> · <Link href="/support">Support form</Link></p>
             <p>Website: <a href="https://draygo.net">draygo.net</a></p>

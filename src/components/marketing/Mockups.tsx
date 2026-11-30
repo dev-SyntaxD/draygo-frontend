@@ -1,4 +1,5 @@
-import Icon from "@/components/marketing/Icon";
+import Link from "next/link";
+import Icon, { type IconName } from "@/components/marketing/Icon";
 
 // Illustrative product cards (light) for heroes and content sections. Figures are samples, labelled as such;
 // the line items mirror the real quote formula (apps/api quote-calculator).
@@ -42,6 +43,50 @@ export function QuoteMock({ color = "#fc0b05" }: { color?: string }) {
         <div className="on-color rounded-lg py-2.5 text-center" style={{ background: color }}>Post this job</div>
         <div className="rounded-lg py-2.5 text-center border border-white/20 text-white/85">Export PDF</div>
       </div>
+    </div>
+  );
+}
+
+/** What goes into every quote: the real price lines of the quote calculator, no sample figures. */
+export function QuoteLinesCard({ color = "#fc0b05" }: { color?: string }) {
+  const lines: { icon: IconName; title: string; sub: string }[] = [
+    { icon: "route", title: "Mileage on every leg", sub: "Routed truck miles, one-way or round trip" },
+    { icon: "fuel", title: "Fuel and fuel surcharge", sub: "Diesel at the state's current price" },
+    { icon: "building", title: "Terminal drayage rate", sub: "The pickup terminal's own rate" },
+    { icon: "receipt", title: "Tolls", sub: "Every toll plaza on the route" },
+    { icon: "truck", title: "Chassis, layover and overweight", sub: "Added when the move needs them" },
+    { icon: "list", title: "Accessorial charges", sub: "Extra stops, storage, diversions and more" },
+  ];
+  return (
+    <div className={card} style={cardStyle}>
+      <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">On every Draygo quote</div>
+      <div className="mt-1 text-[17px] font-bold">An itemised price, line by line</div>
+      <ul className="mt-4">
+        {lines.map((l) => (
+          <li key={l.title} className="flex items-center gap-3 border-b border-white/[0.07] py-2.5 last:border-0">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg" style={{ background: `${color}14`, color }}>
+              <Icon name={l.icon} size={17} />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[13.5px] font-semibold text-white/90">{l.title}</span>
+              <span className="block text-[12px] text-white/55">{l.sub}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-[12px]">
+        <div className="rounded-lg border border-white/15 px-3 py-2">
+          <div className="font-bold text-white/90">Load Board price</div>
+          <div className="text-white/55">Post it to carriers</div>
+        </div>
+        <div className="rounded-lg border border-white/15 px-3 py-2">
+          <div className="font-bold text-white/90">Driver Express price</div>
+          <div className="text-white/55">Book a driver directly</div>
+        </div>
+      </div>
+      <Link href="/instant-quote" className="on-color mt-4 flex items-center justify-center gap-2 rounded-lg py-2.5 text-[13px] font-bold transition hover:brightness-110" style={{ background: color }}>
+        Get an instant quote <Icon name="arrow" size={14} strokeWidth={2.5} />
+      </Link>
     </div>
   );
 }
@@ -188,7 +233,7 @@ export function AiMock({ color = "#e84898" }: { color?: string }) {
     <div className={card} style={cardStyle}>
       <div className="flex items-start justify-between">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">DrayGo AI · Suggestions</div>
+          <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Draygo AI · Suggestions</div>
           <div className="mt-1 text-[15px] font-bold">Today&apos;s recommendations</div>
         </div>
         <SampleTag />

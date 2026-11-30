@@ -22,7 +22,7 @@ function botReply(t: string): { text: string; nextStep?: Step } {
   if (/broker/.test(l))
     return { text: "Brokers get instant quotes with branded PDFs, a load board, bids from MC-verified carriers and live tracking to share with customers. Want to talk to our team?" };
   if (/carrier|driver|truck/.test(l))
-    return { text: "Carriers get a live drayage load board, fleet and truck management, and IFTA and 1099 record keeping. Drivers run jobs from the DrayGo app. Interested in signing up?" };
+    return { text: "Carriers get a live drayage load board, fleet and truck management, and IFTA and 1099 record keeping. Drivers run jobs from the Draygo app. Interested in signing up?" };
   return { text: "Great question! Let me connect you with a specialist who can help. What's your name?", nextStep: "ask_name" };
 }
 
@@ -33,7 +33,7 @@ async function sendLead(name: string, contact: string, inquiry: string) {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         access_key: WEB3FORMS_KEY,
-        subject: `DrayGo Chat Lead: ${name}`,
+        subject: `Draygo Chat Lead: ${name}`,
         from_name: name,
         email: contact.includes("@") ? contact : "chat-lead@draygo.net",
         phone: contact.includes("@") ? "" : contact,
@@ -44,7 +44,7 @@ async function sendLead(name: string, contact: string, inquiry: string) {
     return d.success;
   } catch {
     // Fallback mailto
-    const sub = encodeURIComponent(`DrayGo Chat Lead: ${name}`);
+    const sub = encodeURIComponent(`Draygo Chat Lead: ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\n\nInquiry:\n${inquiry}`);
     window.open(`mailto:info@draygo.net?subject=${sub}&body=${body}`);
     return true;
@@ -181,7 +181,7 @@ export default function Chat() {
       <div
         className={`chat-widget chat-panel${open ? " open" : ""}`}
         role="dialog"
-        aria-label="DrayGo Assistant"
+        aria-label="Draygo Assistant"
         style={{ background: "#ffffff" }}
       >
         {/* Header */}
@@ -192,7 +192,7 @@ export default function Chat() {
             </svg>
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>DrayGo AI Chat</div>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "#fff", lineHeight: 1.2 }}>Draygo AI Chat</div>
             <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, color: "rgba(255,255,255,0.8)", marginTop: 2 }}>
               <span className="chat-dot" />
               AI · replies instantly

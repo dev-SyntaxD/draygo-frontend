@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { displayName, useAuth } from "@/components/auth";
 import { usePathname } from "next/navigation";
 import { CONTACT_EMAIL, SUPPORT_CENTER_URL, asset, getLoginUrl, getRegisterUrl } from "@/lib/site";
 import { SERVICES } from "@/content/marketplace";
@@ -15,6 +16,15 @@ const NAV: (NavItem | NavGroup)[] = [
   { label: "Load Board", href: "/load-board" },
   { label: "Jobs Map", href: "/jobs-map" },
   {
+    label: "Tools",
+    items: [
+      { label: "Instant Quote", href: "/instant-quote", desc: "Itemised drayage price in seconds", icon: "bolt", color: "#fc0b05" },
+      { label: "Track Container", href: "/track/container", desc: "Where your box is, door to door", icon: "search", color: "#f5b800" },
+      { label: "Track Vessel", href: "/track/vessel", desc: "Ship position, ETA and cargo", icon: "ship", color: "#2563eb" },
+      { label: "Track Terminal", href: "/track/terminal", desc: "Live 3D view of the terminal yard", icon: "building", color: "#22a447" },
+    ],
+  },
+  {
     label: "Solutions",
     items: [
       { label: "For Shippers", href: "/shipper", desc: "Instant quotes, bookings and live container tracking", icon: "container", color: "#fc0b05" },
@@ -22,7 +32,7 @@ const NAV: (NavItem | NavGroup)[] = [
       { label: "For Carriers", href: "/carriers", desc: "Live loads, fleet, IFTA & 1099 records", icon: "truck", color: "#27b30a" },
       { label: "For Dray Dispatch", href: "/dispatch", desc: "Assign drivers and track every truck live", icon: "route", color: "#f5b800" },
       { label: "For Drivers", href: "/drivers", desc: "Every job, stop and POD in the driver app", icon: "phone", color: "#65a30d" },
-      { label: "DrayGo AI", href: "/ai", desc: "Smart matching, empty returns and proactive alerts", icon: "sparkle", color: AI_COLOR, soon: true },
+      { label: "Draygo AI", href: "/ai", desc: "Smart matching, empty returns and proactive alerts", icon: "sparkle", color: AI_COLOR, soon: true },
     ],
   },
   { label: "Features", href: "/features" },
@@ -30,7 +40,7 @@ const NAV: (NavItem | NavGroup)[] = [
     label: "Marketplace",
     items: [
       ...SERVICES.map((sv) => ({ label: sv.name, href: `/marketplace/${sv.slug}`, desc: sv.label, icon: sv.icon, color: sv.color, soon: sv.status === "soon" })),
-      { label: "View all services", href: "/marketplace", desc: "How every DrayGo service connects", wide: true },
+      { label: "View all services", href: "/marketplace", desc: "How every Draygo service connects", wide: true },
     ],
   },
 
@@ -57,11 +67,11 @@ const NAV: (NavItem | NavGroup)[] = [
 
 // Rotating announcements in the top bar. Each has a short form for small screens.
 const ANNOUNCEMENTS: { tag: string; text: string; short: string; cta: string; href: string }[] = [
-  { tag: "New", text: "The DrayGo Marketplace is here: DrayRate, DrayRoute, DrayToll, DrayGPS and DrayChain in one place.", short: "The DrayGo Marketplace is here.", cta: "Explore", href: "/marketplace" },
-  { tag: "AI", text: "DrayGo AI is coming: smart matching, empty returns and alerts that catch detention before it costs you.", short: "DrayGo AI is coming soon.", cta: "Learn more", href: "/ai" },
+  { tag: "New", text: "The Draygo Marketplace is here: DrayRate, DrayRoute, DrayToll, DrayGPS and DrayChain in one place.", short: "The Draygo Marketplace is here.", cta: "Explore", href: "/marketplace" },
+  { tag: "AI", text: "Draygo AI is coming: smart matching, empty returns and alerts that catch detention before it costs you.", short: "Draygo AI is coming soon.", cta: "Learn more", href: "/ai" },
   { tag: "Quotes", text: "Itemised drayage quotes in seconds: mileage, fuel, tolls, terminal rate and chassis on every line.", short: "Itemised drayage quotes in seconds.", cta: "See how", href: "/features/instant-quotes" },
   { tag: "Tracking", text: "Live GPS tracking with automatic arrival and departure events at every stop.", short: "Live GPS with automatic stop events.", cta: "Learn more", href: "/features/live-tracking" },
-  { tag: "Demo", text: "See DrayGo on your lanes in a free 30-minute demo with a drayage specialist.", short: "Book a free 30-minute demo.", cta: "Book a demo", href: "/demo" },
+  { tag: "Demo", text: "See Draygo on your lanes in a free 30-minute demo with a drayage specialist.", short: "Book a free 30-minute demo.", cta: "Book a demo", href: "/demo" },
 ];
 
 function AnnouncementBar({ ink = "#fff" }: { ink?: string }) {
@@ -103,6 +113,8 @@ const Chevron = () => (
 
 export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Signed in on the website (common login, src/components/auth): show the account instead of "Sign in".
+  const auth = useAuth();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
   const showBar = true;
@@ -150,18 +162,18 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
 
         {/* Logo — left col */}
         <Link href="/" className="flex items-center shrink-0 min-w-[96px]">
-          <img src={logoSrc ?? asset(isAi ? AI_LOGO : isCarriers ? "/logo-carrier-green.png" : "/logo-draygo.png")} alt="DrayGo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
+          <img src={logoSrc ?? asset(isAi ? AI_LOGO : isCarriers ? "/logo-carrier-green.png" : "/logo-draygo.png")} alt="Draygo" className="h-9 md:h-10 w-auto max-w-none shrink-0" />
         </Link>
 
         {/* Desktop nav links — always centered col */}
-        <nav className="hidden xl:flex flex-1 justify-center items-center gap-0 text-[13px] min-w-0">
+        <nav className="hidden xl:flex flex-1 [--nav-item-px:7px] 2xl:[--nav-item-px:10px] justify-center items-center gap-0 text-[13px] min-w-0">
           {NAV.map((n) => {
             if (!isGroup(n)) {
               const active = isActive(n.href);
               return (
                 <Link key={n.label} href={n.href} aria-current={active ? "page" : undefined}
                   className={active ? "text-[13px] font-semibold text-white whitespace-nowrap outline-none relative" : `${linkCls} relative`}
-                  style={{ padding: "6px 10px" }}>
+                  style={{ padding: "6px var(--nav-item-px)" }}>
                   {n.label}
                   {active && underline}
                 </Link>
@@ -178,7 +190,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
                 <button type="button" aria-expanded={open} aria-haspopup="true"
                   onClick={() => setOpenGroup(open ? null : n.label)}
                   className={`${active ? "font-semibold text-white" : "font-medium text-white/80 hover:text-white"} text-[13px] whitespace-nowrap outline-none relative inline-flex items-center gap-1.5`}
-                  style={{ padding: "6px 10px" }}>
+                  style={{ padding: "6px var(--nav-item-px)" }}>
                   {n.label} <Chevron />
                   {active && underline}
                 </button>
@@ -218,9 +230,17 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
           <Link href="/demo" className={`hidden xl:inline-flex text-[13px] font-semibold rounded-lg border whitespace-nowrap transition hover:bg-white/10 ${isActive("/demo") ? "border-white text-white" : "border-white/25 text-white/90"}`} style={{ padding: "7px 14px" }}>
             Book a demo
           </Link>
-          <a href={getLoginUrl(currentRole)} className="hidden sm:inline text-[13px] font-semibold text-white/90 hover:text-white transition whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none" style={{ padding: "6px 10px" }}>
-            Sign in
-          </a>
+          {auth.ready && auth.signedIn ? (
+            <span className="hidden sm:inline-flex items-center gap-2 text-[13px] font-semibold text-white/90 whitespace-nowrap" style={{ padding: "6px 10px" }}>
+              <span className="h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden />
+              <span className="max-w-[140px] truncate" title={auth.user?.email}>{displayName(auth.user)}</span>
+              <button type="button" onClick={() => void auth.signOut()} className="text-white/60 hover:text-white underline-offset-2 hover:underline">Sign out</button>
+            </span>
+          ) : (
+            <a href={getLoginUrl(currentRole)} className="hidden sm:inline text-[13px] font-semibold text-white/90 hover:text-white transition whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none" style={{ padding: "6px 10px" }}>
+              Sign in
+            </a>
+          )}
           <a
             href={getRegisterUrl(currentRole)}
             className="hidden sm:inline-flex text-[13px] font-semibold rounded-lg items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
@@ -277,9 +297,15 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
             Book a demo
           </Link>
           <div className="pt-2 grid grid-cols-2 gap-2">
-            <a href={getLoginUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => setMobileOpen(false)}>
-              Sign in
-            </a>
+            {auth.ready && auth.signedIn ? (
+              <button type="button" className="block text-center py-3 rounded-lg text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => { void auth.signOut(); setMobileOpen(false); }}>
+                Sign out ({displayName(auth.user)})
+              </button>
+            ) : (
+              <a href={getLoginUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => setMobileOpen(false)}>
+                Sign in
+              </a>
+            )}
             <a href={getRegisterUrl(currentRole)} className="block text-center py-3 rounded-lg text-[14px] font-semibold" style={{ background: accentColor, color: accentInk }} onClick={() => setMobileOpen(false)}>
               Get Started Free →
             </a>

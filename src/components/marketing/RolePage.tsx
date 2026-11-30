@@ -27,12 +27,12 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
       />
 
       <Section bg={BG.navy}>
-        <SectionHeading eyebrow="Why switch" color={role.color} title={<>What changes when you move to DrayGo</>} />
+        <SectionHeading eyebrow="Why switch" color={role.color} title={<>What changes when you move to Draygo</>} />
         <BeforeAfter pains={role.pains} color={role.color} />
       </Section>
 
       <Section id="use-cases">
-        <SectionHeading eyebrow="Use cases" color={role.color} title="Real situations, solved." sub={`How ${inSentence(role.plural)} use DrayGo day to day.`} />
+        <SectionHeading eyebrow="Use cases" color={role.color} title="Real situations, solved." sub={`How ${inSentence(role.plural)} use Draygo day to day.`} />
         <div className="grid gap-5 md:grid-cols-3">
           {USE_CASES[role.key].map((u) => (
             <div key={u.situation} className="mk-reveal flex flex-col rounded-2xl p-7 transition hover:-translate-y-0.5" style={{ background: "var(--mk-card)", border: "1px solid var(--mk-line)", "--d": `${USE_CASES[role.key].indexOf(u) * 100}ms` } as React.CSSProperties}>
@@ -57,7 +57,7 @@ export default function RolePage({ role, mock, creditActions }: { role: Role; mo
       <Section id="features">
         <SectionHeading eyebrow="Features" color={role.color}
           title={<>Everything {inSentence(role.plural)} need, in one place.</>}
-          sub="Available in your DrayGo dashboard from day one." />
+          sub="Available in your Draygo dashboard from day one." />
         <FeatureGrid features={role.features.map((f) => ({ ...f, href: hrefForTitle(f.title) }))} color={role.color} />
       </Section>
 

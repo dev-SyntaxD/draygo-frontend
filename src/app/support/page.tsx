@@ -118,7 +118,7 @@ function SupportForm() {
         </div>
         <div>
           <label htmlFor="s-email" className={label}>Email *</label>
-          <input id="s-email" type="email" className={input} style={inputStyle} value={form.email} onChange={set("email")} autoComplete="email" placeholder="The email on your DrayGo account" aria-invalid={!!errors.email} />
+          <input id="s-email" type="email" className={input} style={inputStyle} value={form.email} onChange={set("email")} autoComplete="email" placeholder="The email on your Draygo account" aria-invalid={!!errors.email} />
           {err("email")}
         </div>
         <div>
@@ -242,7 +242,7 @@ export default function SupportPage() {
             </ul>
             <div className="mt-8 rounded-2xl p-5" style={{ background: "var(--mk-card)", border: "1px solid var(--mk-line)" }}>
               <div className="text-[12px] font-bold uppercase tracking-[0.12em]" style={{ color: "var(--mk-muted)" }}>Prefer email?</div>
-              <a href={`mailto:${CONTACT_EMAIL}?subject=DrayGo%20support`} className="mt-1 inline-flex items-center gap-2 text-[17px] font-bold text-[#fc0b05] hover:underline"><Icon name="message" size={18} />{CONTACT_EMAIL}</a>
+              <a href={`mailto:${CONTACT_EMAIL}?subject=Draygo%20support`} className="mt-1 inline-flex items-center gap-2 text-[17px] font-bold text-[#fc0b05] hover:underline"><Icon name="message" size={18} />{CONTACT_EMAIL}</a>
             </div>
           </div>
           <div className="mk-reveal rounded-3xl p-6 sm:p-8" style={{ background: "#ffffff", border: "1px solid var(--mk-line-2)", "--d": "120ms" } as React.CSSProperties}>

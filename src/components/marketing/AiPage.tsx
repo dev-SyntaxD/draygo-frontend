@@ -32,7 +32,7 @@ export default function AiPage() {
       </Section>
 
       <Section id="use-cases">
-        <SectionHeading eyebrow="Use cases" color={color} title="Real situations, solved." sub="How shippers, brokers and carriers put DrayGo AI to work." />
+        <SectionHeading eyebrow="Use cases" color={color} title="Real situations, solved." sub="How shippers, brokers and carriers put Draygo AI to work." />
         <div className="grid gap-5 md:grid-cols-3">
           {AI_PAGE.useCases.map((u, i) => (
             <div key={u.situation} className="mk-reveal flex flex-col rounded-2xl p-7 transition hover:-translate-y-0.5" style={{ background: "var(--mk-card)", border: "1px solid var(--mk-line)", "--d": `${i * 100}ms` } as React.CSSProperties}>
@@ -67,9 +67,9 @@ export default function AiPage() {
         <div className="rounded-2xl p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
           style={{ background: `linear-gradient(120deg, ${color}1a, rgba(255,255,255,0.02))`, border: `1px solid ${color}40` }}>
           <div className="max-w-xl">
-            <h2 className="text-[24px] md:text-[30px] font-black tracking-tight">Early access for DrayGo teams.</h2>
+            <h2 className="text-[24px] md:text-[30px] font-black tracking-tight">Early access for Draygo teams.</h2>
             <p className="mt-2 text-[15px] text-white/60 leading-relaxed">
-              Create a free account today. Book a demo to see what&apos;s shipping next and get on the DrayGo AI waitlist.
+              Create a free account today. Book a demo to see what&apos;s shipping next and get on the Draygo AI waitlist.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -89,7 +89,7 @@ export default function AiPage() {
 
       <CtaBand color={color}
         title={<>Ready for AI that knows drayage?</>}
-        sub="Book a demo for early access, or create a free DrayGo account and explore the platform today."
+        sub="Book a demo for early access, or create a free Draygo account and explore the platform today."
         primary={{ label: "Book early access", href: "/demo" }}
         secondary={{ label: "Create free account", href: signup }} />
     </PageShell>

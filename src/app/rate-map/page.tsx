@@ -117,7 +117,7 @@ export default function RateMapPage() {
         image="/media/truck-highway.jpg"
         eyebrow="How pricing works"
         title="Where you deliver shapes the price."
-        sub="DrayGo groups coverage into service regions. Region and county charges for the delivery address are part of every instant quote, alongside route mileage, fuel, the terminal's drayage rate and tolls."
+        sub="Draygo groups coverage into service regions. Region and county charges for the delivery address are part of every instant quote, alongside route mileage, fuel, the terminal's drayage rate and tolls."
         points={[
           { icon: "calculator", title: "Instant quotes", desc: "An itemised price for any move in seconds.", href: "/features/instant-quotes" },
           { icon: "fuel", title: "Fuel by state", desc: "State fuel prices and the fuel surcharge on every leg.", href: "/features/fuel-pricing" },

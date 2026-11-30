@@ -3,3 +3,4 @@ out/
 build/
 dist/
 node_modules/
+src/dashboard/features/terminal/yard/apm-yard-scene.ts

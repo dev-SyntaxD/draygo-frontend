@@ -15,7 +15,7 @@ const FOOTER_LINKS = [
             { label: "For Carriers", href: "/carriers" },
             { label: "For Dray Dispatch", href: "/dispatch" },
             { label: "For Drivers", href: "/drivers" },
-            { label: "DrayGo AI", href: "/ai" },
+            { label: "Draygo AI", href: "/ai" },
             { label: "All Features", href: "/features" },
         ],
     },
@@ -89,7 +89,7 @@ export default function Footer() {
                     <div>
                         <img
                             src={logoSrc}
-                            alt="DrayGo"
+                            alt="Draygo"
                             className="h-14 w-auto"
                         />
                         <p className="mt-3 max-w-sm text-white/60 text-[13px] leading-relaxed">
@@ -139,7 +139,7 @@ export default function Footer() {
                     ))}
                 </div>
                 <div className="border-t border-white/10 pt-6 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/45 num">
-                    <span>© {new Date().getFullYear()} DrayGo LLC · All rights reserved</span>
+                    <span>© {new Date().getFullYear()} Draygo LLC · All rights reserved</span>
                     <div className="flex items-center gap-4">
                         <a
                             href="/privacy"

@@ -63,7 +63,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
                 ))}
               </ul>
               <div className="mt-5 pt-5 border-t border-white/10 text-[13px] text-white/60">
-                <span className="font-semibold text-white/85">Status: </span>{soon ? "Coming soon" : "Available on DrayGo"}
+                <span className="font-semibold text-white/85">Status: </span>{soon ? "Coming soon" : "Available on Draygo"}
               </div>
             </aside>
           </div>
@@ -122,7 +122,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
 
       {/* Connects with */}
       <Section>
-        <SectionHeading eyebrow="Connects with" color={s.color} title={`Works with other DrayGo services`} action={<Btn href="/marketplace" variant="link">All services</Btn>} />
+        <SectionHeading eyebrow="Connects with" color={s.color} title={`Works with other Draygo services`} action={<Btn href="/marketplace" variant="link">All services</Btn>} />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {connects.map((c) => <ServiceCard key={c.slug} s={c} />)}
         </div>
@@ -153,7 +153,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
       </nav>
 
       <CtaBand roles title={soon ? `Want early access to ${s.name}?` : `Start using ${s.name} today.`}
-        sub={soon ? "Book a demo and we'll show you what's coming and when." : "Create a free DrayGo account, or book a demo for a guided tour."} />
+        sub={soon ? "Book a demo and we'll show you what's coming and when." : "Create a free Draygo account, or book a demo for a guided tour."} />
     </PageShell>
   );
 }

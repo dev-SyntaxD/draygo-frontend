@@ -87,7 +87,7 @@ const TYPE_ICON: Record<string, React.ReactNode> = {
   tank:     <TankIcon size={22} />,
 };
 
-// Colours from the DrayGo driver app's Load Board.
+// Colours from the Draygo driver app's Load Board.
 const C = {
   bg:      "#0b0f19",
   card:    "#141a28",
@@ -513,8 +513,8 @@ export default function LoadBoardPage() {
         image="/media/container-truck-yard.jpg"
         color="#27b30a"
         eyebrow="About the load board"
-        title="Live drayage loads, posted on DrayGo."
-        sub="Every load here is a real container job posted by a shipper or broker on DrayGo. Carriers bid with their rate; shippers and brokers compare bids and book."
+        title="Live drayage loads, posted on Draygo."
+        sub="Every load here is a real container job posted by a shipper or broker on Draygo. Carriers bid with their rate; shippers and brokers compare bids and book."
         points={[
           { icon: "board", title: "For carriers", desc: "Filter by distance, container type, weight and size, then bid with your rate.", href: "/features/load-board" },
           { icon: "gavel", title: "For shippers & brokers", desc: "Post a container job and collect bids from verified carriers.", href: "/features/carrier-bids" },

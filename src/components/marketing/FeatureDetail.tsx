@@ -69,7 +69,7 @@ export default function FeatureDetailView({ slug }: { slug: string }) {
                 ))}
               </ul>
               <div className="mt-5 pt-5 border-t border-white/10 text-[13px] text-white/55">
-                <span className="font-semibold text-white/80">Status: </span>{Calculator ? "Free to use, no account needed" : soon ? "Coming soon" : "Live in the DrayGo dashboard"}
+                <span className="font-semibold text-white/80">Status: </span>{Calculator ? "Free to use, no account needed" : soon ? "Coming soon" : "Live in the Draygo dashboard"}
               </div>
             </aside>
           </div>
@@ -104,7 +104,7 @@ export default function FeatureDetailView({ slug }: { slug: string }) {
         <SectionHeading center eyebrow="Before & after" color={color} title={<>What changes with {f.title}</>} />
         <div className="grid md:grid-cols-2 gap-5">
           <div className="rounded-2xl p-7" style={{ background: "var(--mk-card)", border: "1px solid var(--mk-line)" }}>
-            <div className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-white/45">Before: without DrayGo</div>
+            <div className="text-[12px] font-extrabold uppercase tracking-[0.16em] text-white/45">Before: without Draygo</div>
             <ul className="mt-5 space-y-4">
               {f.before.map((b) => (
                 <li key={b} className="flex gap-3 text-[15.5px] text-white/60"><span className="shrink-0 mt-0.5 h-6 w-6 rounded-full flex items-center justify-center bg-white/[0.06] text-white/40"><Icon name="x" size={14} strokeWidth={2.6} /></span>{b}</li>
@@ -112,7 +112,7 @@ export default function FeatureDetailView({ slug }: { slug: string }) {
             </ul>
           </div>
           <div className="rounded-2xl p-7" style={{ background: `linear-gradient(160deg, ${color}1c, rgba(255,255,255,0.02))`, border: `1px solid ${color}55` }}>
-            <div className="text-[12px] font-extrabold uppercase tracking-[0.16em]" style={{ color }}>{soon ? "After: with DrayGo (coming soon)" : "After: with DrayGo"}</div>
+            <div className="text-[12px] font-extrabold uppercase tracking-[0.16em]" style={{ color }}>{soon ? "After: with Draygo (coming soon)" : "After: with Draygo"}</div>
             <ul className="mt-5 space-y-4">
               {f.after.map((a) => (
                 <li key={a} className="flex gap-3 text-[15.5px] text-white/90"><span className="shrink-0 mt-0.5 h-6 w-6 rounded-full flex items-center justify-center" style={{ background: color, color: "#08192b" }}><Icon name="check" size={14} strokeWidth={3} /></span>{a}</li>

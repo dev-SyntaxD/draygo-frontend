@@ -1,7 +1,7 @@
-// The DrayGo Marketplace: connected services that plug into the platform.
+// The Draygo Marketplace: connected services that plug into the platform.
 // Powers /marketplace and /marketplace/[slug].
 //
-// status "available" = usable today through DrayGo (backed by a live API module or the DrayChain
+// status "available" = usable today through Draygo (backed by a live API module or the DrayChain
 // purchase flow). "soon" = planned or carried over from the old platform (portboard-admin) and not
 // yet live in the new one. Flip a status when a service launches.
 
@@ -121,10 +121,10 @@ export const SERVICES: MarketplaceService[] = [
       { title: "Geofence events", desc: "Automatic arrived and departed events at pickup, delivery and empty return." },
       { title: "Detention clock", desc: "Detention time and charges from the arrival event." },
       { title: "Route history", desc: "The full route driven, saved on the job." },
-      { title: "From the driver app", desc: "Drivers share location from the DrayGo app, in small batches while on a job." },
+      { title: "From the driver app", desc: "Drivers share location from the Draygo app, in small batches while on a job." },
     ],
     how: [
-      { title: "Driver starts the job", desc: "The DrayGo app shares location while the job is active." },
+      { title: "Driver starts the job", desc: "The Draygo app shares location while the job is active." },
       { title: "Everyone sees it", desc: "Shippers, brokers and dispatch see position, ETA and stop events." },
       { title: "It's on record", desc: "Route history, timestamps and detention stay on the job." },
     ],
@@ -137,20 +137,20 @@ export const SERVICES: MarketplaceService[] = [
   },
   {
     slug: "draychain", image: "/draychain-hero.jpg", name: "DrayChain", label: "Credits for every service", icon: "wallet", color: "#fc0b05", logo: "/logo-draychain.png", status: "available",
-    summary: "Buy credits once and use them across DrayGo services.",
-    tagline: "One balance for every DrayGo service.",
+    summary: "Buy credits once and use them across Draygo services.",
+    tagline: "One balance for every Draygo service.",
     problem: "Paying separately for every tool, permit and add-on means more invoices, more cards on file and more admin.",
     capabilities: [
       { title: "Simple pricing", desc: "1 credit = $1. Credits are a one-time purchase with no subscription." },
       { title: "Packages or custom", desc: "Choose a package or enter your own amount." },
-      { title: "Use across services", desc: "Credits pay for paid DrayGo actions such as quotes, PDF exports, posting loads, booking drivers, unlocking contacts and container searches." },
+      { title: "Use across services", desc: "Credits pay for paid Draygo actions such as quotes, PDF exports, posting loads, booking drivers, unlocking contacts and container searches." },
       { title: "Organization balance", desc: "Credits are added to your organization's balance once payment is confirmed." },
-      { title: "Works with plans", desc: "A paid DrayGo plan covers paid actions, so you only spend credits when you need to." },
+      { title: "Works with plans", desc: "A paid Draygo plan covers paid actions, so you only spend credits when you need to." },
     ],
     how: [
       { title: "Pick a package", desc: "Choose a credit package or a custom amount on the Pricing page." },
       { title: "Pay securely", desc: "Review the order and pay on DrayChain." },
-      { title: "Spend credits", desc: "Use your balance on DrayGo services as you need them." },
+      { title: "Spend credits", desc: "Use your balance on Draygo services as you need them." },
     ],
     benefits: [
       { title: "Pay as you go", desc: "No subscription required." },
@@ -196,7 +196,7 @@ export const SERVICES: MarketplaceService[] = [
       { title: "Payment history", desc: "Invoices, transactions and payouts in one ledger." },
     ],
     how: [
-      { title: "Haul the load", desc: "The job is booked and delivered on DrayGo." },
+      { title: "Haul the load", desc: "The job is booked and delivered on Draygo." },
       { title: "Invoice is paid", desc: "The shipper pays on the platform." },
       { title: "Money moves", desc: "The carrier is paid out, and drivers can spend with the DrayPay card." },
     ],

@@ -243,7 +243,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             <div className="px-6 pt-6 pb-4 flex flex-col items-center">
               {/* Title */}
-              <div className="text-white font-bold text-[18px] mb-1">Scan to open DrayGo</div>
+              <div className="text-white font-bold text-[18px] mb-1">Scan to open Draygo</div>
               <div className="text-white/40 text-[12px] mb-5">Sign up free to bid on this job</div>
 
               {/* QR scanner frame */}
@@ -463,7 +463,7 @@ export default function JobsMapPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <h1 className="text-white font-bold text-[22px] leading-tight">Jobs on Map</h1>
-              <p className="text-white/40 text-[13px] mt-0.5">Open container jobs on the DrayGo load board{total != null ? ` · ${total} total` : ""}</p>
+              <p className="text-white/40 text-[13px] mt-0.5">Open container jobs on the Draygo load board{total != null ? ` · ${total} total` : ""}</p>
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
@@ -663,12 +663,12 @@ export default function JobsMapPage() {
         image="/media/port-aerial.jpg"
         eyebrow="About the jobs map"
         title="Open container jobs, on the map."
-        sub="See where drayage work is right now. Every pin is an open job posted on DrayGo. Sign up as a carrier to see full details and bid."
+        sub="See where drayage work is right now. Every pin is an open job posted on Draygo. Sign up as a carrier to see full details and bid."
         points={[
           { icon: "pin", title: "See where the work is", desc: "Spot clusters of jobs around the ports and ramps you serve." },
           { icon: "board", title: "Prefer a list?", desc: "The load board shows the same jobs with filters for distance, type, weight and size.", href: "/load-board" },
           { icon: "gavel", title: "Bid in a tap", desc: "Send your rate on any job and track your bids until they're accepted.", href: "/features/carrier-bids" },
-          { icon: "phone", title: "Run it from the app", desc: "Drivers get job details, stop events and POD upload in the DrayGo app.", href: "/features/driver-app" },
+          { icon: "phone", title: "Run it from the app", desc: "Drivers get job details, stop events and POD upload in the Draygo app.", href: "/features/driver-app" },
         ]}
         primary={{ label: "Start hauling, free", href: registerUrl("carrier") }}
         secondary={{ label: "Book a demo", href: "/demo" }}

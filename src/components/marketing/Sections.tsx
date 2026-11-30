@@ -154,8 +154,8 @@ export function BeforeAfter({ pains, color = "#fc0b05" }: { pains: Role["pains"]
   return (
     <div className="mk-reveal rounded-2xl overflow-hidden" style={{ border: "1px solid var(--mk-line)" }}>
       <div className="hidden md:grid grid-cols-2 text-[11px] font-extrabold uppercase tracking-[0.16em]">
-        <div className="px-6 py-4 text-white/45" style={{ background: "var(--mk-card)" }}>Without DrayGo</div>
-        <div className="px-6 py-4" style={{ background: `${color}14`, color }}>With DrayGo</div>
+        <div className="px-6 py-4 text-white/45" style={{ background: "var(--mk-card)" }}>Without Draygo</div>
+        <div className="px-6 py-4" style={{ background: `${color}14`, color }}>With Draygo</div>
       </div>
       {pains.map((p) => (
         <div key={p.before} className="grid md:grid-cols-2 border-t border-white/[0.08] first:border-t-0 md:first:border-t">
@@ -253,7 +253,7 @@ export function CtaBand({ title, sub, color = "#fc0b05", primary, secondary, rol
           style={{ backgroundImage: "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)", backgroundSize: "44px 44px", maskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)", WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)" }} />
         <div className="relative max-w-[860px] mx-auto text-center">
           <div className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80 bg-white/[0.08] border border-white/15">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />Get started with DrayGo
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />Get started with Draygo
           </div>
           <h2 className="mt-6 font-black tracking-[-0.03em] leading-[1.05] text-[32px] sm:text-[42px] md:text-[54px]">{title}</h2>
           {sub && <p className="mt-5 text-[16px] md:text-[18px] text-white/70 max-w-xl mx-auto leading-relaxed">{sub}</p>}

@@ -1,4 +1,4 @@
-// Every DrayGo feature, explained: the problem, life before DrayGo, how it works on DrayGo,
+// Every Draygo feature, explained: the problem, life before Draygo, how it works on Draygo,
 // and the advantages. Powers /features and /features/[slug].
 //
 // "live" features map to working dashboard screens / API modules in draygo-mono-repo.
@@ -80,7 +80,7 @@ export const FEATURES: FeatureDetail[] = [
     after: ["A price in seconds, any time of day", "Every cost on its own line: mileage, fuel, surcharge, terminal rate, tolls, chassis, layover", "The same engine prices every quote, so numbers are consistent"],
     how: [
       { title: "Enter the move", desc: "Pick the terminal, the delivery address, the container, and one-way or round trip. Choose drayage, intermodal or port-to-port." },
-      { title: "DrayGo prices the route", desc: "It measures each leg's real mileage and applies state fuel prices, the fuel surcharge, the terminal's drayage rate for the distance, county and region charges, congestion, tolls, chassis days and layover." },
+      { title: "Draygo prices the route", desc: "It measures each leg's real mileage and applies state fuel prices, the fuel surcharge, the terminal's drayage rate for the distance, county and region charges, congestion, tolls, chassis days and layover." },
       { title: "Use the quote", desc: "Save it, export it as a PDF, or turn it into a job in one click." },
     ],
     benefits: [
@@ -234,7 +234,7 @@ export const FEATURES: FeatureDetail[] = [
     after: ["Search by full container number or its first few characters", "Spaces, dashes and case don't matter", "Jump straight to the job, its status and documents"],
     how: [
       { title: "Enter the number", desc: "Type the container number, or just the start of it." },
-      { title: "See matches", desc: "DrayGo finds your jobs with that container." },
+      { title: "See matches", desc: "Draygo finds your jobs with that container." },
       { title: "Open the job", desc: "See status, tracking and documents." },
     ],
     benefits: [
@@ -254,7 +254,7 @@ export const FEATURES: FeatureDetail[] = [
     before: ["Phone tag to find a truck", "No ETA to give the warehouse or customer", "No record of the route taken"],
     after: ["The truck's live position on a map", "An ETA to the next stop", "The full route history of the move"],
     how: [
-      { title: "Driver shares location", desc: "The DrayGo driver app shares GPS while the driver is on a job." },
+      { title: "Driver shares location", desc: "The Draygo driver app shares GPS while the driver is on a job." },
       { title: "You see it live", desc: "The job page shows the latest position and ETA." },
       { title: "History is kept", desc: "The route is saved so you can replay the move." },
     ],
@@ -408,7 +408,7 @@ export const FEATURES: FeatureDetail[] = [
     before: ["Tolls left out of quotes", "Carriers absorbing unexpected costs", "Manual toll lookups per route"],
     after: ["Tolls calculated for each leg of the route", "Shown as their own line on the quote", "A toll list available in the dashboard"],
     how: [
-      { title: "Route is calculated", desc: "DrayGo maps the route for each leg." },
+      { title: "Route is calculated", desc: "Draygo maps the route for each leg." },
       { title: "Tolls are added", desc: "Tolls on the route are added automatically." },
       { title: "Shown on the quote", desc: "Tolls appear as their own line." },
     ],
@@ -632,7 +632,7 @@ export const FEATURES: FeatureDetail[] = [
     benefits: [
       { title: "Consistent math", desc: "Everyone uses the same formula." },
       { title: "Fewer disputes", desc: "Show exactly how the surcharge was reached." },
-      { title: "Automatic in DrayGo", desc: "On real jobs, the FSC is applied to every quote for you." },
+      { title: "Automatic in Draygo", desc: "On real jobs, the FSC is applied to every quote for you." },
     ],
     related: ["fuel-pricing", "instant-quotes", "accessorial-guide"],
   },
@@ -651,7 +651,7 @@ export const FEATURES: FeatureDetail[] = [
     benefits: [
       { title: "Act early", desc: "Prioritise the containers costing the most." },
       { title: "Budget accurately", desc: "Know the cost of a delay before you agree to it." },
-      { title: "Tracked in DrayGo", desc: "On real jobs, the detention clock starts automatically at arrival." },
+      { title: "Tracked in Draygo", desc: "On real jobs, the detention clock starts automatically at arrival." },
     ],
     related: ["detention-tracking", "demurrage-management", "per-diem-intelligence"],
   },
@@ -665,12 +665,12 @@ export const FEATURES: FeatureDetail[] = [
     how: [
       { title: "Pick the lane", desc: "Choose the origin port and inland destination." },
       { title: "See the estimate", desc: "Road distance and drive time, using a road factor and average speed." },
-      { title: "Get the real price", desc: "Use DrayGo's instant quote for a firm, itemised rate." },
+      { title: "Get the real price", desc: "Use Draygo's instant quote for a firm, itemised rate." },
     ],
     benefits: [
       { title: "Quick planning", desc: "Answer lane questions in seconds." },
       { title: "Sanity checks", desc: "Spot a quote that looks off." },
-      { title: "Real routes in DrayGo", desc: "Quotes on DrayGo use actual route mileage for every leg." },
+      { title: "Real routes in Draygo", desc: "Quotes on Draygo use actual route mileage for every leg." },
     ],
     related: ["instant-quotes", "live-tracking", "port-directory"],
   },
@@ -684,12 +684,12 @@ export const FEATURES: FeatureDetail[] = [
     how: [
       { title: "Search", desc: "Type a port name or state." },
       { title: "Filter", desc: "Narrow by coast and port type." },
-      { title: "Plan the move", desc: "Use the port as the origin for a quote in DrayGo." },
+      { title: "Plan the move", desc: "Use the port as the origin for a quote in Draygo." },
     ],
     benefits: [
       { title: "One reference", desc: "No more hopping between websites." },
       { title: "Shared language", desc: "Everyone uses the same port names." },
-      { title: "Terminal data in DrayGo", desc: "Terminals on DrayGo carry their drayage rates and congestion data." },
+      { title: "Terminal data in Draygo", desc: "Terminals on Draygo carry their drayage rates and congestion data." },
     ],
     related: ["terminal-directory", "distance-transit-calculator", "instant-quotes"],
   },
@@ -703,12 +703,12 @@ export const FEATURES: FeatureDetail[] = [
     how: [
       { title: "Pick a container", desc: "Choose the box type you're considering." },
       { title: "Check the specs", desc: "Interior dimensions, cubic capacity and max payload." },
-      { title: "Book with confidence", desc: "Post the job on DrayGo with the right container." },
+      { title: "Book with confidence", desc: "Post the job on Draygo with the right container." },
     ],
     benefits: [
       { title: "Right box first time", desc: "Avoid rebooking." },
       { title: "Stay legal", desc: "Check payload before the truck is loaded." },
-      { title: "Fits every job", desc: "DrayGo jobs and quotes use the same container types." },
+      { title: "Fits every job", desc: "Draygo jobs and quotes use the same container types." },
     ],
     related: ["container-jobs", "instant-quotes", "unit-converter"],
   },
@@ -727,7 +727,7 @@ export const FEATURES: FeatureDetail[] = [
     benefits: [
       { title: "No surprises", desc: "Know which fees to expect." },
       { title: "Fair pricing", desc: "Spot charges outside the normal range." },
-      { title: "Itemised in DrayGo", desc: "DrayGo quotes show every cost on its own line." },
+      { title: "Itemised in Draygo", desc: "Draygo quotes show every cost on its own line." },
     ],
     related: ["instant-quotes", "fuel-surcharge-calculator", "detention-tracking"],
   },
@@ -837,7 +837,7 @@ export const FEATURES: FeatureDetail[] = [
     after: ["Recommendations for where to return empties", "Fewer empty miles", "Less waiting at the gate"],
     how: [
       { title: "Container is empty", desc: "The job reaches the empty-return stage." },
-      { title: "AI suggests", desc: "DrayGo recommends return options based on location and conditions." },
+      { title: "AI suggests", desc: "Draygo recommends return options based on location and conditions." },
       { title: "Choose and go", desc: "Pick the best option for the driver." },
     ],
     benefits: [
@@ -856,7 +856,7 @@ export const FEATURES: FeatureDetail[] = [
     after: ["Per-diem exposure across your containers", "Early warning on containers at risk", "Data to act before charges grow"],
     how: [
       { title: "Containers tracked", desc: "Each container's out-time is followed." },
-      { title: "Exposure calculated", desc: "DrayGo estimates per-diem building up." },
+      { title: "Exposure calculated", desc: "Draygo estimates per-diem building up." },
       { title: "Act early", desc: "Prioritise returns that save the most." },
     ],
     benefits: [
@@ -875,7 +875,7 @@ export const FEATURES: FeatureDetail[] = [
     after: ["Free time and last free day tracked per container", "Alerts before demurrage starts", "Demurrage costs visible across containers"],
     how: [
       { title: "Container arrives", desc: "Free time starts at the terminal." },
-      { title: "DrayGo tracks it", desc: "Remaining free time is tracked for each container." },
+      { title: "Draygo tracks it", desc: "Remaining free time is tracked for each container." },
       { title: "Move in time", desc: "Get alerted and book pickup before charges start." },
     ],
     benefits: [
@@ -891,7 +891,7 @@ export const FEATURES: FeatureDetail[] = [
     tagline: "Appointments managed alongside the job.",
     problem: "Terminal appointments are booked on separate portals, and a missed or mismatched appointment wastes a whole trip.",
     before: ["Logging into multiple terminal portals", "Appointments not linked to jobs", "Wasted trips from missed slots"],
-    after: ["Appointments managed in DrayGo", "Linked to the job and the driver", "Fewer missed slots"],
+    after: ["Appointments managed in Draygo", "Linked to the job and the driver", "Fewer missed slots"],
     how: [
       { title: "Plan the job", desc: "See the job's terminal and timing." },
       { title: "Book a slot", desc: "Manage the appointment alongside the job." },
@@ -910,7 +910,7 @@ export const FEATURES: FeatureDetail[] = [
     tagline: "Confirm interchange eligibility before you book.",
     problem: "A carrier without the right UIIA interchange agreement can be refused equipment at the terminal, which wastes a trip and delays the container.",
     before: ["Checking UIIA status manually", "Trucks refused equipment at the gate", "Delays discovered on the day"],
-    after: ["UIIA status checked in DrayGo", "Visible when vetting carriers", "Fewer surprises at the terminal"],
+    after: ["UIIA status checked in Draygo", "Visible when vetting carriers", "Fewer surprises at the terminal"],
     how: [
       { title: "Carrier onboarded", desc: "Carrier details are on file." },
       { title: "UIIA checked", desc: "Interchange status is validated." },
@@ -948,7 +948,7 @@ export const FEATURES: FeatureDetail[] = [
     tagline: "HOS logging that understands port work.",
     problem: "Generic ELDs aren't built around drayage realities like terminal waits and short, frequent moves, and they sit apart from job data.",
     before: ["A separate ELD app from job tools", "Terminal waits that complicate logs", "Duplicate data entry"],
-    after: ["Hours-of-service logging in the DrayGo ecosystem", "Logs alongside job and stop data", "Built for short, frequent port moves"],
+    after: ["Hours-of-service logging in the Draygo ecosystem", "Logs alongside job and stop data", "Built for short, frequent port moves"],
     how: [
       { title: "Driver logs in", desc: "HOS status is recorded through the day." },
       { title: "Jobs connect", desc: "Logs sit alongside job and stop events." },

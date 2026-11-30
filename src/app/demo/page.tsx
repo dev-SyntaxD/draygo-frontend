@@ -91,7 +91,7 @@ export default function DemoPage() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `DrayGo demo request: ${form.company} (${audience.label})`,
+          subject: `Draygo demo request: ${form.company} (${audience.label})`,
           from_name: form.name,
           email: form.email,
           "Requested time": when,
@@ -114,7 +114,7 @@ export default function DemoPage() {
     }
   }
 
-  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`DrayGo demo request: ${form.company}`)}&body=${encodeURIComponent(
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Draygo demo request: ${form.company}`)}&body=${encodeURIComponent(
     `Requested time: ${when}\nRole: ${audience.label}\nName: ${form.name}\nEmail: ${form.email}\nPhone: +${form.countryCode} ${form.phone}\nCompany: ${form.company}\nWebsite: ${form.website}\nVolume: ${form.volume}\nGuests: ${guestList.join(", ")}\n\n${form.message}`,
   )}`;
 
@@ -131,7 +131,7 @@ export default function DemoPage() {
           {/* Left: what you get */}
           <div className="lg:sticky lg:top-32">
             <Eyebrow>Book a demo</Eyebrow>
-            <h1 className="font-black tracking-[-0.03em] leading-[1.04] text-[38px] sm:text-[46px] md:text-[52px]">See DrayGo on <span className="text-[#fc0b05]">your lanes</span> in 30 minutes.</h1>
+            <h1 className="font-black tracking-[-0.03em] leading-[1.04] text-[38px] sm:text-[46px] md:text-[52px]">See Draygo on <span className="text-[#fc0b05]">your lanes</span> in 30 minutes.</h1>
             <p className="mt-5 text-[16.5px] md:text-[18px] text-white/70 leading-relaxed">A live walkthrough with a drayage specialist, built around your role and your operation. No slides, no pressure.</p>
             <div className="mt-8 rounded-2xl p-6" style={{ background: "var(--mk-card)", border: `1px solid ${audience.color}55` }}>
               <div className="text-[12px] font-bold uppercase tracking-[0.14em]" style={{ color: audience.color }}>What we&apos;ll cover · {audience.label}</div>

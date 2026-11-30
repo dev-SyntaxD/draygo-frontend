@@ -1,6 +1,6 @@
 // Marketing copy for the whole site, in one place.
 //
-// Every "live" feature below maps to a working screen in the DrayGo dashboard or a shipped API
+// Every "live" feature below maps to a working screen in the Draygo dashboard or a shipped API
 // module (draygo-mono-repo: apps/dashboard/src/config/role-nav.ts, apps/api/src/modules).
 // Anything still behind a feature flag or waiting on a provider (payments, chat, payouts) is
 // marked status: "soon" so the site never promises what the product can't do yet.
@@ -84,7 +84,7 @@ export const ROLES: Record<RoleKey, Role> = {
       { title: "Track to delivery", desc: "Follow the truck live, get geofence events at each stop and collect the POD on the job." },
     ],
     faqs: [
-      { q: "What goes into a DrayGo quote?", a: "Route mileage for each leg, fuel cost from the pickup and drop-off states' fuel prices and miles per gallon, the fuel surcharge, the terminal's drayage rate for the distance band, county and region charges for the delivery zip code, terminal congestion, tolls, chassis days and layover where they apply. You see each line." },
+      { q: "What goes into a Draygo quote?", a: "Route mileage for each leg, fuel cost from the pickup and drop-off states' fuel prices and miles per gallon, the fuel surcharge, the terminal's drayage rate for the distance band, county and region charges for the delivery zip code, terminal congestion, tolls, chassis days and layover where they apply. You see each line." },
       { q: "Can I quote intermodal and port-to-port moves?", a: "Yes. The calculator supports drayage, intermodal and port-to-port jobs, one-way or round trip." },
       { q: "How do I track my container?", a: "Once a driver is on the job, the job page shows the truck's live position, ETA, route history, geofence arrival and departure events, and the detention clock." },
       { q: "Can I find a job by its container number?", a: "Yes. Container search finds any of your jobs by its container number, even from the first few characters." },
@@ -180,8 +180,8 @@ export const ROLES: Record<RoleKey, Role> = {
     ],
     faqs: [
       { q: "What do I need to sign up as a carrier?", a: "A mobile number for verification, your company details and location, and your MC/DOT number." },
-      { q: "Can my drivers use the platform?", a: "Yes. Add drivers to your fleet in the dashboard; they run their jobs and share their location from the DrayGo driver app." },
-      { q: "Does DrayGo handle IFTA and 1099s?", a: "DrayGo keeps your compliance records: each truck's IFTA sticker number, state, expiry and photo, and each driver's 1099 forms by year. Filing is still done the usual way." },
+      { q: "Can my drivers use the platform?", a: "Yes. Add drivers to your fleet in the dashboard; they run their jobs and share their location from the Draygo driver app." },
+      { q: "Does Draygo handle IFTA and 1099s?", a: "Draygo keeps your compliance records: each truck's IFTA sticker number, state, expiry and photo, and each driver's 1099 forms by year. Filing is still done the usual way." },
     ],
     cta: "Start hauling",
   },
@@ -220,7 +220,7 @@ export const ROLES: Record<RoleKey, Role> = {
       { icon: "sparkle", title: "Empty Return AI", desc: "Suggests where to return empties to cut miles and dwell time.", status: "soon" },
     ],
     steps: [
-      { title: "Get added to your fleet", desc: "Your carrier adds you as a dispatcher from their DrayGo dashboard." },
+      { title: "Get added to your fleet", desc: "Your carrier adds you as a dispatcher from their Draygo dashboard." },
       { title: "Pick up the work", desc: "See your port jobs, the load board and Driver Express containers." },
       { title: "Assign your drivers", desc: "Put a driver from your team on each container; they get it in the app." },
       { title: "Watch it run", desc: "Follow each truck live, with stop events, detention and the POD on the job." },
@@ -228,8 +228,8 @@ export const ROLES: Record<RoleKey, Role> = {
     faqs: [
       { q: "How do I get a dispatcher account?", a: "Dispatchers work inside a carrier's account. Your carrier adds you as a dispatcher from the dashboard. If you run your own fleet, sign up as a carrier and add your dispatchers there." },
       { q: "What can a dispatcher see?", a: "Your carrier's port jobs, its drivers team, the load board and Driver Express jobs, plus live tracking and documents on each job. Billing and company settings stay with the carrier account." },
-      { q: "Do I need to call drivers for updates?", a: "No. Drivers share their location from the DrayGo app while on a job, and arrivals and departures at each stop are logged automatically." },
-      { q: "What does it cost?", a: "Dispatchers are covered by their carrier's DrayGo plan. See the carrier plans on the Pricing page." },
+      { q: "Do I need to call drivers for updates?", a: "No. Drivers share their location from the Draygo app while on a job, and arrivals and departures at each stop are logged automatically." },
+      { q: "What does it cost?", a: "Dispatchers are covered by their carrier's Draygo plan. See the carrier plans on the Pricing page." },
     ],
     cta: "Start dispatching",
   },
@@ -244,7 +244,7 @@ export const ROLES: Record<RoleKey, Role> = {
     eyebrow: "For drivers & owner-operators",
     headline: "Every job in your pocket.",
     highlight: "No more calls to dispatch.",
-    sub: "Get job details, share your location, log arrivals automatically and snap PODs from the DrayGo driver app, whether you drive for a fleet or run your own truck.",
+    sub: "Get job details, share your location, log arrivals automatically and snap PODs from the Draygo driver app, whether you drive for a fleet or run your own truck.",
     pains: [
       { before: "Paper job sheets and missed details", after: "Pickup, delivery and container details on your phone" },
       { before: "Calling in every stop to dispatch", after: "Arrivals and departures logged automatically by geofence" },
@@ -262,7 +262,7 @@ export const ROLES: Record<RoleKey, Role> = {
       { icon: "message", title: "Chat with dispatch", desc: "Message dispatch or the shipper about a job, with photos.", status: "soon" },
     ],
     steps: [
-      { title: "Get the app", desc: "Download the DrayGo app and create your driver account." },
+      { title: "Get the app", desc: "Download the Draygo app and create your driver account." },
       { title: "Join your fleet", desc: "Your carrier adds you, or you sign up as an owner-operator." },
       { title: "Run the job", desc: "Follow the job details; stops are logged as you arrive and leave." },
       { title: "Close it out", desc: "Upload the POD photo and the job is complete." },
@@ -301,16 +301,16 @@ export const TRUST_POINTS: Feature[] = [
 ];
 
 export const GENERAL_FAQS: Faq[] = [
-  { q: "Who is DrayGo for?", a: "Shippers and BCOs who need containers moved, freight brokers who arrange drayage for customers, carriers and fleets who haul containers, and the drivers who run the jobs." },
-  { q: "How much does DrayGo cost?", a: "You can sign up for free. Paid actions such as posting a load, booking a driver or exporting a PDF quote cost 3 credits each, and 1 credit costs $1. Subscription plans cover those actions instead; you'll find them in your dashboard under My Account → Subscription." },
-  { q: "What are credits and where do I buy them?", a: "Credits are DrayGo's pay-as-you-go balance. You buy them through DrayChain on the Pricing page at $1 per credit, as a one-time purchase with no subscription." },
+  { q: "Who is Draygo for?", a: "Shippers and BCOs who need containers moved, freight brokers who arrange drayage for customers, carriers and fleets who haul containers, and the drivers who run the jobs." },
+  { q: "How much does Draygo cost?", a: "You can sign up for free. Paid actions such as posting a load, booking a driver or exporting a PDF quote cost 3 credits each, and 1 credit costs $1. Subscription plans cover those actions instead; you'll find them in your dashboard under My Account → Subscription." },
+  { q: "What are credits and where do I buy them?", a: "Credits are Draygo's pay-as-you-go balance. You buy them through DrayChain on the Pricing page at $1 per credit, as a one-time purchase with no subscription." },
   { q: "What kinds of moves can I quote and post?", a: "Port and rail drayage, intermodal and port-to-port moves, one-way or round trip, for dry and reefer containers." },
-  { q: "How does tracking work?", a: "Drivers share their location from the DrayGo app while on a job. You see the live position, ETA, route history, automatic arrival and departure events at each stop, and the detention clock." },
-  { q: "Is there a mobile app?", a: "Yes. DrayGo has apps for shippers and drivers, alongside the web dashboard." },
+  { q: "How does tracking work?", a: "Drivers share their location from the Draygo app while on a job. You see the live position, ETA, route history, automatic arrival and departure events at each stop, and the detention clock." },
+  { q: "Is there a mobile app?", a: "Yes. Draygo has apps for shippers and drivers, alongside the web dashboard." },
   { q: "How do you vet carriers?", a: "Carriers and brokers sign up with their MC/DOT number, which is verified against FMCSA data. Companies can also complete KYB business verification." },
-  { q: "Can I pay or get paid through DrayGo?", a: "Card payments, invoicing and carrier payouts are built and in final testing, and will switch on soon. Until then, the rate a carrier charges for a load is settled directly between shipper and carrier." },
-  { q: "Can I see DrayGo before I sign up?", a: "Yes. Book a free 30-minute demo and a drayage specialist will walk you through the platform for your role, or create a free account and explore on your own." },
-  { q: "Where does DrayGo operate?", a: "DrayGo prices and books drayage, intermodal and port-to-port moves around major U.S. container ports and rail ramps. If you have a specific lane in mind, ask us in a demo." },
+  { q: "Can I pay or get paid through Draygo?", a: "Card payments, invoicing and carrier payouts are built and in final testing, and will switch on soon. Until then, the rate a carrier charges for a load is settled directly between shipper and carrier." },
+  { q: "Can I see Draygo before I sign up?", a: "Yes. Book a free 30-minute demo and a drayage specialist will walk you through the platform for your role, or create a free account and explore on your own." },
+  { q: "Where does Draygo operate?", a: "Draygo prices and books drayage, intermodal and port-to-port moves around major U.S. container ports and rail ramps. If you have a specific lane in mind, ask us in a demo." },
   { q: "Are there free calculators I can use without an account?", a: "Yes. On the Features page you'll find free calculators for fuel surcharge, demurrage and detention, distance and transit time, plus a port directory, container specs, an accessorial guide, a CO₂ estimator and a unit converter. No account needed." },
   { q: "How do I delete my account?", a: "From My Account in the dashboard. Deletion has a grace period, and you can cancel it from the sign-in page if you change your mind." },
 ];
@@ -318,7 +318,7 @@ export const GENERAL_FAQS: Faq[] = [
 /** "Shippers & BCOs" → "shippers & BCOs": lowercase for mid-sentence use, keeping acronyms. */
 export const inSentence = (s: string) => s.split(" ").map((w) => (/[A-Z]{2,}/.test(w) ? w : w.toLowerCase())).join(" ");
 
-/** Everyday situations per role, and how DrayGo handles them. `features` are /features slugs. */
+/** Everyday situations per role, and how Draygo handles them. `features` are /features slugs. */
 export type UseCase = { situation: string; story: string; outcome: string; features: string[] };
 export const USE_CASES: Record<RoleKey, UseCase[]> = {
   shipper: [
@@ -353,13 +353,13 @@ export const ROLE_PHOTOS: Record<RoleKey, { image: string; alt: string; caption:
   shipper: {
     image: "/media/truck-container-sunset.jpg", alt: "A truck hauling a blue container through a port at sunset", caption: "Terminal to warehouse, tracked",
     eyebrow: "From terminal to door", title: "Every container, accounted for.",
-    text: "From the moment a box clears the terminal gate to the moment the POD lands on the job, DrayGo keeps the price, the carrier, the location and the paperwork in one place, for every container you move.",
+    text: "From the moment a box clears the terminal gate to the moment the POD lands on the job, Draygo keeps the price, the carrier, the location and the paperwork in one place, for every container you move.",
     points: ["One job per container, with its own status and timeline", "Arrival and departure logged automatically at every stop", "PODs and photos on the job the moment it's delivered"],
   },
   broker: {
     image: "/media/dashboard-laptop.jpg", alt: "A laptop showing a logistics dashboard", caption: "Quotes, loads and tracking in one view",
     eyebrow: "Your desk, simplified", title: "Run your drayage desk from one screen.",
-    text: "Stop juggling rate sheets, carrier spreadsheets and tracking calls. Quote the customer, post the load, vet the carrier and share live tracking without leaving DrayGo.",
+    text: "Stop juggling rate sheets, carrier spreadsheets and tracking calls. Quote the customer, post the load, vet the carrier and share live tracking without leaving Draygo.",
     points: ["Quotes, loads and bids side by side", "Carrier authority checked against FMCSA before you book", "Live tracking and documents your customers can rely on"],
   },
   carrier: {
@@ -371,13 +371,13 @@ export const ROLE_PHOTOS: Record<RoleKey, { image: string; alt: string; caption:
   dispatch: {
     image: "/media/dashboard-laptop.jpg", alt: "A laptop showing a logistics dashboard", caption: "The whole board, live",
     eyebrow: "Run the board", title: "Know where every truck is, without picking up the phone.",
-    text: "DrayGo puts your port jobs, your drivers and their live positions on one screen. Assign the container, watch the stops log themselves, and find the POD on the job when it's done.",
+    text: "Draygo puts your port jobs, your drivers and their live positions on one screen. Assign the container, watch the stops log themselves, and find the POD on the job when it's done.",
     points: ["Port jobs and your drivers team in one view", "Live GPS, ETA and automatic stop events", "Load board and Driver Express jobs a click away"],
   },
   driver: {
     image: "/media/truck-dusk.jpg", alt: "A truck on the road at dusk seen from a side mirror", caption: "Less phone time, more drive time",
     eyebrow: "Built for the cab", title: "You drive. The app does the check-ins.",
-    text: "The DrayGo app knows when you arrive and leave each stop, keeps every job detail on your phone, and gets your POD to the office before you pull away from the dock.",
+    text: "The Draygo app knows when you arrive and leave each stop, keeps every job detail on your phone, and gets your POD to the office before you pull away from the dock.",
     points: ["Stops logged automatically by geofence", "Pickup, delivery and container details always on hand", "POD and photos uploaded straight to the job"],
   },
 };

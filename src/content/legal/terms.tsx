@@ -14,8 +14,8 @@ export const TERMS: LegalDoc = {
   effective: EFFECTIVE,
   intro: (
     <p>
-      These terms govern your use of DrayGo: the draygo.net website, the DrayGo dashboard at draygo.io, the DrayGo
-      mobile apps and the related services. Please read them carefully. They explain what DrayGo does, what it
+      These terms govern your use of Draygo: the draygo.net website, the Draygo dashboard at draygo.io, the Draygo
+      mobile apps and the related services. Please read them carefully. They explain what Draygo does, what it
       doesn&apos;t do, and what we expect from everyone who uses it.
     </p>
   ),
@@ -28,10 +28,10 @@ export const TERMS: LegalDoc = {
       body: (
         <>
           <p>
-            These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you and <strong>DrayGo LLC</strong>{" "}
-            (&ldquo;DrayGo,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;). By creating an account,
+            These Terms of Service (&ldquo;Terms&rdquo;) are an agreement between you and <strong>Draygo LLC</strong>{" "}
+            (&ldquo;Draygo,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo; or &ldquo;our&rdquo;). By creating an account,
             browsing the site, requesting a quote, posting or bidding on a load, buying credits or otherwise using the
-            DrayGo website, dashboard, mobile apps or APIs (together, the &ldquo;Platform&rdquo;), you agree to these
+            Draygo website, dashboard, mobile apps or APIs (together, the &ldquo;Platform&rdquo;), you agree to these
             Terms and to our <Link href="/privacy">Privacy Policy</Link>.
           </p>
           <p>If you do not agree, do not use the Platform.</p>
@@ -40,18 +40,18 @@ export const TERMS: LegalDoc = {
     },
     {
       id: "platform",
-      title: "What DrayGo Is",
+      title: "What Draygo Is",
       body: (
         <>
           <p>
-            DrayGo is a technology platform for drayage, intermodal and port-to-port container moves in North America.
+            Draygo is a technology platform for drayage, intermodal and port-to-port container moves in North America.
             It lets shippers, brokers, carriers, dispatchers and drivers price moves, post and find loads, bid on and
             book jobs, track containers and keep job documents in one place.
           </p>
           <Note important>
-            <strong>DrayGo is not a motor carrier, freight broker or freight forwarder.</strong> We do not transport
+            <strong>Draygo is not a motor carrier, freight broker or freight forwarder.</strong> We do not transport
             freight, take possession of cargo, or arrange transportation on anyone&apos;s behalf. When a shipper or broker
-            books a carrier through DrayGo, the agreement for that move is between them. DrayGo is not a party to it and
+            books a carrier through Draygo, the agreement for that move is between them. Draygo is not a party to it and
             is not responsible for how the move is performed.
           </Note>
         </>
@@ -67,7 +67,7 @@ export const TERMS: LegalDoc = {
             "Be at least 18 years old and able to enter into a binding contract.",
             "Use the Platform for business purposes, not personal or household ones.",
             "Have authority to bind the company you register for, if you sign up on its behalf. These Terms then apply to that company too.",
-            "Not be barred from using the Platform under U.S. law or a previous suspension by DrayGo.",
+            "Not be barred from using the Platform under U.S. law or a previous suspension by Draygo.",
           ]} />
         </>
       ),
@@ -97,7 +97,7 @@ export const TERMS: LegalDoc = {
       body: (
         <>
           <p>
-            Carriers and brokers provide their MC and DOT numbers at sign-up. DrayGo can check them against public FMCSA
+            Carriers and brokers provide their MC and DOT numbers at sign-up. Draygo can check them against public FMCSA
             data, and companies can complete business (KYB) verification.
           </p>
           <p>
@@ -115,7 +115,7 @@ export const TERMS: LegalDoc = {
       body: (
         <>
           <p>
-            DrayGo&apos;s instant quotes are estimates. They are calculated from route mileage, state fuel prices, fuel
+            Draygo&apos;s instant quotes are estimates. They are calculated from route mileage, state fuel prices, fuel
             surcharge, terminal drayage rates, tolls, chassis days, layover and other inputs available when you run the
             quote. A quote is not an offer to haul and does not bind any carrier.
           </p>
@@ -139,8 +139,8 @@ export const TERMS: LegalDoc = {
           <p>When a carrier bids, the carrier offers to move the container on the stated terms. When you accept a bid, you and the carrier agree to those terms. Both of you must then:</p>
           <List items={[
             "Perform the move as agreed, or cancel promptly and in good faith.",
-            "Settle rates, accessorials and payment directly with each other, unless a DrayGo payment feature is used for that move.",
-            "Handle cargo claims, damage and delays between yourselves. DrayGo's claims tool helps you record and follow a claim but does not decide or pay it.",
+            "Settle rates, accessorials and payment directly with each other, unless a Draygo payment feature is used for that move.",
+            "Handle cargo claims, damage and delays between yourselves. Draygo's claims tool helps you record and follow a claim but does not decide or pay it.",
           ]} />
           <p>Loads on the public load board show limited details. Contact details, references and full delivery addresses are shown only to the parties to a booking.</p>
         </>
@@ -183,7 +183,7 @@ export const TERMS: LegalDoc = {
       body: (
         <>
           <p>
-            Drivers share their location from the DrayGo app while they are on a job. DrayGo uses it to show the truck on
+            Drivers share their location from the Draygo app while they are on a job. Draygo uses it to show the truck on
             the map, estimate arrival times, log arrivals and departures at stops and run the detention clock. Carriers
             are responsible for telling their drivers about location sharing and getting any consent the law requires.
           </p>
@@ -202,7 +202,7 @@ export const TERMS: LegalDoc = {
         <>
           <p>
             You keep ownership of the information and documents you add to the Platform, such as job details, PODs, gate
-            tickets, photos and records (&ldquo;Your Content&rdquo;). You give DrayGo a non-exclusive license to host,
+            tickets, photos and records (&ldquo;Your Content&rdquo;). You give Draygo a non-exclusive license to host,
             process, display and share Your Content as needed to run the Platform for you and the other parties to your
             jobs, and to keep the records the law requires.
           </p>
@@ -219,7 +219,7 @@ export const TERMS: LegalDoc = {
           <List items={[
             "Post fake or misleading loads, bids, documents, MC/DOT numbers or company details.",
             "Use another person's account or identity, or share sign-in codes.",
-            "Use contact details you unlocked on DrayGo for spam or for anything other than the move they relate to.",
+            "Use contact details you unlocked on Draygo for spam or for anything other than the move they relate to.",
             "Scrape, copy or resell Platform data, or access the Platform with bots or automated tools except through APIs we provide for that purpose.",
             "Try to get around credits or payment, for example by bad-faith chargebacks.",
             "Interfere with the Platform's security, upload malware, or probe or overload our systems.",
@@ -256,8 +256,8 @@ export const TERMS: LegalDoc = {
       title: "Intellectual Property",
       body: (
         <p>
-          The Platform, including its software, design, text, graphics, logos, and the DrayGo, DrayRate, DrayRoute,
-          DrayToll, DrayGPS and DrayChain names, belongs to DrayGo or its licensors. We give you a limited, revocable,
+          The Platform, including its software, design, text, graphics, logos, and the Draygo, DrayRate, DrayRoute,
+          DrayToll, DrayGPS and DrayChain names, belongs to Draygo or its licensors. We give you a limited, revocable,
           non-transferable right to use the Platform under these Terms. You may not copy, modify, reverse engineer or
           build a competing product from the Platform. If you send us feedback, we may use it without any obligation to you.
         </p>
@@ -270,7 +270,7 @@ export const TERMS: LegalDoc = {
         <Note>
           <p className="legal-caps">
             The Platform is provided &ldquo;as is&rdquo; and &ldquo;as available.&rdquo; To the fullest extent the law
-            allows, DrayGo disclaims all warranties, express or implied, including merchantability, fitness for a
+            allows, Draygo disclaims all warranties, express or implied, including merchantability, fitness for a
             particular purpose, title and non-infringement. We do not promise that the Platform will be uninterrupted or
             error-free, that quotes, tracking or verification results will be accurate or complete, or that any user will
             perform as agreed.
@@ -285,16 +285,16 @@ export const TERMS: LegalDoc = {
         <>
           <Note>
             <p className="legal-caps">
-              To the fullest extent the law allows, DrayGo will not be liable for any indirect, incidental, special,
+              To the fullest extent the law allows, Draygo will not be liable for any indirect, incidental, special,
               consequential or punitive damages, or for lost profits, revenue, data or business, arising from or related
-              to the Platform. DrayGo is not liable for loss of or damage to cargo, for delays, demurrage, detention or
+              to the Platform. Draygo is not liable for loss of or damage to cargo, for delays, demurrage, detention or
               per diem, or for the acts or omissions of shippers, brokers, carriers, drivers, terminals or other third
               parties.
             </p>
           </Note>
           <p>
             Our total liability for all claims relating to the Platform is limited to the greater of the amount you paid
-            DrayGo in the 12 months before the claim arose and $100. Some jurisdictions do not allow these limits, so
+            Draygo in the 12 months before the claim arose and $100. Some jurisdictions do not allow these limits, so
             they apply to you only as far as the law permits.
           </p>
         </>
@@ -305,7 +305,7 @@ export const TERMS: LegalDoc = {
       title: "Indemnification",
       body: (
         <p>
-          You will defend, indemnify and hold harmless DrayGo and its officers, employees and contractors from any claims,
+          You will defend, indemnify and hold harmless Draygo and its officers, employees and contractors from any claims,
           losses, damages, fines and costs (including reasonable legal fees) arising from your use of the Platform, Your
           Content, the moves you post, accept or perform, or your breach of these Terms or the law.
         </p>
@@ -336,7 +336,7 @@ export const TERMS: LegalDoc = {
       body: (
         <>
           <p>
-            These Terms are governed by the laws of the United States and of the state in which DrayGo LLC is organized,
+            These Terms are governed by the laws of the United States and of the state in which Draygo LLC is organized,
             without regard to conflict-of-law rules. Courts located in that state have exclusive jurisdiction over any
             dispute arising from these Terms or the Platform, and you consent to their jurisdiction.
           </p>
@@ -361,7 +361,7 @@ export const TERMS: LegalDoc = {
       title: "General",
       body: (
         <List items={[
-          "These Terms and the Privacy Policy are the whole agreement between you and DrayGo about the Platform.",
+          "These Terms and the Privacy Policy are the whole agreement between you and Draygo about the Platform.",
           "If any part of these Terms is found unenforceable, the rest stays in effect.",
           "If we do not enforce a right, we have not waived it.",
           "You may not transfer your account or these Terms without our written consent. We may transfer them as part of a merger, acquisition or sale of assets.",
@@ -376,7 +376,7 @@ export const TERMS: LegalDoc = {
         <>
           <p>Questions about these Terms:</p>
           <Note>
-            <p><strong>DrayGo LLC</strong></p>
+            <p><strong>Draygo LLC</strong></p>
             <p>Legal: <a href="mailto:legal@draygo.net">legal@draygo.net</a></p>
             <p>Support: <a href="mailto:support@draygo.net">support@draygo.net</a> · <Link href="/support">Support form</Link></p>
             <p>Website: <a href="https://draygo.net">draygo.net</a></p>

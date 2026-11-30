@@ -29,10 +29,10 @@ export default function AboutPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="About DrayGo"
+        eyebrow="About Draygo"
         title="We're rebuilding drayage"
         highlight="around one shared record."
-        sub="Drayage is the first and last mile of every container, and it still runs on phone calls, emails and paper. DrayGo puts shippers, brokers, carriers and drivers on one platform, so every move is priced, tracked and documented in the open."
+        sub="Drayage is the first and last mile of every container, and it still runs on phone calls, emails and paper. Draygo puts shippers, brokers, carriers and drivers on one platform, so every move is priced, tracked and documented in the open."
         media="/about-hero.jpg"
         primary={{ label: "See the platform", href: "/features" }}
         secondary={{ label: "Contact us", href: "/contact" }}
@@ -56,7 +56,7 @@ export default function AboutPage() {
           <img src={asset("/media/port-aerial.jpg")} alt="Aerial view of a container port" className="mk-reveal rounded-2xl w-full h-[420px] object-cover" loading="lazy" />
           <div>
             <SectionHeading eyebrow="Our mission" title="Make every container move predictable." />
-            <p className="-mt-6 text-[16.5px] text-white/65 leading-relaxed">We want a shipper to know the price before they book, a broker to cover a load without picking up the phone, a carrier to fill their trucks and keep their paperwork in order, and a driver to finish the job without calling dispatch. That&apos;s what DrayGo does today, and it&apos;s the bar for everything we ship next.</p>
+            <p className="-mt-6 text-[16.5px] text-white/65 leading-relaxed">We want a shipper to know the price before they book, a broker to cover a load without picking up the phone, a carrier to fill their trucks and keep their paperwork in order, and a driver to finish the job without calling dispatch. That&apos;s what Draygo does today, and it&apos;s the bar for everything we ship next.</p>
             <div className="mt-8 grid grid-cols-2 gap-3">
               {ALL_ROLES.map((r) => (
                 <a key={r.key} href={r.href} className="rounded-xl px-4 py-3 text-[14px] font-semibold flex items-center justify-between transition hover:bg-white/[0.06]" style={{ border: `1px solid ${r.color}55` }}>

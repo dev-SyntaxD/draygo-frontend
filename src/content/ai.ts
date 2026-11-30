@@ -1,9 +1,9 @@
-// Marketing copy for the DrayGo AI Solutions page (/ai).
-// Pink accent matches the DrayGo "go" brand mark; keep in sync with marketplace DrayAI.
+// Marketing copy for the Draygo AI Solutions page (/ai).
+// Pink accent matches the Draygo "go" brand mark; keep in sync with marketplace DrayAI.
 
 import type { Faq, Feature, Step } from "@/content/platform";
 
-/** Logo pink from the DrayGo wordmark (go + stopwatch). */
+/** Logo pink from the Draygo wordmark (go + stopwatch). */
 export const AI_COLOR = "#e84898";
 /** Pink “go” wordmark used on the AI Solutions page (nav + footer). */
 export const AI_LOGO = "/logo-ai-pink.png";
@@ -12,7 +12,7 @@ export const AI_PAGE = {
   href: "/ai",
   color: AI_COLOR,
   logo: AI_LOGO,
-  eyebrow: "DrayGo AI",
+  eyebrow: "Draygo AI",
   headline: "AI that runs the",
   highlight: "busywork for you.",
   sub: "Match loads, plan empty returns, flag detention risk and answer status questions — so your team spends time on moves that need a human.",
@@ -52,31 +52,31 @@ export const AI_PAGE = {
     },
   ],
   steps: [
-    { title: "Connect your jobs", desc: "DrayGo AI learns from the jobs, routes and tracking already on the platform." },
+    { title: "Connect your jobs", desc: "Draygo AI learns from the jobs, routes and tracking already on the platform." },
     { title: "Get suggestions where you work", desc: "Matching, return options and alerts show up on the load, job or dashboard — not in a separate tool." },
     { title: "You decide", desc: "Accept, adjust or ignore every recommendation. AI assists; it doesn't take over." },
     { title: "Improve over time", desc: "As your lanes and fleet patterns build up, recommendations get sharper." },
   ] satisfies Step[],
   faqs: [
     {
-      q: "Is DrayGo AI available today?",
+      q: "Is Draygo AI available today?",
       a: "Core AI assistance is rolling out in stages. Smart matching and alerts are coming first; Empty Return AI and per-diem intelligence are marked coming soon. Book a demo for early access.",
     },
     {
       q: "Will AI assign loads without my approval?",
-      a: "No. DrayGo AI suggests carriers, drivers and return locations. Your team accepts or changes every suggestion before anything is assigned.",
+      a: "No. Draygo AI suggests carriers, drivers and return locations. Your team accepts or changes every suggestion before anything is assigned.",
     },
     {
-      q: "Who is DrayGo AI for?",
-      a: "Shippers, brokers and carriers who already run jobs on DrayGo. Dispatchers and coordinators see the biggest time savings on matching, returns and status questions.",
+      q: "Who is Draygo AI for?",
+      a: "Shippers, brokers and carriers who already run jobs on Draygo. Dispatchers and coordinators see the biggest time savings on matching, returns and status questions.",
     },
     {
       q: "How does it use my data?",
-      a: "Recommendations are built from your organisation's jobs, routes and tracking on DrayGo. We don't sell your operational data. See Trust & Security for how we protect it.",
+      a: "Recommendations are built from your organisation's jobs, routes and tracking on Draygo. We don't sell your operational data. See Trust & Security for how we protect it.",
     },
     {
       q: "Do I need a separate subscription?",
-      a: "DrayGo AI plugs into the same DrayGo account and Marketplace. Pricing details will be shared as each capability launches — start free and join the early-access waitlist via a demo.",
+      a: "Draygo AI plugs into the same Draygo account and Marketplace. Pricing details will be shared as each capability launches — start free and join the early-access waitlist via a demo.",
     },
   ] satisfies Faq[],
 };

@@ -71,7 +71,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12.5px] text-white/50">
             <Link href="/" className="inline-flex items-center gap-1.5 hover:text-white"><span className="rotate-180 inline-flex"><Icon name="arrow" size={13} strokeWidth={2.4} /></span>Back to home</Link>
             <span aria-hidden="true">·</span>
-            <span>DrayGo</span><span aria-hidden="true">/</span><span className="text-white/80">{doc.crumb}</span>
+            <span>Draygo</span><span aria-hidden="true">/</span><span className="text-white/80">{doc.crumb}</span>
           </nav>
           <h1 className="mt-6 font-black tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[46px] md:text-[56px]">{doc.title}</h1>
           <div className="mt-4 max-w-[720px] text-[15.5px] md:text-[16.5px] text-white/65 leading-relaxed">{doc.intro}</div>
@@ -151,7 +151,7 @@ export default function LegalPage({ doc }: { doc: LegalDoc }) {
             </div>
 
             <div className="mt-10 pt-6 border-t border-[#0b1220]/10 flex flex-wrap gap-4 items-center justify-between text-[13px]">
-              <span className="text-[#0b1220]/45">© {new Date().getFullYear()} DrayGo LLC. All rights reserved.</span>
+              <span className="text-[#0b1220]/45">© {new Date().getFullYear()} Draygo LLC. All rights reserved.</span>
               <Link href={doc.other.href} className="font-semibold" style={{ color: RED }}>{doc.other.label} →</Link>
             </div>
           </article>

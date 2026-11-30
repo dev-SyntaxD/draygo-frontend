@@ -54,7 +54,7 @@ export default function ContactPage() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `DrayGo Contact: ${form.firstName} ${form.lastName}`,
+          subject: `Draygo Contact: ${form.firstName} ${form.lastName}`,
           from_name: `${form.firstName} ${form.lastName}`,
           email: form.email,
           company: form.company || "—",
@@ -70,7 +70,7 @@ export default function ContactPage() {
       throw new Error(data.message);
     } catch {
       // Fallback: open mailto so message is never lost
-      const subject = encodeURIComponent(`DrayGo Contact: ${form.firstName} ${form.lastName}`);
+      const subject = encodeURIComponent(`Draygo Contact: ${form.firstName} ${form.lastName}`);
       const body = encodeURIComponent(
         `Name: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\nCompany: ${form.company || "—"}\nRole: ${form.role || "—"}\n\n${form.message}`
       );
@@ -149,7 +149,7 @@ export default function ContactPage() {
               <h1 className="display text-white leading-[1.06] mb-5"
                 style={{ fontSize: "clamp(34px, 4.5vw, 58px)" }}>
                 Get in Touch<br />
-                <span style={{ color: "rgba(11,18,32,0.6)" }}>with DrayGo</span>
+                <span style={{ color: "rgba(11,18,32,0.6)" }}>with Draygo</span>
               </h1>
 
               <p className="text-white/50 mb-10 leading-relaxed" style={{ fontSize: 16, maxWidth: 390 }}>
@@ -351,7 +351,7 @@ export default function ContactPage() {
         <ImageSplit image="/media/truck-container-sunset.jpg" alt="A truck hauling a container through a port at sunset" caption="Your lanes, in a live demo"
           eyebrow="Prefer to see it live?" flip
           title="Book a 30-minute demo with a drayage specialist."
-          text="We'll walk through DrayGo using your ports and lanes: instant quotes, posting and booking, live tracking and the tools for your role. Bring your team, it's free and there's no obligation."
+          text="We'll walk through Draygo using your ports and lanes: instant quotes, posting and booking, live tracking and the tools for your role. Bring your team, it's free and there's no obligation."
           points={["Built around your role and your lanes", "Instant quotes, load board and live tracking", "Pricing, credits and plans explained"]}
           cta={{ label: "Book a demo", href: "/demo" }} />
       </Section>

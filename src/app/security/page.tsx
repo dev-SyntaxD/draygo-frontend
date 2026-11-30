@@ -27,7 +27,7 @@ export default function SecurityPage() {
         <ImageSplit image="/media/port-gate.jpg" alt="Inside a container terminal gate" caption="Checked before the gate"
           eyebrow="Before the first move" color="#27b30a"
           title="Know who's hauling your container before it leaves the terminal."
-          text="Fraud and double-brokering cost the industry real money. DrayGo ties every account to a verified phone, checks carrier and broker authority against FMCSA data, and supports business verification, so trust is built in from the first load."
+          text="Fraud and double-brokering cost the industry real money. Draygo ties every account to a verified phone, checks carrier and broker authority against FMCSA data, and supports business verification, so trust is built in from the first load."
           points={["Phone-verified accounts only", "MC/DOT authority checked against FMCSA", "KYB business verification for companies"]}
           cta={{ label: "Create a verified account", href: getRegisterUrl() }} />
       </Section>

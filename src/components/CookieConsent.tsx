@@ -6,7 +6,7 @@ import { OPEN_CONSENT_EVENT, readConsent, saveConsent } from "@/lib/consent";
 const CATEGORIES = [
   { key: "necessary", label: "Strictly necessary", desc: "Sign-in, security and remembering this choice. Always on." },
   { key: "analytics", label: "Analytics", desc: "Anonymous traffic stats that help us improve the site." },
-  { key: "marketing", label: "Marketing", desc: "Measure campaigns and show relevant DrayGo ads elsewhere." },
+  { key: "marketing", label: "Marketing", desc: "Measure campaigns and show relevant Draygo ads elsewhere." },
 ] as const;
 
 export default function CookieConsent() {
@@ -50,7 +50,7 @@ export default function CookieConsent() {
         We use cookies
       </div>
       <p className="mt-1.5 text-[13px] leading-relaxed text-white/70">
-        We use essential cookies to run DrayGo. With your OK, we&apos;d also use analytics and marketing cookies.
+        We use essential cookies to run Draygo. With your OK, we&apos;d also use analytics and marketing cookies.
         See our{" "}
         <Link href="/privacy#cookies" className="underline underline-offset-2 text-white hover:text-white/80">
           Privacy Policy

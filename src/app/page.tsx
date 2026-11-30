@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import LoadBoard from "@/components/LoadBoard";
+import QuickActions from "@/components/QuickActions";
 import Chat from "@/components/Chat";
 import RevealInit from "@/components/RevealInit";
 import Icon, { type IconName } from "@/components/marketing/Icon";
-import { LoadBoardMock, QuoteMock, TrackingMock } from "@/components/marketing/Mockups";
+import { LoadBoardMock, QuoteLinesCard, TrackingMock } from "@/components/marketing/Mockups";
 import { AppBadges, BG, Btn, CtaBand, Eyebrow, FaqList, FeatureGrid, PageShell, RoleCards, Section, SectionHeading, SoonBadge, Steps } from "@/components/marketing/Sections";
 import { CREDIT_PRICE_USD, GENERAL_FAQS, ROLES, TRUST_POINTS } from "@/content/platform";
 import { asset, getRegisterUrl } from "@/lib/site";
@@ -13,7 +13,7 @@ import { SERVICES, serviceHref } from "@/content/marketplace";
 
 const HOME_FEATURES = ["instant-quotes", "container-jobs", "carrier-bids", "live-tracking", "geofence-events", "detention-tracking", "mc-dot-verification", "analytics"];
 
-// Move types DrayGo prices and books (API job types: drayage, intermodal, port-to-port; dry and reefer boxes).
+// Move types Draygo prices and books (API job types: drayage, intermodal, port-to-port; dry and reefer boxes).
 const MOVES: { icon: IconName; title: string; desc: string; href: string; image: string }[] = [
   { icon: "container", title: "Import delivery", desc: "Terminal to your warehouse or DC, one-way or round trip with the empty returned.", href: "/features/instant-quotes", image: "/media/truck-container-sunset.jpg" },
   { icon: "upload", title: "Export moves", desc: "Empty out, loaded back to the terminal, booked and tracked like any other job.", href: "/features/container-jobs", image: "/media/container-truck-yard.jpg" },
@@ -49,11 +49,11 @@ const LIFECYCLE = [
 ];
 
 function Spotlight({ eyebrow, color, title, body, points, cta, mock, flip = false, bg }: {
-  eyebrow: string; color: string; title: React.ReactNode; body: string; points: string[]; cta: { label: string; href: string }; mock: React.ReactNode; flip?: boolean; bg: string;
+  eyebrow: string; color: string; title: React.ReactNode; body: string; points: string[]; cta: { label: string; href: string }; mock?: React.ReactNode; flip?: boolean; bg: string;
 }) {
   return (
     <Section bg={bg}>
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div className={`grid gap-12 lg:gap-16 items-center ${mock ? "lg:grid-cols-2" : ""}`}>
         <div className={`mk-reveal ${flip ? "lg:order-2" : ""}`}>
           <Eyebrow color={color}>{eyebrow}</Eyebrow>
           <h2 className="font-black tracking-[-0.025em] leading-[1.06] text-[30px] sm:text-[38px] md:text-[48px]">{title}</h2>
@@ -65,7 +65,7 @@ function Spotlight({ eyebrow, color, title, body, points, cta, mock, flip = fals
           </ul>
           <div className="mt-8"><Btn href={cta.href} color={color}>{cta.label}</Btn></div>
         </div>
-        <div className={`mk-reveal flex justify-center lg:justify-end ${flip ? "lg:order-1 lg:justify-start" : ""}`} style={{ "--d": "140ms" } as React.CSSProperties}><div className="mk-float w-full flex justify-center lg:justify-end">{mock}</div></div>
+        {mock && <div className={`mk-reveal flex justify-center lg:justify-end ${flip ? "lg:order-1 lg:justify-start" : ""}`} style={{ "--d": "140ms" } as React.CSSProperties}><div className="mk-float w-full flex justify-center lg:justify-end">{mock}</div></div>}
       </div>
     </Section>
   );
@@ -76,13 +76,13 @@ export default function Home() {
     <PageShell>
       <RevealInit />
 
-      {/* HERO: live load board + value proposition */}
+      {/* HERO: quick actions (quote, track container / vessel / terminal) + value proposition */}
       <section className="relative overflow-hidden px-4 sm:px-6">
         <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline aria-hidden="true"><source src={asset("/hero-cargo.mp4")} type="video/mp4" /></video>
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(1,7,26,0.84) 0%,rgba(1,7,26,0.6) 42%,rgba(1,7,26,0.9) 100%)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(820px 520px at 86% 82%,rgba(252,11,5,0.18),transparent 60%)" }} />
         <div className="relative z-10 max-w-[1400px] mx-auto py-16 md:py-24 grid lg:grid-cols-[440px_1fr] gap-10 lg:gap-14 items-center">
-          <LoadBoard />
+          <QuickActions />
           <div className="order-first lg:order-none mk-hero-in">
             <Eyebrow>The drayage platform for North America</Eyebrow>
             <h1 className="font-black tracking-[-0.03em] leading-[1.03] text-[40px] sm:text-[52px] md:text-[64px]">
@@ -115,7 +115,7 @@ export default function Home() {
         <SectionHeading center eyebrow="Who it's for" title={<>One platform for <span className="text-[#fc0b05]">every side</span> of the move.</>}
           sub="Shippers, brokers and carriers work from the same jobs, rates and documents, so containers move faster and nobody has to chase anybody." />
         <RoleCards />
-        <p className="mt-8 text-center text-[14.5px] text-white/55">Driving for a fleet? <Link href="/drivers" className="font-semibold text-white underline underline-offset-4">See the DrayGo driver app</Link>.</p>
+        <p className="mt-8 text-center text-[14.5px] text-white/55">Driving for a fleet? <Link href="/drivers" className="font-semibold text-white underline underline-offset-4">See the Draygo driver app</Link>.</p>
       </Section>
 
       <Section>
@@ -145,14 +145,14 @@ export default function Home() {
 
       <Spotlight bg={BG.deep} eyebrow="Instant quotes" color={ROLES.shipper.color}
         title={<>Know the price <span className="text-[#fc0b05]">before you book.</span></>}
-        body="DrayGo prices the actual route: mileage on every leg, fuel at state prices, the fuel surcharge, the terminal's drayage rate, tolls, chassis days and layover. Every line is on the quote."
+        body="Draygo prices the actual route: mileage on every leg, fuel at state prices, the fuel surcharge, the terminal's drayage rate, tolls, chassis days and layover. Every line is on the quote."
         points={["Drayage, intermodal and port-to-port", "One-way or round trip", "Export an itemised PDF for your customer", "Turn a quote into a job in one click"]}
         cta={{ label: "Start quoting free", href: getRegisterUrl("shipper") }}
-        mock={<QuoteMock />} />
+        mock={<QuoteLinesCard />} />
 
       <Spotlight bg={BG.navy} flip eyebrow="Live tracking" color={ROLES.broker.color}
         title={<>Stop calling to ask <span style={{ color: ROLES.broker.color }}>where the box is.</span></>}
-        body="Drivers share their location from the DrayGo app. You see the truck on the map, the ETA, and arrival and departure at every stop, logged automatically."
+        body="Drivers share their location from the Draygo app. You see the truck on the map, the ETA, and arrival and departure at every stop, logged automatically."
         points={["Live position, ETA and route history", "Geofence events at pickup, delivery and empty return", "Detention clock from the moment the truck arrives", "PODs, photos and a full job timeline"]}
         cta={{ label: "See broker features", href: "/broker" }}
         mock={<TrackingMock />} />
@@ -172,7 +172,7 @@ export default function Home() {
           <div className="mk-reveal max-w-[640px]">
             <Eyebrow>Built at the port</Eyebrow>
             <h2 className="font-black tracking-[-0.03em] leading-[1.04] text-[34px] sm:text-[44px] md:text-[56px]">The first and last mile of every container, <span className="text-[#fc0b05]">finally connected.</span></h2>
-            <p className="mt-5 text-[17px] text-white/75 leading-relaxed">Ships, rail and warehouses all depend on a truck making it from the terminal on time. DrayGo gives everyone in that move the same price, the same live location and the same paperwork.</p>
+            <p className="mt-5 text-[17px] text-white/75 leading-relaxed">Ships, rail and warehouses all depend on a truck making it from the terminal on time. Draygo gives everyone in that move the same price, the same live location and the same paperwork.</p>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-3 max-w-[900px]">
             {[["calculator", "Priced upfront", "Itemised quotes before you book"], ["map", "Tracked live", "GPS and automatic stop events"], ["folder", "Documented", "PODs and timelines on every job"]].map(([icon, t, d], i) => (
@@ -187,12 +187,12 @@ export default function Home() {
       </section>
 
       <Section bg={BG.navy}>
-        <SectionHeading center eyebrow="Why DrayGo" title="The old way vs. DrayGo." sub="Drayage still runs on phone calls, email and paper. Here's what changes when it runs on one platform." />
+        <SectionHeading center eyebrow="Why Draygo" title="The old way vs. Draygo." sub="Drayage still runs on phone calls, email and paper. Here's what changes when it runs on one platform." />
         <div className="rounded-2xl overflow-hidden" style={{ border: "1px solid var(--mk-line)", background: "var(--mk-card)" }}>
           <div className="hidden md:grid grid-cols-[1fr_1.2fr_1.2fr] text-[11px] font-extrabold uppercase tracking-[0.14em]">
             <div className="px-6 py-4 text-white/45"> </div>
             <div className="px-6 py-4 text-white/45">Phone, email & spreadsheets</div>
-            <div className="px-6 py-4 text-[#fc0b05]" style={{ background: "rgba(252,11,5,0.06)" }}>DrayGo</div>
+            <div className="px-6 py-4 text-[#fc0b05]" style={{ background: "rgba(252,11,5,0.06)" }}>Draygo</div>
           </div>
           {COMPARE.map(([k, old, now]) => (
             <div key={k} className="grid md:grid-cols-[1fr_1.2fr_1.2fr] border-t border-white/[0.08]">

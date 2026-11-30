@@ -1,0 +1,196 @@
+/*
+ * The Draygo dashboard's theme variables, scoped to the quote calculator on the website
+ * (copied from apps/dashboard/src/app/globals.css). `.dash-theme` = light, `.dash-theme.dark` = dark;
+ * the website uses dark, like the dashboard's dark mode.
+ */
+.dash-theme {
+  color-scheme: light;
+  --color-background: #f5f8fa;
+  --color-surface: #ffffff;
+  --color-border: #f1f1f4;
+  --color-text: #07153B;
+  --color-muted: #99a1b7;
+  --color-primary: #07153B;
+  --content-bg: #f7f9fc;
+  --muted: #f0f2f6;
+  --input-bg: #ffffff;
+  --input-border: #d1d5db;
+  --input-text: #07153B;
+  --input-placeholder: #9ca3af;
+  --select-bg: #ffffff;
+  --select-border: #d1d5db;
+  --button-bg: #08192b;
+  --button-text: #ffffff;
+  --button-hover: #fc0b05;
+  --button-hover-text: #ffffff;
+  --link: #07153B;
+  --link-hover: #051028;
+  --success: #17c653;
+  --success-subtle: #e8fff3;
+  --danger: #fc0b05;
+  --danger-subtle: #fff5f8;
+  --warning: #fbbf24;
+  --info: #07153B;
+  --role-accent: #07153B;
+  --primary-dark: #051028;
+  --accent-brand: #fc0b05;
+  --navy-brand: #001233;
+  --hover: #fc0b05;
+  --hover-light: rgba(252, 11, 5, 0.1);
+  --background: var(--content-bg);
+  --foreground: var(--color-text);
+  --muted-foreground: var(--color-muted);
+  --surface: var(--color-surface);
+  --border: var(--color-border);
+  --primary: var(--color-primary);
+  --primary-foreground: #ffffff;
+  --primary-light: #3d5a7d;
+  --ring: var(--color-primary);
+  --gradient-primary: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  --chart-border: #e5e7eb;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+  --control-height-sm: 36px;
+  --control-height-md: 44px;
+  --control-height-lg: 48px;
+  --transition-fast: 150ms;
+  --skeleton-start: #e5e7eb;
+  --skeleton-mid: #d1d5db;
+  --skeleton-end: #e5e7eb;
+}
+
+.dash-theme.dark {
+  color-scheme: dark;
+  --color-background: #0f172a;
+  --color-surface: #1a202c;
+  --color-border: #2d3748;
+  --color-text: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-primary: #fc0b05;
+  --content-bg: #0f172a;
+  --muted: #2d3748;
+  --input-bg: #2d3748;
+  --input-border: #4a5568;
+  --input-text: #f1f5f9;
+  --input-placeholder: #9ca3af;
+  --select-bg: #2d3748;
+  --select-border: #4a5568;
+  --button-bg: #2d3748;
+  --button-text: #f1f5f9;
+  --button-hover: #fc0b05;
+  --button-hover-text: #ffffff;
+  --link: #fc0b05;
+  --link-hover: #ff3d1f;
+  --success: #4ade80;
+  --success-subtle: #1d4620;
+  --danger: #f87171;
+  --danger-subtle: #7f1d1d;
+  --warning: #fbbf24;
+  --info: #fc0b05;
+  --role-accent: #fc0b05;
+  --primary-dark: #0f172a;
+  --accent-brand: #fc0b05;
+  --navy-brand: #1a202c;
+  --hover: #fc0b05;
+  --hover-light: rgba(252, 11, 5, 0.2);
+  --background: var(--content-bg);
+  --foreground: var(--color-text);
+  --muted-foreground: var(--color-muted);
+  --surface: var(--color-surface);
+  --border: var(--color-border);
+  --primary: var(--color-primary);
+  --primary-foreground: #ffffff;
+  --primary-light: #ff3d1f;
+  --ring: var(--color-primary);
+  --gradient-primary: linear-gradient(180deg, #0f172a 0%, #1a202c 100%);
+  --chart-border: #2d3748;
+  --skeleton-start: #374151;
+  --skeleton-mid: #4b5563;
+  --skeleton-end: #374151;
+}
+
+/* Base (from the dashboard's base.css) */
+.dash-theme {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--foreground);
+  background-color: var(--background);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--muted-foreground) transparent;
+  scrollbar-width: thin;
+}
+.dash-theme *,
+.dash-theme *::before,
+.dash-theme *::after {
+  border-color: var(--border);
+}
+.dash-theme :focus-visible {
+  outline: none;
+}
+.dash-theme ::-webkit-scrollbar { width: 8px; height: 8px; }
+.dash-theme ::-webkit-scrollbar-track { background: transparent; }
+.dash-theme ::-webkit-scrollbar-thumb { background: var(--muted-foreground); border-radius: var(--radius-full); }
+
+/*
+ * The website sets `box-shadow: none !important` on everything (flat design). The dashboard's
+ * calculator uses Tailwind shadows, so give them back inside the calculator only.
+ */
+.dash-theme,
+.dash-theme *,
+.dash-theme *::before,
+.dash-theme *::after {
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000),
+    var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow, 0 0 #0000) !important;
+}
+
+/* Toasts render in a portal outside the calculator, so their colours live on :root (dark). */
+:root {
+  --toast-success-bg: #1d4620;
+  --toast-success-text: #4ade80;
+  --toast-error-bg: #7f1d1d;
+  --toast-error-text: #f87171;
+  --toast-warning-bg: #78350f;
+  --toast-warning-text: #fbbf24;
+  --toast-info-bg: #0c2d48;
+  --toast-info-text: #93c5fd;
+}
+
+/*
+ * Page layout on the website. In the dashboard the calculator fills the area under the app header
+ * (a fixed height with its own scrolling). On the website there is a site header and footer, so
+ * phones and tablets get the two blocks stacked at natural height, and desktops a tall panel.
+ */
+@media (max-width: 1023px) {
+  .dash-theme .quote-calc-root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+@media (min-width: 1024px) {
+  .dash-theme .quote-calc-root {
+    height: max(680px, calc(100vh - 160px)) !important;
+  }
+}
+
+/* Vessel tracking: two columns from lg up; stacked (list, then a 400px map) below. */
+@media (min-width: 1024px) {
+  .dash-theme .vessel-root {
+    height: max(680px, calc(100vh - 160px)) !important;
+  }
+}
+
+/* Terminal tracking, container tracking and the terminal list: info on the left, map on the right
+   (full height on desktop, stacked below lg). */
+@media (min-width: 1024px) {
+  .dash-theme .terminal-root,
+  .dash-theme .container-root,
+  .dash-theme .terminals-root {
+    height: max(680px, calc(100vh - 160px)) !important;
+  }
+}

@@ -1,4 +1,4 @@
-// Public DrayGo load board: GET /jobs without a token returns the board view
+// Public Draygo load board: GET /jobs without a token returns the board view
 // (open approved loads, redacted: no contacts, references or drop-off street address).
 export const DRAYGO_API_URL = (process.env.NEXT_PUBLIC_DRAYGO_API_URL || "https://api.draygo.io/api/v1").replace(/\/+$/, "");
 
