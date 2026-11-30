@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { ArrowLeft, Loader2, Mail, Navigation, Phone, RefreshCw, User } from 'lucide-react';
 import { T } from '@/dashboard/i18n';
+import { useAuth } from '@/components/auth';
 import { Button } from '@/dashboard/components/ui/button';
 import { QuoteCalculatorRouteMap } from '@/dashboard/features/quote-calculator/components/quote-calculator-route-map';
 import { useCalculateRouteQuery } from '@/dashboard/features/quote-calculator/api/routes.queries';
@@ -36,6 +37,8 @@ const STATUS_TEXT: Record<string, string> = {
   AWAITING_SIGNAL: 'Waiting for the driver’s first location',
   EN_ROUTE: 'En route',
   ROUTE_COMPLETED: 'Route completed',
+  // Website: the job is on the road, but its live tracking is only shared with the job's parties.
+  LIVE_FOR_PARTIES: 'On the road (live tracking for the job’s parties)',
 };
 
 function trackingStatusText(status: string): string {
@@ -307,7 +310,16 @@ function Detail({ label, value }: { label: string; value?: React.ReactNode }) {
   );
 }
 
-function Person({ role, party }: { role: string; party?: JobParty | null }) {
+function Person({
+  role,
+  party,
+  hidden = false,
+}: {
+  role: string;
+  party?: JobParty | null;
+  /** Someone is on the job, but the API shares who only with the job's parties. */
+  hidden?: boolean;
+}) {
   if (!party) {
     return (
       <div className="flex items-center gap-3">
@@ -317,7 +329,7 @@ function Person({ role, party }: { role: string; party?: JobParty | null }) {
         <div>
           <p className="text-[11px] font-medium text-[var(--muted-foreground)]">{role}</p>
           <p className="text-sm text-[var(--muted-foreground)]">
-            <T>{'Not assigned'}</T>
+            <T>{hidden ? 'Shown to the job’s parties' : 'Not assigned'}</T>
           </p>
         </div>
       </div>
@@ -364,11 +376,20 @@ function Person({ role, party }: { role: string; party?: JobParty | null }) {
   );
 }
 
-function driverPositionMissing(data: DriverPosition | undefined): string {
+function driverPositionMissing(
+  data: DriverPosition | undefined,
+  progress: number,
+  canTrack: boolean,
+): string {
   if (data && data.driverId) {
     return 'Driver position not found (device offline or no location yet).';
   }
-  return 'No driver assigned yet.';
+  if (progress === 0) return 'No driver assigned yet.';
+  if (progress >= 6) return 'Job completed. The driver is no longer tracked.';
+  // A driver is on the job, but the API shares the live GPS only with the job's parties.
+  return canTrack
+    ? 'Driver position not found (device offline or no location yet).'
+    : 'Live driver position is shown to the job’s shipper, carrier and driver.';
 }
 
 function DriverPositionPanel({ data }: { data: DriverPosition }) {
@@ -442,6 +463,25 @@ function stopsFromJob(j: JobDetail | null): TrackingStopView[] {
   return stops;
 }
 
+/** How far a job status is along the trip (same ladder as the timeline). */
+const PROGRESS: Record<string, number> = {
+  pending: 0, available: 0, assigned: 1, reassigned: 1, schedule: 1, started: 2,
+  interminal: 3, intransit: 4, warehouse: 5, fumigation: 5, outterminal: 5,
+  return_terminal: 5, complete: 6, completed: 6, client_paying: 6, client_paid: 6,
+};
+const progressOf = (status?: string | null) =>
+  PROGRESS[(status ?? '').toLowerCase().replace(/\s+/g, '_')] ?? 0;
+
+/** Stop states from the job status when the tracking API gives none (stops are pickup, delivery). */
+function stopsAtProgress(stops: TrackingStopView[], progress: number): TrackingStopView[] {
+  return stops.map((stop, i) => {
+    const isPickup = i === 0;
+    const arrived = isPickup ? progress >= 3 : progress >= 5;
+    const departed = isPickup ? progress >= 4 : progress >= 6;
+    return { ...stop, arrived, departed, inside: arrived && !departed };
+  });
+}
+
 const titleCase = (v?: string | null) =>
   v ? v.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : '';
 
@@ -460,6 +500,7 @@ export function JobTrackingView({
   signedIn: boolean;
   backHref?: string;
 }) {
+  const { openLogin } = useAuth();
   const job = useJobDetailQuery(signedIn ? jobId : null);
   const latest = useTrackingLatestQuery(jobId, signedIn);
   const history = useTrackingHistoryQuery(jobId, signedIn);
@@ -485,17 +526,31 @@ export function JobTrackingView({
     [live],
   );
 
-  // Tracking's own stops/status when visible, else the same view built from the job.
-  const jobStops = useMemo(() => stopsFromJob(j), [j]);
+  // The job's real status drives everything the tracking API does not give this visitor.
+  const jobStatusValue =
+    j?.statusPlace ?? (j && typeof j.status === 'object' && j.status ? j.status.value : null);
+  const progress = progressOf(latest.data?.jobStatus ?? jobStatusValue);
+  // Live tracking is readable when the API returned it (the job's parties, signed in).
+  const canTrack = !!latest.data;
+
+  // Tracking's own stops/status when visible, else the same view built from the job's status.
+  const jobStops = useMemo(() => stopsAtProgress(stopsFromJob(j), progress), [j, progress]);
+  const fallbackNext =
+    progress >= 6 ? null : progress >= 4 ? (jobStops[1] ?? null) : (jobStops[0] ?? null);
   const status: TrackingLatest = latest.data ?? {
     jobId,
-    jobStatus: j?.statusPlace ?? '',
+    jobStatus: jobStatusValue ?? '',
     trackingActive: false,
-    status: 'NOT_TRACKING',
+    status:
+      progress >= 6
+        ? 'ROUTE_COMPLETED'
+        : progress >= 2
+          ? 'LIVE_FOR_PARTIES'
+          : 'NOT_TRACKING',
     stale: false,
     position: null,
     currentStop: null,
-    nextStop: jobStops[0] ?? null,
+    nextStop: fallbackNext,
     eta: null,
     stops: jobStops,
   };
@@ -580,6 +635,17 @@ export function JobTrackingView({
           </div>
         </div>
 
+        {!signedIn && progress >= 1 && progress < 6 ? (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm">
+            <span className="text-[var(--muted-foreground)]">
+              <T>{'Live GPS, ETA and stop events are shared with the job’s shipper, carrier and driver.'}</T>
+            </span>
+            <Button size="sm" onClick={() => openLogin('Sign in with the Draygo account on this job to see its live tracking.')}>
+              <T>{'Sign in'}</T>
+            </Button>
+          </div>
+        ) : null}
+
         <section
           aria-label="Timeline"
           className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
@@ -624,7 +690,7 @@ export function JobTrackingView({
             <DriverPositionPanel data={driver.data} />
           ) : (
             <p className="text-sm text-[var(--muted-foreground)]">
-              {driverPositionMissing(driver.data)}
+              {driverPositionMissing(driver.data, progress, canTrack)}
             </p>
           )}
         </Panel>
@@ -690,8 +756,16 @@ export function JobTrackingView({
 
         <Panel title="People" loading={loadingJob}>
           <div className="space-y-3">
-            <Person role="Driver" party={parties?.assignedDriver} />
-            <Person role="Carrier" party={parties?.assignedCarrier} />
+            <Person
+              role="Driver"
+              party={parties?.assignedDriver}
+              hidden={!parties?.assignedDriver && progress >= 2}
+            />
+            <Person
+              role="Carrier"
+              party={parties?.assignedCarrier}
+              hidden={!parties?.assignedCarrier && progress >= 1}
+            />
           </div>
         </Panel>
       </div>
@@ -702,7 +776,7 @@ export function JobTrackingView({
             role="status"
             className="absolute top-3 left-1/2 z-[1100] -translate-x-1/2 rounded-md bg-amber-100 px-3 py-1.5 text-xs font-medium text-amber-900 shadow"
           >
-            {driverPositionMissing(driver.data)}
+            {driverPositionMissing(driver.data, progress, canTrack)}
           </p>
         ) : null}
         {(signedIn && (latest.isLoading || history.isLoading)) || loadingJob ? (

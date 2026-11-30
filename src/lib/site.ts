@@ -8,9 +8,11 @@ export const DASHBOARD_BASE_URL = (
   "https://draygo.io"
 ).replace(/\/+$/, "");
 
-// Store listings. Badges render as "coming soon" until these are set.
-export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL || "";
-export const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL || "";
+// Store listings (the env vars can override them). Badges render as "coming soon" when empty.
+export const APP_STORE_URL =
+  process.env.NEXT_PUBLIC_APP_STORE_URL || "https://apps.apple.com/us/app/draygo-shipper/id6828002884";
+export const PLAY_STORE_URL =
+  process.env.NEXT_PUBLIC_PLAY_STORE_URL || "https://play.google.com/store/apps/developer?id=Nelson+Buldier";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://draygo.net").replace(/\/+$/, "");
 export const CONTACT_EMAIL = "info@draygo.net";
