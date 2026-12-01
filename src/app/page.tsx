@@ -90,7 +90,7 @@ export default function Home() {
             </h1>
             <ul className="mt-7 space-y-3">
               {[
-                <>All-in drayage rates for <span className="ml-1 rounded-md bg-[#fc0b05]/15 px-2 py-0.5 text-[13px] font-bold text-[#ff5a55]">85+ US &amp; Canadian ports</span></>,
+                <>All-in drayage rates for <span className="ml-1 rounded-md bg-[#fc0b05]/15 px-2 py-0.5 text-[13px] font-bold text-[#ff5a55]">US port terminals</span></>,
                 <>Live load board of verified carriers, and GPS tracking from terminal to door</>,
                 <>Built for shippers, brokers, carriers and drivers who need a clear price, fast</>,
               ].map((item, i) => (

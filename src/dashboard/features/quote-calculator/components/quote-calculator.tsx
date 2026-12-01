@@ -4,6 +4,10 @@ import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { QuoteCalculatorForm } from './quote-calculator-form';
 import { QuoteCalculatorBreakdown } from './quote-calculator-breakdown';
 import { QuoteCalculatorRouteMap } from './quote-calculator-route-map';
+import dynamic from 'next/dynamic';
+
+// Leaflet needs the browser: load the result map client-side only.
+const QuoteResultMap = dynamic(() => import('./quote-result-map'), { ssr: false });
 import {
   useAccessorialChargesQuery,
   useCalculateQuoteQuery,
@@ -759,7 +763,10 @@ export function QuoteCalculator() {
                 // Clear the result (the quote query keys on the trigger) and show the form again.
                 setCalculateTrigger(0);
                 setQuoteNumber('');
-                priceRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' });
+                priceRef.current?.parentElement?.scrollTo({
+                  top: 0,
+                  behavior: 'smooth',
+                });
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             />
@@ -771,76 +778,117 @@ export function QuoteCalculator() {
           className="relative h-[420px] overflow-hidden rounded-xl border border-[var(--border)] lg:h-full lg:min-w-0 lg:flex-1"
           style={{ pointerEvents: isCalculating ? 'none' : 'auto' }}
         >
-          <QuoteCalculatorRouteMap
-            key={`map-${geofenceLocation ? `${geofenceLocation.latitude}-${geofenceLocation.longitude}` : 'empty'}-${deliveryLatitude && deliveryLongitude ? `${deliveryLatitude}-${deliveryLongitude}` : 'empty'}-${previewRouteData?.success ? 'preview-loaded' : 'no-preview'}-${fullRouteData?.success ? 'full-loaded' : 'no-full'}-${calculateTrigger}`}
-            forwardPoints={
-              (calculateTrigger === 0 &&
-              previewRouteData?.success &&
-              previewRouteData?.data
-                ? (previewRouteData.data.forward?.points ??
-                  previewRouteData.data.route?.points ??
-                  [])
-                : (responseData?.forward?.points ??
-                  responseData?.route?.points ??
-                  [])) as Array<{ latitude: number; longitude: number }>
-            }
-            returnPoints={
-              (calculateTrigger === 0 &&
-              previewRouteData?.success &&
-              tripType === 'round'
-                ? (previewRouteData.data?.return?.points ??
-                  previewRouteData.data?.route?.points ??
-                  [])
-                : (responseData?.return?.points ?? [])) as Array<{
-                latitude: number;
-                longitude: number;
-              }>
-            }
-            terminalLocation={
-              responseData?.debug?.terminalLatitude &&
-              responseData?.debug?.terminalLongitude
-                ? {
-                    latitude: responseData.debug.terminalLatitude,
-                    longitude: responseData.debug.terminalLongitude,
-                  }
-                : geofenceLocation
-                  ? geofenceLocation
+          {pricingData ? (
+            // The priced quote: the DrayageRate-style result map (dark basemap, A/B pins, tolls).
+            <QuoteResultMap
+              key={`result-${calculateTrigger}`}
+              from={
+                responseData?.debug?.terminalLatitude &&
+                responseData?.debug?.terminalLongitude
+                  ? {
+                      lat: responseData.debug.terminalLatitude,
+                      lng: responseData.debug.terminalLongitude,
+                    }
+                  : geofenceLocation
+                    ? {
+                        lat: geofenceLocation.latitude,
+                        lng: geofenceLocation.longitude,
+                      }
+                    : { lat: deliveryLatitude ?? 0, lng: deliveryLongitude ?? 0 }
+              }
+              to={{ lat: deliveryLatitude ?? 0, lng: deliveryLongitude ?? 0 }}
+              route={(
+                responseData?.forward?.points ??
+                responseData?.route?.points ??
+                []
+              ).map((pt) => [pt.latitude, pt.longitude] as [number, number])}
+              tollStops={[
+                ...(responseData?.forwardTollData?.tollRates ?? []),
+                ...(responseData?.returnTollData?.tollRates ?? []),
+              ]
+                .filter((t) => t.latitude != null && t.longitude != null)
+                .map((t) => ({
+                  name: t.name || t.road_name || 'Toll',
+                  lat: t.latitude as number,
+                  lng: t.longitude as number,
+                  cash: t.price ?? 0,
+                  transponder: t.price ?? 0,
+                }))}
+              fromLabel={terminalName || 'Terminal'}
+              toLabel={(address || 'Delivery').split(',')[0]}
+            />
+          ) : (
+            <QuoteCalculatorRouteMap
+              key={`map-${geofenceLocation ? `${geofenceLocation.latitude}-${geofenceLocation.longitude}` : 'empty'}-${deliveryLatitude && deliveryLongitude ? `${deliveryLatitude}-${deliveryLongitude}` : 'empty'}-${previewRouteData?.success ? 'preview-loaded' : 'no-preview'}-${fullRouteData?.success ? 'full-loaded' : 'no-full'}-${calculateTrigger}`}
+              forwardPoints={
+                (calculateTrigger === 0 &&
+                previewRouteData?.success &&
+                previewRouteData?.data
+                  ? (previewRouteData.data.forward?.points ??
+                    previewRouteData.data.route?.points ??
+                    [])
+                  : (responseData?.forward?.points ??
+                    responseData?.route?.points ??
+                    [])) as Array<{ latitude: number; longitude: number }>
+              }
+              returnPoints={
+                (calculateTrigger === 0 &&
+                previewRouteData?.success &&
+                tripType === 'round'
+                  ? (previewRouteData.data?.return?.points ??
+                    previewRouteData.data?.route?.points ??
+                    [])
+                  : (responseData?.return?.points ?? [])) as Array<{
+                  latitude: number;
+                  longitude: number;
+                }>
+              }
+              terminalLocation={
+                responseData?.debug?.terminalLatitude &&
+                responseData?.debug?.terminalLongitude
+                  ? {
+                      latitude: responseData.debug.terminalLatitude,
+                      longitude: responseData.debug.terminalLongitude,
+                    }
+                  : geofenceLocation
+                    ? geofenceLocation
+                    : undefined
+              }
+              deliveryLocation={
+                deliveryLatitude && deliveryLongitude
+                  ? {
+                      latitude: deliveryLatitude,
+                      longitude: deliveryLongitude,
+                    }
                   : undefined
-            }
-            deliveryLocation={
-              deliveryLatitude && deliveryLongitude
-                ? {
-                    latitude: deliveryLatitude,
-                    longitude: deliveryLongitude,
-                  }
-                : undefined
-            }
-            tollStops={Array.from(
-              new Map(
-                [
-                  ...(responseData?.forwardTollData?.tollRates?.map((toll) => ({
-                    name: toll.name,
-                    exit: toll.exit,
-                    vendor: toll.road_name,
-                    cashRate: toll.price,
-                    latitude: toll.latitude,
-                    longitude: toll.longitude,
-                  })) || []),
-                  ...(responseData?.returnTollData?.tollRates?.map((toll) => ({
-                    name: toll.name,
-                    exit: toll.exit,
-                    vendor: toll.road_name,
-                    cashRate: toll.price,
-                    latitude: toll.latitude,
-                    longitude: toll.longitude,
-                  })) || []),
-                ].map((toll) => [`${toll.latitude}-${toll.longitude}`, toll]),
-              ).values(),
-            )}
-            terminalBoundary={null}
-            geofenceRadius={25}
-            height="100%"
-          />
+              }
+              tollStops={Array.from(
+                new Map(
+                  [
+                    ...(responseData?.forwardTollData?.tollRates?.map((toll) => ({
+                      name: toll.name,
+                      exit: toll.exit,
+                      vendor: toll.road_name,
+                      cashRate: toll.price,
+                      latitude: toll.latitude,
+                      longitude: toll.longitude,
+                    })) || []),
+                    ...(responseData?.returnTollData?.tollRates?.map((toll) => ({
+                      name: toll.name,
+                      exit: toll.exit,
+                      vendor: toll.road_name,
+                      cashRate: toll.price,
+                      latitude: toll.latitude,
+                      longitude: toll.longitude,
+                    })) || []),
+                  ].map((toll) => [`${toll.latitude}-${toll.longitude}`, toll]),
+                ).values(),
+              )}
+              terminalBoundary={null}
+              geofenceRadius={25}
+              height="100%"
+            />
+          )}
         </div>
       </div>
     </div>
