@@ -1,3 +1,4 @@
+import { isUsTerminal } from '@/lib/terminals-api';
 import { apiClient } from '@/dashboard/lib/api/client';
 import type {
   TerminalResponse,
@@ -18,9 +19,16 @@ export async function fetchTerminals(
   if (params?.search) queryParams.search = params.search;
   if (params?.terminalTypeId) queryParams.terminalTypeId = params.terminalTypeId;
 
+  // Website: US port terminals only (see isUsTerminal). Ask for full pages so a page still has
+  // US terminals after the filter.
+  queryParams.limit = 100;
   const response = await apiClient.get<TerminalsListResponse>('/api/v1/terminal', {
-    params: Object.keys(queryParams).length > 0 ? queryParams : undefined,
+    params: queryParams,
   });
+  const page = response?.data;
+  if (page && Array.isArray(page.data)) {
+    page.data = page.data.filter((t) => isUsTerminal(t));
+  }
   return response;
 }
 
