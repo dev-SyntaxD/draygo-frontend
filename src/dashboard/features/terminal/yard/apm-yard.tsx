@@ -11,6 +11,9 @@ import {
   type YardTruck,
 } from './apm-yard-scene';
 
+/** Scene panels shown beside the map instead of over it (see `panelRoot`). */
+const SIDE_PANELS = ['badge', 'kpis', 'tracker', 'tablep'];
+
 /**
  * APM terminal yard in 3D (Three.js). Fills its parent; give the parent a height.
  * In live mode the demo simulation is off: only `trucks` are drawn (inside: parked in the yard;
@@ -24,6 +27,7 @@ export default function ApmYard({
   selectedJobId = null,
   focusContainer = null,
   onSelectTruck,
+  panelRoot = null,
 }: {
   className?: string;
   live?: boolean;
@@ -33,6 +37,11 @@ export default function ApmYard({
   /** Fly to and select this job's container (a new object re-focuses the same job). */
   focusContainer?: { jobId: string } | null;
   onSelectTruck?: (jobId: string | null) => void;
+  /**
+   * Website: where the scene's stats, truck tracker and tables go (the page's left column), so
+   * the map shows only the yard and its view controls.
+   */
+  panelRoot?: HTMLElement | null;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const handleRef = useRef<ApmYardHandle | null>(null);
@@ -45,18 +54,28 @@ export default function ApmYard({
     const root = ref.current;
     if (!root) return;
     root.innerHTML = APM_YARD_MARKUP;
+    // Move the side panels out of the map before the scene starts (it finds them by id there).
+    if (panelRoot) {
+      panelRoot.innerHTML = '';
+      for (const id of SIDE_PANELS) {
+        const el = root.querySelector(`#${id}`);
+        if (el) panelRoot.appendChild(el);
+      }
+    }
     const handle = mountApmYard(root, THREE, {
       assetBase: '/terminal-maps/apm/',
       live,
       onSelect: (jobId) => onSelectRef.current?.(jobId),
+      panelRoot,
     });
     handleRef.current = handle;
     return () => {
       handle.destroy();
       handleRef.current = null;
       root.innerHTML = '';
+      if (panelRoot) panelRoot.innerHTML = '';
     };
-  }, [live]);
+  }, [live, panelRoot]);
 
   useEffect(() => {
     if (live && trucks) handleRef.current?.yard?.setRealTrucks?.(trucks);

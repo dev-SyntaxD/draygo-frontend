@@ -156,7 +156,7 @@ export default function CalculateRate({ compact = false }: { compact?: boolean }
                   {ACC.map(([v, label]) => <button type="button" key={v} onClick={() => toggleAcc(v)} className={`px-3 py-1.5 rounded-md border transition ${acc.includes(v) ? (compact ? "bg-[var(--red)] text-white border-[var(--red)]" : "bg-[var(--navy)] text-white border-[var(--navy)]") : (compact ? "border-white/20 bg-white/[0.06] text-white/80 hover:bg-white/[0.12]" : "border-[var(--navy)]/15 bg-white/60 text-[var(--navy)]/80")}`}>{label}</button>)}
                 </div>
               </div>
-              <button type="submit" className="btn-primary w-full py-4 rounded-lg text-[14px] font-semibold" style={{ marginTop: "1.6rem" }}><span className="label">Calculate instant rate</span></button>
+              <button type="submit" className="btn-primary w-full py-4 rounded-md text-[14px] font-semibold" style={{ marginTop: "1.6rem" }}><span className="label">Calculate instant rate</span></button>
               <p className="text-[10px] text-[var(--navy)]/55 text-center mt-1">No login · No card · Rates lock for 24h</p>
             </form>
           )}
@@ -174,8 +174,8 @@ export default function CalculateRate({ compact = false }: { compact?: boolean }
                 {([["Fuel", res.fuel], ["Labor", res.labor], ["Chassis", res.chassis], ["Port", res.port], ["Overhead", res.overhead], ["Access.", res.acc]] as [string, number][]).map(([k, v]) => <div key={k} className="rounded-lg px-2 py-2 bg-[var(--navy)]/5 border border-[var(--navy)]/10"><div className="text-[var(--navy)]/55 uppercase tracking-wider">{k}</div><div className="display text-[var(--navy)] text-[14px] num mt-0.5">${N(v)}</div></div>)}
               </div>
               <div className="mt-3 flex items-center gap-2">
-                <button className={`flex-1 py-2.5 rounded-lg text-[12px] font-semibold ${compact ? "bg-[var(--red)] text-white hover:brightness-110" : "bg-[var(--navy)] text-white hover:bg-[var(--navy-2)]"}`}>Export PDF</button>
-                <button className="flex-1 py-2.5 rounded-lg text-[12px] font-semibold border border-[var(--navy)]/20 text-[var(--navy)] hover:bg-[var(--navy)]/5">Request booking</button>
+                <button className={`flex-1 py-2.5 rounded-md text-[12px] font-semibold ${compact ? "bg-[var(--red)] text-white hover:brightness-110" : "bg-[var(--navy)] text-white hover:bg-[var(--navy-2)]"}`}>Export PDF</button>
+                <button className="flex-1 py-2.5 rounded-md text-[12px] font-semibold border border-[var(--navy)]/20 text-[var(--navy)] hover:bg-[var(--navy)]/5">Request booking</button>
               </div>
               <button type="button" onClick={() => setPhase("form")} className="mt-3 w-full py-2.5 rounded-lg text-[12px] font-semibold text-[var(--navy)] bg-[var(--navy)]/8 hover:bg-[var(--navy)]/14 transition flex items-center justify-center gap-1.5">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>Calculate again

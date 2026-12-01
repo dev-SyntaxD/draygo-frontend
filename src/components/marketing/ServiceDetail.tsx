@@ -131,7 +131,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             <div className="text-[12px] font-extrabold uppercase tracking-[0.14em]" style={{ color: "var(--mk-muted)" }}>Related platform features</div>
             <div className="mt-3 flex flex-wrap gap-2">
               {features.map((f) => (
-                <Link key={f.slug} href={featureHref(f.slug)} className="rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition hover:opacity-80" style={{ background: `${s.color}12`, color: s.color, border: `1px solid ${s.color}40` }}>{f.title}</Link>
+                <Link key={f.slug} href={featureHref(f.slug)} className="rounded-md px-3.5 py-1.5 text-[13px] font-semibold transition hover:opacity-80" style={{ background: `${s.color}12`, color: s.color, border: `1px solid ${s.color}40` }}>{f.title}</Link>
               ))}
             </div>
           </div>

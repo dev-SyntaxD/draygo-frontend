@@ -31,7 +31,7 @@ const CONTAINER_TYPES = [
   "40’ HIGH CUBE OPEN TOP", "40’ HIGH CUBE FLAT RACK", "45’ HIGH CUBE",
 ];
 
-// Shown first (the six most used); the rest sit behind "Show all".
+// Shown first (the six most used); only these six are shown on the home form.
 const COMMON_CHARGES = ["additional stops", "driver layover", "container storage", "extra chassis", "after-hour deliveries", "diversion miles"];
 
 interface Charge { id: string; name: string; amount: number; isDefault: boolean }
@@ -51,10 +51,8 @@ async function loadCharges(signal: AbortSignal): Promise<Charge[]> {
     .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name));
 }
 
-const money = (n: number) => `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
-
-// Every control is 40px high with the same padding, border and text, so the rows line up.
-const field = "h-10 w-full rounded-lg border border-white/15 bg-[#050b16] px-3 text-[14px] text-white placeholder-white/35 outline-none focus:border-white/40";
+// Every control is 44px high (as on drayagerate.net) with the same padding, border and text, so the rows line up.
+const field = "h-11 w-full rounded-lg border border-white/15 bg-[#050b16] px-3 text-[14px] text-white placeholder-white/35 outline-none focus:border-white/40";
 const labelCls = "mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-white/55";
 
 /** Native select styled like the other fields, with the terminal picker's red chevron. */
@@ -79,7 +77,7 @@ function Pills<T extends string>({ name, options, value, onChange, cols }: {
   cols: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={name} className={`grid auto-rows-[30px] gap-1 rounded-lg border border-white/15 bg-[#050b16] p-[4px] ${cols}`}>
+    <div role="radiogroup" aria-label={name} className={`grid auto-rows-[34px] gap-1 rounded-lg border border-white/15 bg-[#050b16] p-[4px] ${cols}`}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -201,9 +199,9 @@ export default function QuickQuoteForm() {
   const [containerType, setContainerType] = useState("20’ HIGH CUBE");
   const [weightId, setWeightId] = useState("20");
   const [charges, setCharges] = useState<Charge[] | null>(null);
-  const [chargesFailed, setChargesFailed] = useState(false);
+  // Accessorial charges are not shown on the home form; the default ones are passed on to the
+  // calculator, where the visitor can change them.
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [showAll, setShowAll] = useState(false);
   const [errors, setErrors] = useState<{ terminal?: string; address?: string }>({});
 
   useEffect(() => {
@@ -213,19 +211,12 @@ export default function QuickQuoteForm() {
         setCharges(list);
         setSelected(new Set(list.filter((c) => c.isDefault).map((c) => c.id)));
       })
-      .catch(() => { if (!ctrl.signal.aborted) setChargesFailed(true); });
+      // No charges (e.g. blocked): the calculator applies its own defaults.
+      .catch(() => {});
     return () => ctrl.abort();
   }, []);
 
-  const toggle = (id: string) => setSelected((s) => {
-    const n = new Set(s);
-    if (n.has(id)) n.delete(id); else n.add(id);
-    return n;
-  });
-
   const chosen = (charges ?? []).filter((c) => selected.has(c.id));
-  const chosenTotal = chosen.reduce((sum, c) => sum + c.amount, 0);
-  const visible = charges ? (showAll ? charges : charges.slice(0, 6)) : [];
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -257,7 +248,7 @@ export default function QuickQuoteForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-[#0b1322] p-3.5">
+    <form onSubmit={submit} noValidate className="mt-5 space-y-3.5">
 
       <div>
         <span className={labelCls}>Shipment type</span>
@@ -275,23 +266,24 @@ export default function QuickQuoteForm() {
         </div>
       </div>
 
-      <div>
-        <label htmlFor="qq-terminal" className={labelCls}>Pickup terminal</label>
-        <TerminalPicker id="qq-terminal" value={terminalText} picked={terminal} placeholder="Search a terminal by name or code"
-          failedText="Type the terminal name or code."
-          inputClassName={`${field} pr-10`}
-          invalid={!!errors.terminal} describedBy={errors.terminal ? "qq-terminal-error" : undefined}
-          onType={(text) => { setTerminalText(text); setTerminal(null); }}
-          onPick={(t) => { setTerminalText(t.name); setTerminal(t); setErrors((s) => ({ ...s, terminal: undefined })); }} />
-        {errors.terminal && <p id="qq-terminal-error" className="mt-1 text-[12px] text-[#ff6b66]">{errors.terminal}</p>}
-      </div>
-
-      <div>
-        <label htmlFor="qq-address" className={labelCls}>Delivery / pickup address</label>
-        <AddressInput value={addressText} live={signedIn} invalid={!!errors.address}
-          onType={(v) => { setAddressText(v); setAddress(null); }}
-          onPick={(s) => { setAddressText(s.label); setAddress(s); setErrors((e) => ({ ...e, address: undefined })); }} />
-        {errors.address && <p className="mt-1 text-[12px] text-[#ff6b66]">{errors.address}</p>}
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div>
+          <label htmlFor="qq-terminal" className={labelCls}>Pickup terminal</label>
+          <TerminalPicker id="qq-terminal" value={terminalText} picked={terminal} placeholder="Search terminals…"
+            failedText="Type the terminal name or code."
+            inputClassName={`${field} pr-10`}
+            invalid={!!errors.terminal} describedBy={errors.terminal ? "qq-terminal-error" : undefined}
+            onType={(text) => { setTerminalText(text); setTerminal(null); }}
+            onPick={(t) => { setTerminalText(t.name); setTerminal(t); setErrors((s) => ({ ...s, terminal: undefined })); }} />
+          {errors.terminal && <p id="qq-terminal-error" className="mt-1 text-[12px] text-[#ff6b66]">{errors.terminal}</p>}
+        </div>
+        <div>
+          <label htmlFor="qq-address" className={labelCls}>Delivery / pickup address</label>
+          <AddressInput value={addressText} live={signedIn} invalid={!!errors.address}
+            onType={(v) => { setAddressText(v); setAddress(null); }}
+            onPick={(s) => { setAddressText(s.label); setAddress(s); setErrors((e) => ({ ...e, address: undefined })); }} />
+          {errors.address && <p className="mt-1 text-[12px] text-[#ff6b66]">{errors.address}</p>}
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
@@ -305,42 +297,8 @@ export default function QuickQuoteForm() {
         </div>
       </div>
 
-      {!chargesFailed && (
-        <fieldset>
-          <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-2">
-            <legend className={labelCls}>Accessorial charges</legend>
-            {charges && <span className="text-[11.5px] text-white/55">{chosen.length} selected · {money(chosenTotal)}</span>}
-          </div>
-          {!charges ? (
-            <p className="text-[12px] text-white/45">Loading charges…</p>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                {visible.map((c) => {
-                  const on = selected.has(c.id);
-                  return (
-                    <label key={c.id}
-                      className={`flex cursor-pointer items-center justify-between gap-1.5 rounded-md border px-2 py-1 text-[11px] transition ${on ? "border-[#fc0b05] bg-[#fc0b05]/15 text-white" : "border-white/12 bg-[#050b16] text-white/70 hover:border-white/30"}`}>
-                      <span className="flex min-w-0 items-center gap-1.5">
-                        <input type="checkbox" checked={on} onChange={() => toggle(c.id)} className="h-3.5 w-3.5 shrink-0 accent-[#fc0b05]" />
-                        <span className="truncate" title={c.name}>{c.name}</span>
-                      </span>
-                      <span className="shrink-0 font-semibold tabular-nums">{money(c.amount)}</span>
-                    </label>
-                  );
-                })}
-              </div>
-              {charges.length > 6 && (
-                <button type="button" onClick={() => setShowAll((s) => !s)} className="mt-1.5 text-[12px] font-semibold text-white/60 underline hover:text-white">
-                  {showAll ? "Show fewer" : `Show all ${charges.length}`}
-                </button>
-              )}
-            </>
-          )}
-        </fieldset>
-      )}
 
-      <button type="submit" className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-[14px] font-bold text-white transition hover:brightness-110" style={{ background: "#fc0b05" }}>
+      <button type="submit" className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md text-[15px] font-bold text-white transition hover:brightness-110" style={{ background: "#fc0b05" }}>
         Calculate instant quote <span aria-hidden>→</span>
       </button>
       <p className="!mt-1.5 text-center text-[11px] text-white/45">

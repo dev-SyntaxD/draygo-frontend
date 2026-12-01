@@ -304,7 +304,7 @@ export default function DemoPage() {
                     )}
 
                     <button type="submit" disabled={status === "sending"}
-                      className="mt-7 w-full rounded-lg py-4 text-[15px] font-bold on-color bg-[#fc0b05] hover:brightness-110 transition disabled:opacity-60 inline-flex items-center justify-center gap-2">
+                      className="mt-7 w-full rounded-md py-4 text-[15px] font-bold on-color bg-[#fc0b05] hover:brightness-110 transition disabled:opacity-60 inline-flex items-center justify-center gap-2">
                       {status === "sending" ? "Sending…" : <>Request my demo <Icon name="arrow" size={16} strokeWidth={2.5} /></>}
                     </button>
                     <p className="mt-3 text-center text-[12.5px] text-white/45">We&apos;ll confirm the time by email. By booking you agree to our <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>

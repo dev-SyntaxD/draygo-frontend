@@ -70,14 +70,13 @@ export default function QuickActions() {
   };
 
   return (
-    <div className="reveal rounded-2xl border border-[var(--red)]/30 bg-[#08192b]/90 p-4 md:p-5 shadow-2xl backdrop-blur-md w-full max-w-[460px] mx-auto lg:mx-0">
-      <h2 className="display text-[20px] md:text-[22px] leading-tight text-white">Quick actions</h2>
-      <p className="mt-0.5 text-[12.5px] text-white/55">Quote a move or track a container, vessel or terminal</p>
+    <div className="reveal rounded-2xl border border-[var(--red)]/30 bg-[#08192b]/90 p-5 md:p-6 shadow-2xl backdrop-blur-md w-full max-w-[610px] mx-auto lg:mx-0 lg:ml-auto">
+      <h2 className="sr-only">Quick actions: quote a move or track a container, vessel or terminal</h2>
 
-      <div className="mt-3 grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-2">
         {QUICK_ACTIONS.map((a) => {
           const selected = a.key === open;
-          const tile = "flex flex-col items-center justify-center gap-1 rounded-xl border px-1 py-2 text-center text-[12px] font-semibold leading-tight text-white transition hover:brightness-110";
+          const tile = "flex flex-col items-center justify-center gap-1 rounded-md border px-1 py-2 text-center text-[12px] font-semibold leading-tight text-white transition hover:brightness-110";
           const style = selected
             ? { background: a.color, borderColor: a.color }
             : { background: "#0b1322", borderColor: `${a.color}88` };
@@ -107,24 +106,13 @@ export default function QuickActions() {
             className="w-full rounded-lg border border-white/15 bg-[#050b16] px-4 py-3 text-[15px] text-white placeholder-white/35 outline-none focus:border-white/40" />
         )}
         {error && <p id="qa-error" className="mt-1.5 text-[12px] text-[#ff6b66]">{error}</p>}
-        <button type="submit" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg py-3 text-[14px] font-bold text-white transition hover:brightness-110" style={{ background: "#fc0b05" }}>
+        <button type="submit" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md py-3 text-[14px] font-bold text-white transition hover:brightness-110" style={{ background: "#fc0b05" }}>
           <Icon name={action.icon} size={16} /> {sheet.button}
         </button>
         <p className="mt-2 text-center text-[11.5px] text-white/45">Preview with sample data · live in the Draygo app</p>
       </form>
       )}
 
-      {open === "quote" && (
-        <div className="mt-3 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: "#fc0b05" }}>
-            <Icon name="bolt" size={17} />
-          </span>
-          <p className="text-[12.5px] leading-relaxed text-white/65">
-            Rates include linehaul, fuel surcharge, and chassis — benchmarked daily against{" "}
-            <strong className="font-bold text-white">12K+ priced lanes</strong> so you quote with real market data, not guesses.
-          </p>
-        </div>
-      )}
     </div>
   );
 }

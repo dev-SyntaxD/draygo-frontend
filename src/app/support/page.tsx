@@ -181,7 +181,7 @@ function SupportForm() {
 
       <div className="mt-7 flex flex-col sm:flex-row sm:items-center gap-4">
         <button type="submit" disabled={status === "sending"}
-          className="on-color shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-lg px-7 py-4 text-[15px] font-bold bg-[#fc0b05] hover:brightness-110 transition disabled:opacity-60">
+          className="on-color shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2 rounded-md px-7 py-4 text-[15px] font-bold bg-[#fc0b05] hover:brightness-110 transition disabled:opacity-60">
           {status === "sending" ? "Sending…" : <>Send to support <Icon name="arrow" size={16} strokeWidth={2.5} /></>}
         </button>
         <p className="text-[13px]" style={{ color: "var(--mk-muted)" }}>We reply within one business day. Urgent requests are looked at first.</p>

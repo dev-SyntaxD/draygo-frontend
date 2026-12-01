@@ -57,6 +57,11 @@ export interface ApmYardOptions {
   live?: boolean;
   /** A real truck was clicked in the scene (null: selection cleared). */
   onSelect?: (jobId: string | null) => void;
+  /**
+   * Website: an element outside the map that holds some of the scene's panels (stats, truck
+   * tracker, tables). Lookups search the map container first, then this element.
+   */
+  panelRoot?: HTMLElement | null;
 }
 
 export interface ApmYardHandle {
@@ -121,9 +126,14 @@ export function mountApmYard(
         }
       }
     : undefined;
+  const __panel = options.panelRoot || null;
   const document = {
-    querySelector: (sel) => root.querySelector(sel),
-    querySelectorAll: (sel) => root.querySelectorAll(sel),
+    querySelector: (sel) =>
+      root.querySelector(sel) || (__panel ? __panel.querySelector(sel) : null),
+    querySelectorAll: (sel) =>
+      __panel
+        ? [...root.querySelectorAll(sel), ...__panel.querySelectorAll(sel)]
+        : root.querySelectorAll(sel),
     createElement: (tag) => window.document.createElement(tag),
     get body() {
       return root;
@@ -5114,6 +5124,9 @@ export function mountApmYard(
       cc.tz = cg.tz = Z(540);
       cc.d = cg.d = 300 * zf();
     }
+    // Website: open zoomed in on the terminal. The camera starts at the overview and glides in
+    // (updCam eases cc towards cg), so the visitor sees where the terminal sits, then its yard.
+    cg.d = cc.d * 0.5;
     {
       const tp = $('#top'),
         fit = () =>

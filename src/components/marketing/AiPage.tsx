@@ -42,7 +42,7 @@ export default function AiPage() {
               <p className="mt-4 flex gap-2 text-[14.5px] font-semibold"><span style={{ color }} className="shrink-0 mt-0.5"><Icon name="check" size={17} strokeWidth={2.6} /></span>{u.outcome}</p>
               <div className="mt-auto pt-5 flex flex-wrap gap-2">
                 {u.features.map((slug) => FEATURE_BY_SLUG[slug]).filter(Boolean).map((f) => (
-                  <Link key={f.slug} href={featureHref(f.slug)} className="rounded-full px-3 py-1 text-[12px] font-semibold transition hover:opacity-80" style={{ background: `${color}14`, color, border: `1px solid ${color}40` }}>{f.title}</Link>
+                  <Link key={f.slug} href={featureHref(f.slug)} className="rounded-md px-3 py-1 text-[12px] font-semibold transition hover:opacity-80" style={{ background: `${color}14`, color, border: `1px solid ${color}40` }}>{f.title}</Link>
                 ))}
               </div>
             </div>

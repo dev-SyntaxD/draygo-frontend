@@ -401,7 +401,7 @@ export default function DraychainPurchaseFlow() {
               type="button"
               onClick={primary.onClick}
               disabled={primary.disabled}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#fc0b05] px-5 py-3.5 text-base font-extrabold text-white transition-colors hover:bg-[#d90a04] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-2 rounded-md bg-[#fc0b05] px-5 py-3.5 text-base font-extrabold text-white transition-colors hover:bg-[#d90a04] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {primary.label}
               <Icon name={primary.icon} className="h-4 w-4" />

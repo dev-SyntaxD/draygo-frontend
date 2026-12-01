@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import QuickActions from "@/components/QuickActions";
+import HeroStats from "@/components/HeroStats";
 import Chat from "@/components/Chat";
 import RevealInit from "@/components/RevealInit";
 import Icon, { type IconName } from "@/components/marketing/Icon";
@@ -81,22 +82,44 @@ export default function Home() {
         <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline aria-hidden="true"><source src={asset("/hero-cargo.mp4")} type="video/mp4" /></video>
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(1,7,26,0.84) 0%,rgba(1,7,26,0.6) 42%,rgba(1,7,26,0.9) 100%)" }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(820px 520px at 86% 82%,rgba(252,11,5,0.18),transparent 60%)" }} />
-        <div className="relative z-10 max-w-[1400px] mx-auto py-16 md:py-24 grid lg:grid-cols-[440px_1fr] gap-10 lg:gap-14 items-center">
-          <QuickActions />
-          <div className="order-first lg:order-none mk-hero-in">
-            <Eyebrow>The drayage platform for North America</Eyebrow>
-            <h1 className="font-black tracking-[-0.03em] leading-[1.03] text-[40px] sm:text-[52px] md:text-[64px]">
+        <div className="relative z-10 max-w-[1232px] mx-auto py-14 md:py-16 grid lg:grid-cols-[1fr_610px] gap-10 lg:gap-10 items-center">
+          {/* Left: value proposition, checklist, actions and stats. Right: the instant quote form. */}
+          <div className="mk-hero-in">
+            <h1 className="font-black tracking-[-0.03em] leading-[1.03] text-[40px] sm:text-[48px] md:text-[52px]">
               Quote, book and track every container. <span className="text-[#fc0b05]">On one platform.</span>
             </h1>
-            <p className="mt-6 text-[16.5px] md:text-[19px] text-white/75 max-w-[600px] leading-relaxed">
-              Instant itemised drayage quotes, a live load board of verified carriers, and GPS tracking from terminal to door, for shippers, brokers, carriers and drivers.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Btn href={getRegisterUrl()} size="lg">Get started free</Btn>
-              <Btn href="/demo" variant="ghost" size="lg">Book a demo</Btn>
+            <ul className="mt-7 space-y-3">
+              {[
+                <>All-in drayage rates for <span className="ml-1 rounded-md bg-[#fc0b05]/15 px-2 py-0.5 text-[13px] font-bold text-[#ff5a55]">85+ US &amp; Canadian ports</span></>,
+                <>Live load board of verified carriers, and GPS tracking from terminal to door</>,
+                <>Built for shippers, brokers, carriers and drivers who need a clear price, fast</>,
+              ].map((item, i) => (
+                <li key={i} className="flex items-start gap-3 text-[15.5px] md:text-[17px] text-white/80">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fc0b05] text-white"><Icon name="check" size={13} strokeWidth={3} /></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Btn href="#quick-actions" size="lg">Calculate instant quote</Btn>
+              <Btn href={getRegisterUrl()} variant="ghost" size="lg">Get started free</Btn>
             </div>
-            <p className="mt-4 text-[13px] text-white/50">Free to sign up · Pay only for the actions you take · <Link href="/features" className="underline underline-offset-2 hover:text-white">See every feature</Link></p>
-            <div className="mt-9"><AppBadges /></div>
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <HeroStats />
+            </div>
+            <div className="mt-8"><AppBadges /></div>
+          </div>
+          <div id="quick-actions" className="scroll-mt-28 mx-auto w-full max-w-[610px] lg:mr-0">
+            <QuickActions />
+              <div className="mt-4 flex items-start gap-3 rounded-md border border-white/10 bg-white/[0.04] p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-white" style={{ background: "#fc0b05" }}>
+                  <Icon name="bolt" size={17} />
+                </span>
+                <p className="text-[13px] leading-relaxed text-white/65">
+                  Rates include linehaul, fuel surcharge, and chassis — benchmarked daily against{" "}
+                  <strong className="font-bold text-white">12K+ priced lanes</strong> so you quote with real market data, not guesses.
+                </p>
+              </div>
           </div>
         </div>
         <div className="relative z-10 border-t border-white/10" style={{ background: "var(--mk-card-2)", backdropFilter: "blur(18px)", WebkitBackdropFilter: "blur(18px)" }}>

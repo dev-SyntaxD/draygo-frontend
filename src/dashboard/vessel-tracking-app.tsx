@@ -8,10 +8,7 @@ import { DASHBOARD_BASE_URL } from '@/lib/site';
 export default function VesselTrackingApp() {
   return (
     <DashboardProviders>
-      <VesselTrackingView
-        jobBasePath={`${DASHBOARD_BASE_URL}/dashboard/container-jobs`}
-        vesselBasePath={`${DASHBOARD_BASE_URL}/dashboard/vessels`}
-      />
+      <VesselTrackingView jobBasePath={`${DASHBOARD_BASE_URL}/dashboard/container-jobs`} />
     </DashboardProviders>
   );
 }

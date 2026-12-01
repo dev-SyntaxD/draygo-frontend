@@ -57,6 +57,8 @@ export function QuoteCalculator() {
   const hasInitializedChargesRef = useRef(false);
   // The final price card at the top of the form column: brought into view after each quote.
   const priceRef = useRef<HTMLDivElement | null>(null);
+  // The quote form, for the result's "New quote" button.
+  const formRef = useRef<HTMLDivElement | null>(null);
   const [topSlot, setTopSlot] = useState<HTMLDivElement | null>(null);
   const hasInitializedContainerTypeRef = useRef(false);
   const hasInitializedTerminalTypeRef = useRef(false);
@@ -155,7 +157,8 @@ export function QuoteCalculator() {
     }
   }, [containerTypes, containerType]);
 
-  const { data: accessorialCharges = [], isFetched: chargesFetched } = useAccessorialChargesQuery();
+  const { data: accessorialCharges = [], isFetched: chargesFetched } =
+    useAccessorialChargesQuery();
 
   const statesList = usePaginatedList<{ state: string; abbr?: string }>();
   const { data: statesData } = useStatesQuery({
@@ -311,7 +314,10 @@ export function QuoteCalculator() {
     if (!terminalTypes.length || !containerTypes.length || !chargesFetched) return;
     // Taken once: later dependency changes (e.g. the state list loading) must not cancel or repeat it.
     draftRef.current = null;
-    const byName = (list: Array<{ id: string; name: string }>, item: { id?: string; name: string } | null) => {
+    const byName = (
+      list: Array<{ id: string; name: string }>,
+      item: { id?: string; name: string } | null,
+    ) => {
       if (!item) return undefined;
       const n = item.name.trim().toLowerCase().replace(/[‘’']/g, "'");
       return (
@@ -321,11 +327,18 @@ export function QuoteCalculator() {
     };
     void (async () => {
       const missing: string[] = [];
-      const tType = byName(terminalTypes, draft.terminalType) ?? terminalTypes.find((t) => t.name.toLowerCase() === 'drayage');
+      const tType =
+        byName(terminalTypes, draft.terminalType) ??
+        terminalTypes.find((t) => t.name.toLowerCase() === 'drayage');
       const cType = byName(containerTypes, draft.containerType);
       if (draft.containerType && !cType) missing.push('container type');
 
-      let term: { id: string; name: string; latitude?: number; longitude?: number } | null = null;
+      let term: {
+        id: string;
+        name: string;
+        latitude?: number;
+        longitude?: number;
+      } | null = null;
       if (draft.terminal) {
         try {
           const q = draft.terminal.name.trim();
@@ -336,22 +349,42 @@ export function QuoteCalculator() {
             list.find((t) => t.code.toLowerCase() === lq) ??
             list.find((t) => t.name.toLowerCase() === lq) ??
             list[0];
-          if (hit) term = { id: hit.id, name: hit.name, ...(terminalCoords(hit) ?? {}) };
+          if (hit)
+            term = { id: hit.id, name: hit.name, ...(terminalCoords(hit) ?? {}) };
         } catch {
           // left empty: the visitor picks it
         }
         if (!term) missing.push('pickup terminal');
       }
 
-      let addr: { label: string; latitude: number; longitude: number; state?: string; zipcode?: string } | null = null;
+      let addr: {
+        label: string;
+        latitude: number;
+        longitude: number;
+        state?: string;
+        zipcode?: string;
+      } | null = null;
       if (draft.address) {
         const a = draft.address;
         if (typeof a.latitude === 'number' && typeof a.longitude === 'number') {
-          addr = { label: a.label, latitude: a.latitude, longitude: a.longitude, state: a.state, zipcode: a.zipcode };
+          addr = {
+            label: a.label,
+            latitude: a.latitude,
+            longitude: a.longitude,
+            state: a.state,
+            zipcode: a.zipcode,
+          };
         } else {
           try {
             const [first] = await addressSuggestions(a.label);
-            if (first) addr = { label: first.label, latitude: first.lat, longitude: first.lng, state: first.state ?? undefined, zipcode: first.zip ?? undefined };
+            if (first)
+              addr = {
+                label: first.label,
+                latitude: first.lat,
+                longitude: first.lng,
+                state: first.state ?? undefined,
+                zipcode: first.zip ?? undefined,
+              };
           } catch {
             // left empty
           }
@@ -391,7 +424,15 @@ export function QuoteCalculator() {
       setPrefill('done');
       if (term && addr) handleGetQuoteClick();
     })();
-  }, [prefill, terminalTypes, containerTypes, chargesFetched, accessorialCharges, handleAddressLocationSelect, handleGetQuoteClick]);
+  }, [
+    prefill,
+    terminalTypes,
+    containerTypes,
+    chargesFetched,
+    accessorialCharges,
+    handleAddressLocationSelect,
+    handleGetQuoteClick,
+  ]);
 
   const defaultCharges = useMemo(() => {
     if (accessorialCharges.length === 0) return [];
@@ -482,7 +523,12 @@ export function QuoteCalculator() {
   // bottom of the form. Runs once per calculation.
   const shownTriggerRef = useRef(0);
   useEffect(() => {
-    if (!pricingData || calculateTrigger === 0 || shownTriggerRef.current === calculateTrigger) return;
+    if (
+      !pricingData ||
+      calculateTrigger === 0 ||
+      shownTriggerRef.current === calculateTrigger
+    )
+      return;
     shownTriggerRef.current = calculateTrigger;
     // The card is first in the scrolling form column: scroll that column and the page to the top
     // (scrollIntoView would also push the page under the sticky site header).
@@ -612,7 +658,7 @@ export function QuoteCalculator() {
             height: '100%',
           }}
         >
-          {/* Final price + PDF / Send (rendered here by the Quote Summary once there is a price). */}
+          {/* The quote result (QuoteResult) is rendered here once there is a price. */}
           <div
             ref={(el) => {
               priceRef.current = el;
@@ -637,37 +683,40 @@ export function QuoteCalculator() {
                 : 'Detailed quote failed. If a credit was taken, it was returned.'}
             </p>
           )}
-          <QuoteCalculatorForm
-            shipmentType={shipmentType}
-            terminalType={terminalType}
-            containerType={containerType}
-            weight={weight}
-            terminal={terminal}
-            terminalLabel={terminalName}
-            address={address}
-            tripType={tripType}
-            fuelSurchargeMode={fuelSurchargeMode}
-            selectedCharges={selectedCharges}
-            accessorialOptions={accessorialCharges}
-            terminalTypes={terminalTypes}
-            isCalculating={isCalculating}
-            onShipmentTypeChange={setShipmentType}
-            onTerminalTypeChange={handleTerminalTypeChange}
-            onContainerTypeChange={setContainerType}
-            onWeightChange={setWeight}
-            onTerminalChange={setTerminal}
-            onTerminalNameChange={setTerminalName}
-            onTerminalLocationSelect={handleTerminalLocationSelect}
-            onAddressChange={setAddress}
-            onAddressLocationSelect={handleAddressLocationSelect}
-            onTripTypeChange={setTripType}
-            onFuelSurchargeChange={setFuelSurchargeMode}
-            onAccessorialToggle={toggleAccessorial}
-            onGetQuote={handleGetQuoteClick}
-          />
+          {/* While a result shows, the form is hidden; "New instant quote" brings it back. */}
+          <div ref={formRef} className={pricingData ? 'hidden' : 'scroll-mt-4'}>
+            <QuoteCalculatorForm
+              shipmentType={shipmentType}
+              terminalType={terminalType}
+              containerType={containerType}
+              weight={weight}
+              terminal={terminal}
+              terminalLabel={terminalName}
+              address={address}
+              tripType={tripType}
+              fuelSurchargeMode={fuelSurchargeMode}
+              selectedCharges={selectedCharges}
+              accessorialOptions={accessorialCharges}
+              terminalTypes={terminalTypes}
+              isCalculating={isCalculating}
+              onShipmentTypeChange={setShipmentType}
+              onTerminalTypeChange={handleTerminalTypeChange}
+              onContainerTypeChange={setContainerType}
+              onWeightChange={setWeight}
+              onTerminalChange={setTerminal}
+              onTerminalNameChange={setTerminalName}
+              onTerminalLocationSelect={handleTerminalLocationSelect}
+              onAddressChange={setAddress}
+              onAddressLocationSelect={handleAddressLocationSelect}
+              onTripTypeChange={setTripType}
+              onFuelSurchargeChange={setFuelSurchargeMode}
+              onAccessorialToggle={toggleAccessorial}
+              onGetQuote={handleGetQuoteClick}
+            />
+          </div>
 
-          <div className="mt-4 h-fit">
-            <h2 className="mb-3 text-lg font-bold text-[var(--foreground)]">Quote Summary</h2>
+          <div>
+            {/* Renders the result card at the top once priced; nothing before a quote. */}
             <QuoteCalculatorBreakdown
               shipmentType={shipmentType}
               miles={pricingData?.finalDistance || quoteData?.distance || 0}
@@ -685,6 +734,34 @@ export function QuoteCalculator() {
               calculations={calculations}
               weight={weight}
               topSlot={topSlot}
+              terminalTypeName={terminalTypes.find((x) => x.id === terminalType)?.name}
+              containerTypeName={
+                containerTypes.find((x) => x.id === containerType)?.name
+              }
+              weightLabel={weight ? `${weight}K lb` : undefined}
+              tollStops={[
+                ...(responseData?.forwardTollData?.tollRates ?? []),
+                ...(responseData?.returnTollData?.tollRates ?? []),
+              ]
+                .filter((t) => t.latitude != null && t.longitude != null)
+                .map((t) => ({
+                  name: t.name || t.road_name || 'Toll',
+                  lat: t.latitude as number,
+                  lng: t.longitude as number,
+                  cash: t.price ?? 0,
+                  transponder: t.price ?? 0,
+                }))}
+              durationSeconds={
+                (responseData?.forwardTollData?.duration ?? 0) +
+                (responseData?.returnTollData?.duration ?? 0)
+              }
+              onNewQuote={() => {
+                // Clear the result (the quote query keys on the trigger) and show the form again.
+                setCalculateTrigger(0);
+                setQuoteNumber('');
+                priceRef.current?.parentElement?.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             />
           </div>
         </div>
@@ -694,76 +771,76 @@ export function QuoteCalculator() {
           className="relative h-[420px] overflow-hidden rounded-xl border border-[var(--border)] lg:h-full lg:min-w-0 lg:flex-1"
           style={{ pointerEvents: isCalculating ? 'none' : 'auto' }}
         >
-            <QuoteCalculatorRouteMap
-              key={`map-${geofenceLocation ? `${geofenceLocation.latitude}-${geofenceLocation.longitude}` : 'empty'}-${deliveryLatitude && deliveryLongitude ? `${deliveryLatitude}-${deliveryLongitude}` : 'empty'}-${previewRouteData?.success ? 'preview-loaded' : 'no-preview'}-${fullRouteData?.success ? 'full-loaded' : 'no-full'}-${calculateTrigger}`}
-              forwardPoints={
-                (calculateTrigger === 0 &&
-                previewRouteData?.success &&
-                previewRouteData?.data
-                  ? (previewRouteData.data.forward?.points ??
-                    previewRouteData.data.route?.points ??
-                    [])
-                  : (responseData?.forward?.points ??
-                    responseData?.route?.points ??
-                    [])) as Array<{ latitude: number; longitude: number }>
-              }
-              returnPoints={
-                (calculateTrigger === 0 &&
-                previewRouteData?.success &&
-                tripType === 'round'
-                  ? (previewRouteData.data?.return?.points ??
-                    previewRouteData.data?.route?.points ??
-                    [])
-                  : (responseData?.return?.points ?? [])) as Array<{
-                  latitude: number;
-                  longitude: number;
-                }>
-              }
-              terminalLocation={
-                responseData?.debug?.terminalLatitude &&
-                responseData?.debug?.terminalLongitude
-                  ? {
-                      latitude: responseData.debug.terminalLatitude,
-                      longitude: responseData.debug.terminalLongitude,
-                    }
-                  : geofenceLocation
-                    ? geofenceLocation
-                    : undefined
-              }
-              deliveryLocation={
-                deliveryLatitude && deliveryLongitude
-                  ? {
-                      latitude: deliveryLatitude,
-                      longitude: deliveryLongitude,
-                    }
+          <QuoteCalculatorRouteMap
+            key={`map-${geofenceLocation ? `${geofenceLocation.latitude}-${geofenceLocation.longitude}` : 'empty'}-${deliveryLatitude && deliveryLongitude ? `${deliveryLatitude}-${deliveryLongitude}` : 'empty'}-${previewRouteData?.success ? 'preview-loaded' : 'no-preview'}-${fullRouteData?.success ? 'full-loaded' : 'no-full'}-${calculateTrigger}`}
+            forwardPoints={
+              (calculateTrigger === 0 &&
+              previewRouteData?.success &&
+              previewRouteData?.data
+                ? (previewRouteData.data.forward?.points ??
+                  previewRouteData.data.route?.points ??
+                  [])
+                : (responseData?.forward?.points ??
+                  responseData?.route?.points ??
+                  [])) as Array<{ latitude: number; longitude: number }>
+            }
+            returnPoints={
+              (calculateTrigger === 0 &&
+              previewRouteData?.success &&
+              tripType === 'round'
+                ? (previewRouteData.data?.return?.points ??
+                  previewRouteData.data?.route?.points ??
+                  [])
+                : (responseData?.return?.points ?? [])) as Array<{
+                latitude: number;
+                longitude: number;
+              }>
+            }
+            terminalLocation={
+              responseData?.debug?.terminalLatitude &&
+              responseData?.debug?.terminalLongitude
+                ? {
+                    latitude: responseData.debug.terminalLatitude,
+                    longitude: responseData.debug.terminalLongitude,
+                  }
+                : geofenceLocation
+                  ? geofenceLocation
                   : undefined
-              }
-              tollStops={Array.from(
-                new Map(
-                  [
-                    ...(responseData?.forwardTollData?.tollRates?.map((toll) => ({
-                      name: toll.name,
-                      exit: toll.exit,
-                      vendor: toll.road_name,
-                      cashRate: toll.price,
-                      latitude: toll.latitude,
-                      longitude: toll.longitude,
-                    })) || []),
-                    ...(responseData?.returnTollData?.tollRates?.map((toll) => ({
-                      name: toll.name,
-                      exit: toll.exit,
-                      vendor: toll.road_name,
-                      cashRate: toll.price,
-                      latitude: toll.latitude,
-                      longitude: toll.longitude,
-                    })) || []),
-                  ].map((toll) => [`${toll.latitude}-${toll.longitude}`, toll]),
-                ).values(),
-              )}
-              terminalBoundary={null}
-              geofenceRadius={25}
-              height="100%"
-            />
+            }
+            deliveryLocation={
+              deliveryLatitude && deliveryLongitude
+                ? {
+                    latitude: deliveryLatitude,
+                    longitude: deliveryLongitude,
+                  }
+                : undefined
+            }
+            tollStops={Array.from(
+              new Map(
+                [
+                  ...(responseData?.forwardTollData?.tollRates?.map((toll) => ({
+                    name: toll.name,
+                    exit: toll.exit,
+                    vendor: toll.road_name,
+                    cashRate: toll.price,
+                    latitude: toll.latitude,
+                    longitude: toll.longitude,
+                  })) || []),
+                  ...(responseData?.returnTollData?.tollRates?.map((toll) => ({
+                    name: toll.name,
+                    exit: toll.exit,
+                    vendor: toll.road_name,
+                    cashRate: toll.price,
+                    latitude: toll.latitude,
+                    longitude: toll.longitude,
+                  })) || []),
+                ].map((toll) => [`${toll.latitude}-${toll.longitude}`, toll]),
+              ).values(),
+            )}
+            terminalBoundary={null}
+            geofenceRadius={25}
+            height="100%"
+          />
         </div>
       </div>
     </div>

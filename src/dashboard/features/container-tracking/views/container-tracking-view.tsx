@@ -1,12 +1,11 @@
 'use client';
 
 import { T, useI18n } from '@/dashboard/i18n';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   AlertTriangle,
-  Anchor,
   ArrowRight,
   CheckCircle2,
   Clock,
@@ -20,19 +19,15 @@ import {
   Repeat,
   Search,
   Ship,
-  Trash2,
 } from 'lucide-react';
 import { Button } from '@/dashboard/components/ui/button';
 import { DASHBOARD_BASE_URL } from '@/lib/site';
-import { ConfirmationDialog } from '@/dashboard/components/ui/confirmation-dialog';
 import { ago } from '@/dashboard/features/vessel-tracking/components/vessel-timeline';
 import { useVesselLiveSocket } from '@/dashboard/features/vessel-tracking/api/vessel-live.socket';
 import type { TrackedVessel } from '@/dashboard/features/vessel-tracking/api/vessel-tracking.api';
 import {
   useContainerWatchQuery,
-  useContainerWatchesQuery,
   useRefreshContainerMutation,
-  useRemoveContainerMutation,
   useTrackContainerMutation,
   type ContainerWatch,
   type ContainerWatchDetail,
@@ -84,7 +79,7 @@ function StatusDot({ w }: { w: ContainerWatch }) {
         ? { c: '#d98a00', l: t('Last known') }
         : w.vessel
           ? { c: 'var(--muted-foreground)', l: t('No signal') }
-          : { c: '#dc3545', l: t('No vessel') };
+          : { c: 'var(--muted-foreground)', l: t('Add vessel') };
   return (
     <span
       className="inline-flex items-center gap-1.5 text-xs font-semibold"
@@ -100,46 +95,64 @@ function StatusDot({ w }: { w: ContainerWatch }) {
   );
 }
 
+/** Reads ?q= (a container number from the home page form) once. */
+function initialNumber(): string {
+  if (typeof window === 'undefined') return '';
+  return (new URLSearchParams(window.location.search).get('q') ?? '')
+    .trim()
+    .toUpperCase();
+}
+
+/**
+ * Website layout (like the job tracking screen): search a container number, then the left column
+ * shows that container (header, timeline, container details, vessel details, live status) and the
+ * right column the vessel on the map. No list of followed containers.
+ */
 export function ContainerTrackingView() {
   const { t } = useI18n();
   const [input, setInput] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
-  const [filter, setFilter] = useState('');
-  const list = useContainerWatchesQuery();
   const track = useTrackContainerMutation();
   const check = checkContainer(input);
-
-  const watches = useMemo(() => list.data ?? [], [list.data]);
-  const selectedId = selected ?? watches[0]?.id ?? null;
-  const shown = useMemo(() => {
-    const q = filter.trim().toUpperCase();
-    return q
-      ? watches.filter((w) =>
-          [w.containerNumber, w.vesselName, w.carrierName, w.job?.jobNumber]
-            .filter(Boolean)
-            .some((s) => s!.toUpperCase().includes(q)),
-        )
-      : watches;
-  }, [watches, filter]);
+  const detail = useContainerWatchQuery(selected);
   const vesselIds = useMemo(
-    () => [...new Set(watches.flatMap((w) => (w.vessel ? [w.vessel.id] : [])))],
-    [watches],
+    () => (detail.data?.vessel ? [detail.data.vessel.id] : []),
+    [detail.data?.vessel],
   );
   const socketLive = useVesselLiveSocket(vesselIds);
 
-  const submit = () => {
-    if (check.state !== 'valid') return;
-    track.mutate(check.number, {
+  const search = (number: string) => {
+    track.mutate(number, {
       onSuccess: (d) => {
         setSelected(d.id);
-        setInput('');
+        setInput(d.containerNumber ?? number);
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', d.containerNumber ?? number);
+        window.history.replaceState(null, '', url);
       },
     });
   };
 
+  // A number passed from the home page: fill it in and search it straight away.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const n = initialNumber();
+    if (!n) return;
+    setInput(n);
+    if (checkContainer(n).state === 'valid') search(n);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const submit = () => {
+    if (check.state !== 'valid') return;
+    search(check.number);
+  };
+
   return (
     <div className="container-root flex flex-col gap-4 bg-[var(--background)] lg:h-[calc(100vh-120px)] lg:flex-row">
-      {/* Left: search, tracked containers and all the details. Right: the map. */}
+      {/* Left: search and the container's details. Right: the map. */}
       <div className="space-y-4 overflow-y-auto pr-1 lg:w-[420px] lg:shrink-0">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -147,22 +160,24 @@ export function ContainerTrackingView() {
               <T>{'Container Tracking'}</T>
             </h1>
             <p className="text-sm text-[var(--muted-foreground)]">
-              <T>{'Enter a container number to find its vessel and follow it live.'}</T>
+              <T>{'Enter a container number to see its vessel, route and timeline.'}</T>
             </p>
           </div>
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
-              socketLive
-                ? 'bg-[rgba(18,161,80,0.12)] text-[#12a150]'
-                : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
-            }`}
-          >
+          {selected ? (
             <span
-              className={`h-2 w-2 rounded-full ${socketLive ? 'bg-[#12a150]' : 'bg-[var(--muted-foreground)]'}`}
-              aria-hidden
-            />
-            {socketLive ? t('Live AIS connected') : t('Live AIS offline')}
-          </span>
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                socketLive
+                  ? 'bg-[rgba(18,161,80,0.12)] text-[#12a150]'
+                  : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${socketLive ? 'bg-[#12a150]' : 'bg-[var(--muted-foreground)]'}`}
+                aria-hidden
+              />
+              {socketLive ? t('Live AIS connected') : t('Live AIS offline')}
+            </span>
+          ) : null}
         </div>
 
         <form
@@ -206,7 +221,7 @@ export function ContainerTrackingView() {
               ) : (
                 <Search className="mr-1.5 h-4 w-4" aria-hidden />
               )}
-              {track.isPending ? t('Looking up...') : t('Track container')}
+              {track.isPending ? t('Looking up...') : t('Search')}
             </Button>
           </div>
           <p id="ct-number-hint" className="mt-1.5 min-h-4 text-xs" aria-live="polite">
@@ -235,71 +250,8 @@ export function ContainerTrackingView() {
           </p>
         </form>
 
-      <aside className={`${CARD} flex flex-col`}>
-        <div className="border-b border-[var(--border)] p-3">
-          <p className="mb-2 px-1 text-sm font-bold text-[var(--foreground)]">
-            {t('Tracked containers ({n})', { n: watches.length })}
-          </p>
-          {watches.length > 4 ? (
-            <input
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              placeholder={t('Filter by container, vessel, carrier...')}
-              aria-label={t('Filter tracked containers')}
-              className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
-            />
-          ) : null}
-        </div>
-        <ul className="max-h-[260px] divide-y divide-[var(--border)] overflow-y-auto">
-          {list.isLoading ? (
-            <li className="flex items-center justify-center gap-2 p-6 text-sm text-[var(--muted-foreground)]">
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />{' '}
-              <T>{'Loading...'}</T>
-            </li>
-          ) : shown.length === 0 ? (
-            <li className="p-6 text-center text-sm text-[var(--muted-foreground)]">
-              {watches.length ? (
-                <T>{'No container matches.'}</T>
-              ) : (
-                <T>{'No containers yet. Enter a number above to start.'}</T>
-              )}
-            </li>
-          ) : (
-            shown.map((w) => {
-              const on = w.id === selectedId;
-              return (
-                <li key={w.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(w.id)}
-                    aria-current={on}
-                    className={`w-full px-4 py-3 text-left transition-colors ${
-                      on
-                        ? 'bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]'
-                        : 'hover:bg-[var(--muted)]/40'
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-[var(--foreground)]">
-                        {w.containerNumber}
-                      </span>
-                      <StatusDot w={w} />
-                    </span>
-                    <span className="mt-0.5 block truncate text-xs text-[var(--muted-foreground)]">
-                      {[w.carrierName, w.vesselName ?? t('Vessel unknown')]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </span>
-                  </button>
-                </li>
-              );
-            })
-          )}
-        </ul>
-      </aside>
-
-        {selectedId ? (
-          <WatchDetail id={selectedId} onRemoved={() => setSelected(null)} />
+        {selected ? (
+          <WatchDetail id={selected} />
         ) : (
           <div
             className={`${CARD} flex flex-col items-center justify-center gap-3 p-6 text-center`}
@@ -308,7 +260,7 @@ export function ContainerTrackingView() {
             <p className="max-w-sm text-sm text-[var(--muted-foreground)]">
               <T>
                 {
-                  'Track a container to see the vessel carrying it, where it is now, and its shipment history.'
+                  'Search a container to see the vessel carrying it, where it is now, and its shipment timeline.'
                 }
               </T>
             </p>
@@ -319,19 +271,69 @@ export function ContainerTrackingView() {
       <div
         className={`${CARD} relative h-[420px] overflow-hidden lg:h-auto lg:min-w-0 lg:flex-1`}
       >
-        <WatchMap id={selectedId} />
+        <WatchMap id={selected} />
       </div>
     </div>
   );
 }
 
-function WatchDetail({ id, onRemoved }: { id: string; onRemoved: () => void }) {
+/** A titled panel, like the job tracking screen's. */
+function Panel({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  const id = `ct-${title.toLowerCase().replace(/\W+/g, '-')}`;
+  return (
+    <section aria-labelledby={id} className={`${CARD} p-4`}>
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h2 id={id} className="text-sm font-semibold text-[var(--foreground)]">
+          {title}
+        </h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Detail({
+  label,
+  value,
+  wide = false,
+}: {
+  label: string;
+  value?: React.ReactNode;
+  wide?: boolean;
+}) {
+  return (
+    <div className={`min-w-0 ${wide ? 'col-span-2' : ''}`}>
+      <dt className="text-[11px] font-medium text-[var(--muted-foreground)]">
+        {label}
+      </dt>
+      <dd className="truncate text-sm text-[var(--foreground)]">{value || '—'}</dd>
+    </div>
+  );
+}
+
+const shortDate = (iso?: string | null) =>
+  iso
+    ? new Date(iso).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      })
+    : '';
+
+function WatchDetail({ id }: { id: string }) {
   const { t } = useI18n();
   const q = useContainerWatchQuery(id);
   const refresh = useRefreshContainerMutation();
-  const remove = useRemoveContainerMutation();
   const [linking, setLinking] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(false);
   const w = q.data;
 
   if (q.isLoading || !w)
@@ -351,190 +353,201 @@ function WatchDetail({ id, onRemoved }: { id: string; onRemoved: () => void }) {
     );
 
   const issue =
-    w.liveIssue === 'no_vessel'
-      ? (w.lastError ?? t('The vessel is not known yet. Link it to track it live.'))
-      : w.liveIssue === 'no_mmsi'
+    w.liveIssue === 'no_mmsi'
+      ? t('{vessel} has no MMSI in Draygo, so its live AIS position is unavailable.', {
+          vessel: w.vesselName ?? '',
+        })
+      : w.liveIssue === 'no_signal'
         ? t(
-            '{vessel} has no MMSI in Draygo, so its live AIS position is unavailable. Add the MMSI under Vessels.',
-            {
-              vessel: w.vesselName ?? '',
-            },
+            'No AIS position received for {vessel} yet. It appears as soon as the vessel transmits.',
+            { vessel: w.vesselName ?? '' },
           )
-        : w.liveIssue === 'no_signal'
-          ? t(
-              'No AIS position received for {vessel} yet. It appears as soon as the vessel transmits.',
-              {
-                vessel: w.vesselName ?? '',
-              },
-            )
-          : null;
-
-  const stats: Array<{ icon: typeof Ship; label: string; value: string }> = [
-    { icon: Ship, label: t('Vessel'), value: w.vesselName ?? '—' },
-    { icon: Anchor, label: t('Voyage'), value: w.voyage ?? '—' },
-    {
-      icon: Gauge,
-      label: t('Speed'),
-      value: w.position?.speed != null ? `${w.position.speed.toFixed(1)} kn` : '—',
-    },
-    {
-      icon: Compass,
-      label: t('Course'),
-      value: w.position?.course != null ? `${Math.round(w.position.course)}°` : '—',
-    },
-    {
-      icon: Clock,
-      label: t('Last update'),
-      value: w.position?.at ? ago(w.position.at, t) : '—',
-    },
-    {
-      icon: MapPin,
-      label: t('ETA'),
-      value: w.eta
-        ? new Date(w.eta).toLocaleDateString(undefined, {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-          })
-        : '—',
-    },
-  ];
+        : null;
+  const state = liveState(w);
 
   return (
-    <div className="space-y-5">
-      <div className={`${CARD} p-4 sm:p-5`}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-mono text-xl font-bold text-[var(--foreground)]">
-                {w.containerNumber}
-              </h2>
-              <StatusDot w={w} />
-            </div>
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--muted-foreground)]">
-              <span>{w.carrierName ?? t('Carrier unknown')}</span>
-              <span aria-hidden>·</span>
-              <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-xs font-semibold text-[var(--foreground)]">
-                {t(SOURCE_LABEL[w.source])}
+    <div className="space-y-4">
+      {/* Header */}
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 font-mono text-2xl font-bold text-[var(--foreground)]">
+            <PackageSearch className="h-5 w-5 shrink-0" aria-hidden />{' '}
+            {w.containerNumber}
+          </h2>
+          <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-[var(--muted-foreground)]">
+            {w.shipmentStatus ? (
+              <span className="rounded-full bg-[var(--primary)] px-2 py-0.5 text-[11px] font-semibold text-white uppercase">
+                {w.shipmentStatus.replace(/_/g, ' ')}
               </span>
-              {w.job ? (
+            ) : null}
+            <StatusDot w={w} />
+            <span>{w.carrierName ?? w.ownerCode}</span>
+          </p>
+        </div>
+        <div className="flex shrink-0 gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={refresh.isPending}
+            onClick={() => refresh.mutate(w.id)}
+          >
+            <RefreshCw
+              className={`mr-1 h-4 w-4 ${refresh.isPending ? 'animate-spin' : ''}`}
+              aria-hidden
+            />
+            <T>{'Refresh'}</T>
+          </Button>
+        </div>
+      </div>
+
+      {/* Timeline: shipment milestones, vessel changes and transshipments */}
+      <History events={w.events} />
+
+      <Panel title={t('Container details')}>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+          <Detail label={t('Container #')} value={w.containerNumber} />
+          <Detail label={t('Shipping line')} value={w.carrierName ?? w.ownerCode} />
+          <Detail label={t('Origin')} value={w.origin} />
+          <Detail label={t('Destination')} value={w.destination} />
+          <Detail label={t('ETA')} value={shortDate(w.eta)} />
+          <Detail
+            label={t('Status')}
+            value={w.shipmentStatus ? w.shipmentStatus.replace(/_/g, ' ') : ''}
+          />
+          <Detail label={t('Found by')} value={t(SOURCE_LABEL[w.source])} />
+          <Detail
+            label={t('Draygo job')}
+            value={
+              w.job ? (
                 <Link
                   href={`${DASHBOARD_BASE_URL}/dashboard/container-jobs/${w.job.id}`}
                   className="font-semibold text-[var(--primary)] hover:underline"
                 >
                   {w.job.jobNumber}
                 </Link>
-              ) : null}
-              {w.shipmentStatus ? (
-                <span className="capitalize">
-                  · {w.shipmentStatus.replace(/_/g, ' ')}
-                </span>
-              ) : null}
-            </p>
-            {w.origin || w.destination ? (
-              <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)]">
-                {w.origin ?? '—'} <ArrowRight className="h-3.5 w-3.5" aria-hidden />{' '}
-                {w.destination ?? '—'}
-              </p>
-            ) : null}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={refresh.isPending}
-              onClick={() => refresh.mutate(w.id)}
-            >
-              <RefreshCw
-                className={`mr-1.5 h-4 w-4 ${refresh.isPending ? 'animate-spin' : ''}`}
-                aria-hidden
-              />
-              <T>{'Refresh'}</T>
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setConfirmRemove(true)}
-              aria-label={t('Stop tracking')}
-            >
-              <Trash2 className="h-4 w-4" aria-hidden />
-            </Button>
-          </div>
-        </div>
+              ) : (
+                ''
+              )
+            }
+          />
+          <Detail
+            wide
+            label={t('Last checked')}
+            value={w.lastCheckedAt ? ago(w.lastCheckedAt, t) : ''}
+          />
+        </dl>
+      </Panel>
 
-        <dl className="mt-4 grid grid-cols-2 gap-3">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-xl border border-[var(--border)] p-3">
-              <dt className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--muted-foreground)] uppercase">
-                <s.icon className="h-3.5 w-3.5" aria-hidden /> {s.label}
+      <Panel
+        title={t('Vessel details')}
+        action={
+          w.vessel ? (
+            <button
+              type="button"
+              onClick={() => setLinking(true)}
+              className="text-xs font-semibold text-[var(--primary)] hover:underline"
+            >
+              <T>{'Change vessel'}</T>
+            </button>
+          ) : null
+        }
+      >
+        {w.vessel ? (
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+            <Detail label={t('Vessel')} value={w.vesselName ?? w.vessel.name} />
+            <Detail label={t('Voyage')} value={w.voyage} />
+            <Detail label={t('MMSI')} value={w.vessel.mmsi} />
+            <Detail label={t('Navigation')} value={w.live?.navStatusLabel} />
+            <Detail
+              label={t('Speed')}
+              value={
+                w.position?.speed != null ? `${w.position.speed.toFixed(1)} kn` : ''
+              }
+            />
+            <Detail
+              label={t('Course')}
+              value={
+                w.position?.course != null ? `${Math.round(w.position.course)}°` : ''
+              }
+            />
+            <Detail label={t('AIS destination')} value={w.live?.destination} />
+            <Detail label={t('AIS ETA')} value={shortDate(w.live?.eta)} />
+            <Detail
+              wide
+              label={t('Last position')}
+              value={
+                w.position?.at
+                  ? `${w.position.latitude.toFixed(4)}, ${w.position.longitude.toFixed(4)} · ${ago(w.position.at, t)}`
+                  : ''
+              }
+            />
+          </dl>
+        ) : (
+          <p className="text-sm text-[var(--muted-foreground)]">
+            <T>{'The vessel carrying this container is not known yet.'}</T>
+          </p>
+        )}
+        {issue ? (
+          <p className="mt-3 flex items-start gap-2 rounded-lg bg-[rgba(217,138,0,0.1)] px-3 py-2 text-xs text-[#b26f00]">
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span>{issue}</span>
+          </p>
+        ) : null}
+      </Panel>
+
+      <Panel title={t('Live status')}>
+        <div className="flex items-start justify-between gap-2">
+          <p className="text-lg font-bold text-[var(--foreground)]">
+            {state === 'live'
+              ? t('At sea · live AIS')
+              : state === 'stale'
+                ? t('Last known position')
+                : w.vessel
+                  ? t('Waiting for the vessel’s AIS signal')
+                  : t('Not tracking (vessel unknown)')}
+          </p>
+          <StatusDot w={w} />
+        </div>
+        {w.origin || w.destination ? (
+          <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+            {w.origin ?? '—'} <ArrowRight className="h-3 w-3" aria-hidden />{' '}
+            {w.destination ?? '—'}
+          </p>
+        ) : null}
+        <dl className="mt-3 grid grid-cols-2 gap-2">
+          {[
+            {
+              icon: Gauge,
+              l: t('Speed'),
+              v: w.position?.speed != null ? `${w.position.speed.toFixed(1)} kn` : '—',
+            },
+            {
+              icon: Compass,
+              l: t('Course'),
+              v: w.position?.course != null ? `${Math.round(w.position.course)}°` : '—',
+            },
+            {
+              icon: Clock,
+              l: t('Last update'),
+              v: w.position?.at ? ago(w.position.at, t) : '—',
+            },
+            { icon: MapPin, l: t('ETA'), v: shortDate(w.eta) || '—' },
+          ].map((m) => (
+            <div key={m.l} className="rounded-lg bg-[var(--muted)]/50 px-3 py-2">
+              <dt className="flex items-center gap-1 text-[11px] font-medium text-[var(--muted-foreground)]">
+                <m.icon className="h-3 w-3" aria-hidden /> {m.l}
               </dt>
-              <dd
-                className="mt-1 truncate text-sm font-bold text-[var(--foreground)] tabular-nums"
-                title={s.value}
-              >
-                {s.value}
+              <dd className="text-sm font-semibold text-[var(--foreground)] tabular-nums">
+                {m.v}
               </dd>
             </div>
           ))}
         </dl>
-
-        {issue ? (
-          <p className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-[rgba(217,138,0,0.1)] px-3 py-2 text-sm text-[#b26f00]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span className="flex-1">{issue}</span>
-            {w.liveIssue === 'no_vessel' ? (
-              <Button
-                size="sm"
-                className={`shrink-0 ${PRIMARY}`}
-                onClick={() => setLinking(true)}
-              >
-                <Link2 className="mr-1.5 h-4 w-4" aria-hidden />
-                <T>{'Link vessel'}</T>
-              </Button>
-            ) : null}
-          </p>
-        ) : null}
-        <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-          {w.lastCheckedAt
-            ? t('Checked {ago}. Refreshes automatically.', {
-                ago: ago(w.lastCheckedAt, t),
-              })
-            : null}
-          {w.vessel ? (
-            <>
-              {' '}
-              <button
-                type="button"
-                onClick={() => setLinking(true)}
-                className="font-semibold text-[var(--primary)] hover:underline"
-              >
-                <T>{'Wrong vessel? Change it'}</T>
-              </button>
-            </>
-          ) : null}
-        </p>
-      </div>
-
-      <History events={w.events} />
+      </Panel>
 
       {linking ? (
         <LinkVesselDialog watch={w} onClose={() => setLinking(false)} />
       ) : null}
-      <ConfirmationDialog
-        open={confirmRemove}
-        variant="danger"
-        title={t('Stop tracking')}
-        description={t('Stop tracking {container}? Its history is removed too.', {
-          container: w.containerNumber,
-        })}
-        confirmText={t('Stop tracking')}
-        cancelText={t('Keep it')}
-        onCancel={() => setConfirmRemove(false)}
-        onConfirm={() => {
-          setConfirmRemove(false);
-          remove.mutate(w.id, { onSuccess: onRemoved });
-        }}
-      />
     </div>
   );
 }
@@ -607,7 +620,7 @@ function History({ events }: { events: ContainerWatchDetail['events'] }) {
   return (
     <div className={`${CARD} flex max-h-[360px] flex-col`}>
       <p className="border-b border-[var(--border)] px-4 py-3 text-sm font-bold text-[var(--foreground)]">
-        <T>{'Tracking history'}</T>
+        <T>{'Timeline'}</T>
       </p>
       {events.length === 0 ? (
         <p className="p-6 text-center text-sm text-[var(--muted-foreground)]">

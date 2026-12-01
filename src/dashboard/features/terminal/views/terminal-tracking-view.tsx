@@ -174,6 +174,8 @@ function toYardTruck(tr: LiveTruck, t: (s: string) => string): YardTruck {
  */
 export function TerminalTrackingView({ terminalId }: { terminalId: string }) {
   const { t } = useI18n();
+  // Left-column element the demo yard puts its panels into (stats, truck timeline, tables).
+  const [sidePanel, setSidePanel] = useState<HTMLDivElement | null>(null);
   const query = useTerminalQuery(terminalId);
   const liveQuery = useTerminalLiveQuery(terminalId);
   const live = liveQuery.data;
@@ -326,15 +328,17 @@ export function TerminalTrackingView({ terminalId }: { terminalId: string }) {
       <div className="flex flex-col gap-3">
         {/* Details and live numbers, in the left column. */}
         {YARD_DEMO_MODE ? (
-          showDetails ? (
-            <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
+            {showDetails ? (
               <TerminalDetailsPanel
                 live={live}
                 terminalId={terminalId}
                 onClose={() => setShowDetails(false)}
               />
-            </div>
-          ) : null
+            ) : null}
+            {/* The yard's stats, truck visit timeline and tables (moved here from the map). */}
+            <div ref={setSidePanel} className="apm-yard apm-yard-side" />
+          </div>
         ) : (
           <div className="flex flex-col gap-3">
             <LiveKpis live={live} />
@@ -388,7 +392,11 @@ export function TerminalTrackingView({ terminalId }: { terminalId: string }) {
           className="relative h-[60vh] min-h-[420px] overflow-hidden rounded-xl border border-[var(--border)] bg-[#0b1118] lg:h-auto lg:min-w-0 lg:flex-1"
         >
           {YARD_DEMO_MODE ? (
-            <ApmYard />
+            sidePanel ? (
+              <ApmYard panelRoot={sidePanel} />
+            ) : (
+              loading()
+            )
           ) : terminal ? (
             yard ? (
               <ApmYard

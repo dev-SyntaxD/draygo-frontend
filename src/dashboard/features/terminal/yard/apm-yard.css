@@ -1237,3 +1237,165 @@
     bottom: auto;
   }
 }
+
+/* Website: the scene's panels in the page's left column (ApmYard `panelRoot`), not over the map. */
+.apm-yard.apm-yard-side {
+  position: static;
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--tx);
+  font-size: 12px;
+}
+.apm-yard.apm-yard-side #badge {
+  position: static;
+  align-self: flex-start;
+  white-space: normal;
+}
+.apm-yard.apm-yard-side #kpis {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.apm-yard.apm-yard-side .kpi {
+  min-width: 0;
+  padding: 10px 12px;
+}
+.apm-yard.apm-yard-side #tracker {
+  position: static;
+  width: auto;
+  padding: 14px 16px;
+}
+.apm-yard.apm-yard-side #tablep {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  height: 300px;
+}
+.apm-yard.apm-yard-side #tablep:before {
+  display: none;
+}
+/* Truck visit steps as a vertical timeline (like container tracking). */
+.apm-yard.apm-yard-side .steps {
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 2px;
+}
+.apm-yard.apm-yard-side .steps:before {
+  left: 11px;
+  right: auto;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  height: auto;
+}
+.apm-yard.apm-yard-side .steps .ln {
+  display: none;
+}
+.apm-yard.apm-yard-side .st {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+.apm-yard.apm-yard-side .st i {
+  margin: 0;
+}
+.apm-yard.apm-yard-side .st small {
+  color: var(--mut);
+  font-weight: 500;
+  font-size: 11px;
+}
+.apm-yard.apm-yard-side .st.cur {
+  color: var(--acc);
+}
+.apm-yard.apm-yard-side .st:not(.done):not(.cur) {
+  color: var(--mut);
+}
+/* The phone layout slides these over the map; beside the map they stay in the page flow. */
+.apm-yard.apm-yard-side #tablep,
+.apm-yard.apm-yard-side #badge {
+  transform: none;
+  border-radius: 14px;
+}
+.apm-yard.apm-yard-side #tracker {
+  display: block;
+}
+.apm-yard.apm-yard-side .kpi .d {
+  display: block;
+}
+/* Website: the view controls (Top / 3D / Gate / Quay / Low / zoom) on the map's left edge, above
+   the Satellite toggle. */
+.apm-yard:not(.apm-yard-side) #views {
+  left: 10px;
+  right: auto;
+  top: 10px;
+  bottom: auto;
+}
+/* Website: truck visit timeline in the job / container tracking colours: green = done (dot and the
+   line to the next step), orange = current, grey = pending; times in small monospace. */
+.apm-yard.apm-yard-side .steps:before {
+  display: none;
+}
+.apm-yard.apm-yard-side .st {
+  position: relative;
+}
+.apm-yard.apm-yard-side .st:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 20px;
+  bottom: -14px;
+  width: 2px;
+  background: #2d3748;
+}
+.apm-yard.apm-yard-side .st.done:not(:last-child):after {
+  background: #22c55e;
+}
+.apm-yard.apm-yard-side .st i {
+  border-color: #2d3748;
+  background: #1a202c;
+}
+.apm-yard.apm-yard-side .st.done i {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+.apm-yard.apm-yard-side .st.cur i {
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+}
+.apm-yard.apm-yard-side .st.cur i:before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #f97316;
+  animation: apm-side-pulse 1.4s ease-in-out infinite;
+}
+@keyframes apm-side-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.apm-yard.apm-yard-side .st.done {
+  color: #f1f5f9;
+}
+.apm-yard.apm-yard-side .st.cur {
+  color: #f97316;
+}
+.apm-yard.apm-yard-side .st:not(.done):not(.cur) {
+  color: #94a3b8;
+}
+.apm-yard.apm-yard-side .st small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}

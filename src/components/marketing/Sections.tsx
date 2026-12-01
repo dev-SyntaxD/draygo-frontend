@@ -67,7 +67,7 @@ type BtnProps = { href: string; children: React.ReactNode; color?: string; varia
 
 export function Btn({ href, children, color = "#fc0b05", variant = "solid", size = "md", className = "" }: BtnProps) {
   const pad = size === "lg" ? "px-7 py-4 text-[15.5px]" : "px-5 py-3 text-[14px]";
-  const base = `inline-flex items-center justify-center gap-2 rounded-lg font-bold transition whitespace-nowrap ${pad} ${className}`;
+  const base = `inline-flex items-center justify-center gap-2 rounded-md font-bold transition whitespace-nowrap ${pad} ${className}`;
   const cls =
     variant === "solid" ? `${base} hover:brightness-110` :
     variant === "ghost" ? `${base} border border-white/25 bg-white/[0.05] hover:bg-white/[0.12] text-white` :

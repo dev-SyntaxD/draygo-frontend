@@ -27,7 +27,7 @@ export default function FaqPage() {
           <p className="mt-5 text-[17px] text-white/65">Pricing, quotes, tracking, verification and accounts, answered for every role.</p>
           <nav className="mt-8 flex flex-wrap justify-center gap-2" aria-label="FAQ sections">
             {GROUPS.map((g) => (
-              <a key={g.id} href={`#${g.id}`} className="rounded-full px-4 py-1.5 text-[13px] font-semibold bg-white/[0.06] hover:bg-white/[0.12] transition">{g.title}</a>
+              <a key={g.id} href={`#${g.id}`} className="rounded-md px-4 py-1.5 text-[13px] font-semibold bg-white/[0.06] hover:bg-white/[0.12] transition">{g.title}</a>
             ))}
           </nav>
         </div>

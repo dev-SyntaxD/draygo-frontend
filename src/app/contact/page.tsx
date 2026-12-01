@@ -317,7 +317,7 @@ export default function ContactPage() {
                     </div>
 
                     <button type="submit" disabled={status === "sending"}
-                      className="on-color w-full rounded-xl py-3.5 text-[15px] font-bold text-white flex items-center justify-center gap-2.5 transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
+                      className="on-color w-full rounded-md py-3.5 text-[15px] font-bold text-white flex items-center justify-center gap-2.5 transition-all hover:opacity-90 active:scale-[0.99] disabled:opacity-60"
                       style={{ background: "linear-gradient(135deg,#fc0b05 0%,#c20a04 100%)", boxShadow: "0 6px 24px rgba(252,11,5,0.32)" }}>
                       {status === "sending" ? (
                         <>

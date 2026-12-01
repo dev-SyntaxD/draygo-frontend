@@ -99,7 +99,7 @@ export default function Footer() {
                         </p>
                         <a
                             href={getRegisterUrl(currentRole)}
-                            className="inline-flex items-center gap-2 mt-5 rounded-lg px-5 py-2.5 text-[13px] font-semibold transition hover:opacity-90"
+                            className="inline-flex items-center gap-2 mt-5 rounded-md px-5 py-2.5 text-[13px] font-semibold transition hover:opacity-90"
                             style={{ background: borderColor, color: isDispatch ? "#08192b" : "#fff" }}
                         >
                             Get Started Free →

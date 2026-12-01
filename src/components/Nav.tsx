@@ -227,7 +227,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
 
         {/* Right actions — right col (pinned, since the centered nav is hidden on mobile) */}
         <div className="ml-auto xl:ml-0 shrink-0 flex items-center gap-2 justify-end">
-          <Link href="/demo" className={`hidden xl:inline-flex text-[13px] font-semibold rounded-lg border whitespace-nowrap transition hover:bg-white/10 ${isActive("/demo") ? "border-white text-white" : "border-white/25 text-white/90"}`} style={{ padding: "7px 14px" }}>
+          <Link href="/demo" className={`hidden xl:inline-flex text-[13px] font-semibold rounded-md border whitespace-nowrap transition hover:bg-white/10 ${isActive("/demo") ? "border-white text-white" : "border-white/25 text-white/90"}`} style={{ padding: "7px 14px" }}>
             Book a demo
           </Link>
           {auth.ready && auth.signedIn ? (
@@ -243,7 +243,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
           )}
           <a
             href={getRegisterUrl(currentRole)}
-            className="hidden sm:inline-flex text-[13px] font-semibold rounded-lg items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
+            className="hidden sm:inline-flex text-[13px] font-semibold rounded-md items-center gap-[6px] transition hover:opacity-90 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none"
             style={{ background: accentColor, color: accentInk, padding: "8px 16px", transition: "background 0.22s ease" }}
           >
             Get Started Free
@@ -298,7 +298,7 @@ export default function Nav({ logoSrc }: { logoSrc?: string } = {}) {
           </Link>
           <div className="pt-2 grid grid-cols-2 gap-2">
             {auth.ready && auth.signedIn ? (
-              <button type="button" className="block text-center py-3 rounded-lg text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => { void auth.signOut(); setMobileOpen(false); }}>
+              <button type="button" className="block text-center py-3 rounded-md text-[14px] font-semibold text-[#0b1220] border border-[#0b1220]/20" onClick={() => { void auth.signOut(); setMobileOpen(false); }}>
                 Sign out ({displayName(auth.user)})
               </button>
             ) : (

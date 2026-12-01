@@ -154,7 +154,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
                 <h2 className="text-white text-[20px] font-bold leading-tight">{originLabel(load)}</h2>
                 <div className="text-white/45 text-[13px] mt-0.5">→ {load.dest}</div>
               </div>
-              <button onClick={onClose} className="w-9 h-9 rounded-xl flex items-center justify-center transition hover:bg-white/10 shrink-0 mt-1" style={{ border: "1px solid rgba(255,255,255,0.18)" }}>
+              <button onClick={onClose} className="w-9 h-9 rounded-md flex items-center justify-center transition hover:bg-white/10 shrink-0 mt-1" style={{ border: "1px solid rgba(255,255,255,0.18)" }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -210,7 +210,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
 
             <div style={{ height: 1, background: "rgba(255,255,255,0.07)" }} />
             <div className="px-6 py-5 flex gap-3">
-              <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-xl text-[14px] font-semibold text-white transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>
+              <a href={getLoginUrl()} className="flex-1 flex items-center justify-center py-3 rounded-md text-[14px] font-semibold text-white transition hover:bg-white/10" style={{ border: "1px solid rgba(255,255,255,0.22)" }}>
                 Sign In
               </a>
               <button
@@ -236,7 +236,7 @@ function BookingDialog({ load, onClose }: { load: LoadItem | null; onClose: () =
                 Back
               </button>
               <div className="text-white/40 text-[11px] font-mono">{load.ref}</div>
-              <button onClick={onClose} className="w-8 h-8 rounded-xl flex items-center justify-center hover:bg-white/10 transition" style={{ border: "1px solid rgba(255,255,255,0.14)" }}>
+              <button onClick={onClose} className="w-8 h-8 rounded-md flex items-center justify-center hover:bg-white/10 transition" style={{ border: "1px solid rgba(255,255,255,0.14)" }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
