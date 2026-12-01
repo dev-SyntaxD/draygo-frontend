@@ -69,6 +69,17 @@ export default function ApmYard({
       panelRoot,
     });
     handleRef.current = handle;
+    // Google Maps–style zoom (bottom-right): clicks the scene's own zoom buttons, which the CSS hides.
+    const zoom = document.createElement('div');
+    zoom.className = 'gzoom';
+    zoom.innerHTML =
+      '<button type="button" data-z="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>' +
+      '<button type="button" data-z="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"/></svg></button>';
+    zoom.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-z]');
+      if (b) root.querySelector<HTMLElement>(`#views [data-v="${b.dataset.z}"]`)?.click();
+    });
+    root.appendChild(zoom);
     return () => {
       handle.destroy();
       handleRef.current = null;

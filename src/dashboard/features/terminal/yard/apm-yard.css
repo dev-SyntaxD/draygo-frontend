@@ -7,7 +7,7 @@
   isolation: isolate;
 }
 .apm-yard {
-  --acc: #ff6a1a;
+  --acc: #fc0b05;
   --bg: rgba(14, 18, 24, 0.68);
   --bd: rgba(255, 255, 255, 0.1);
   --tx: #eef2f6;
@@ -409,7 +409,7 @@
   color: var(--bad);
 }
 .apm-yard .pill.a {
-  background: rgba(255, 106, 26, 0.18);
+  background: rgba(252, 11, 5, 0.18);
   color: var(--acc);
 }
 .apm-yard .kv {
@@ -430,8 +430,8 @@
   margin-top: 10px;
   padding: 8px 10px;
   border-radius: 9px;
-  background: rgba(255, 106, 26, 0.1);
-  border: 1px solid rgba(255, 106, 26, 0.25);
+  background: rgba(252, 11, 5, 0.1);
+  border: 1px solid rgba(252, 11, 5, 0.25);
   font-size: 12px;
 }
 .apm-yard .pbar {
@@ -520,7 +520,7 @@
 }
 .apm-yard .st.cur i {
   border-color: var(--acc);
-  box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.25);
+  box-shadow: 0 0 0 4px rgba(252, 11, 5, 0.25);
 }
 .apm-yard .st small {
   display: block;
@@ -588,7 +588,7 @@
   background: rgba(255, 255, 255, 0.06);
 }
 .apm-yard tbody tr.sel {
-  background: rgba(255, 106, 26, 0.16);
+  background: rgba(252, 11, 5, 0.16);
 }
 .apm-yard .mb {
   display: inline-block;
@@ -1368,15 +1368,15 @@
   border-color: #22c55e;
 }
 .apm-yard.apm-yard-side .st.cur i {
-  border-color: #f97316;
-  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+  border-color: #fc0b05;
+  box-shadow: 0 0 0 4px rgba(252, 11, 5, 0.2);
 }
 .apm-yard.apm-yard-side .st.cur i:before {
   content: '';
   position: absolute;
   inset: 4px;
   border-radius: 50%;
-  background: #f97316;
+  background: #fc0b05;
   animation: apm-side-pulse 1.4s ease-in-out infinite;
 }
 @keyframes apm-side-pulse {
@@ -1388,7 +1388,7 @@
   color: #f1f5f9;
 }
 .apm-yard.apm-yard-side .st.cur {
-  color: #f97316;
+  color: #fc0b05;
 }
 .apm-yard.apm-yard-side .st:not(.done):not(.cur) {
   color: #94a3b8;
@@ -1398,4 +1398,45 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #94a3b8;
+}
+
+/* Website: zoom as a separate Google Maps–style control (bottom-right); the + / − inside the
+   views panel are hidden and clicked through by this control (ApmYard). */
+.apm-yard #views hr,
+.apm-yard #views .z {
+  display: none;
+}
+.apm-yard .gzoom {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  width: 40px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.apm-yard .gzoom button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #666;
+  border: 0;
+  cursor: pointer;
+}
+.apm-yard .gzoom button:hover {
+  color: #111;
+  background: #f5f5f5;
+}
+.apm-yard .gzoom button + button {
+  border-top: 1px solid #e6e6e6;
+}
+.apm-yard .gzoom svg {
+  width: 18px;
+  height: 18px;
 }

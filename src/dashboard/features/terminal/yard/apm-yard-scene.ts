@@ -4198,7 +4198,7 @@ export function mountApmYard(
       ring = new T.Mesh(
         new T.RingGeometry(0.86, 1, 56),
         new T.MeshBasicMaterial({
-          color: lin(0xff6a1a),
+          color: lin(0xfc0b05),
           transparent: true,
           opacity: 0.9,
           side: T.DoubleSide,
@@ -5462,7 +5462,7 @@ export function mountApmYard(
           t.sub = r.job + (r.container ? ' · ' + r.container : '');
           t.cnum = r.container || '—';
           t.carrier = r.driver || '—';
-          t.ccol = r.stage === 'in_terminal' ? 0x22c55e : 0xf97316;
+          t.ccol = r.stage === 'in_terminal' ? 0x22c55e : 0xfc0b05;
           t.setLoad(!!r.loaded);
           t.realData = r;
           t.rows = () => r.rows;
