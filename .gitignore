@@ -55,3 +55,6 @@ lerna-debug.log*
 Thumbs.db
 .DS_Store
 *.bak
+
+# site API secrets (server/site-api.mjs)
+server/.env

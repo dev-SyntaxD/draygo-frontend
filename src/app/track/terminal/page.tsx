@@ -1,13 +1,12 @@
 "use client";
 // Terminal tracking: the terminals from the Draygo API (list on the left, map on the right) and,
 // for one terminal, the dashboard's tracking screen with the yard (copied under src/dashboard).
-// Real data only. A Draygo login is required; signed-out visitors get the sign-in popup and
-// nothing else.
+// Real data only. No login needed: signed-out visitors go through the site API (server/site-api.mjs,
+// a Draygo service account like DrayageRate's); signed-in users use their own access.
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { PageShell } from "@/components/marketing/Sections";
 import { D, DashFrame, readQuery, setQuery } from "@/components/tracking/dash";
-import { RequireAuth } from "@/components/auth";
 import { fetchTerminals, type PublicTerminal } from "@/lib/terminals-api";
 
 const TerminalListApp = dynamic(() => import("@/dashboard/terminal-list-app"), {
@@ -76,9 +75,7 @@ function TerminalPage() {
 export default function TrackTerminalPage() {
   return (
     <PageShell>
-      <RequireAuth reason="Sign in with your Draygo account to track terminals live: the 3D yard, your containers and the vessels at berth.">
-        <TerminalPage />
-      </RequireAuth>
+      <TerminalPage />
     </PageShell>
   );
 }

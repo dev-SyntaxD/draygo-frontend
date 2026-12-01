@@ -1,10 +1,9 @@
 "use client";
 // Vessel tracking: the Draygo dashboard's vessel tracking screen (copied under src/dashboard),
-// real data only. A Draygo login is required; signed-out visitors get the sign-in popup and
-// nothing else.
+// real data only. No login needed: signed-out visitors go through the site API (server/site-api.mjs,
+// a Draygo service account like DrayageRate's); signed-in users use their own access.
 import dynamic from "next/dynamic";
 import { PageShell } from "@/components/marketing/Sections";
-import { RequireAuth } from "@/components/auth";
 
 const VesselTrackingApp = dynamic(() => import("@/dashboard/vessel-tracking-app"), {
   ssr: false,
@@ -14,9 +13,7 @@ const VesselTrackingApp = dynamic(() => import("@/dashboard/vessel-tracking-app"
 export default function TrackVesselPage() {
   return (
     <PageShell>
-      <RequireAuth reason="Sign in with your Draygo account to see live AIS positions, tracks and the containers on board your vessels.">
-        <VesselTrackingApp />
-      </RequireAuth>
+      <VesselTrackingApp />
     </PageShell>
   );
 }

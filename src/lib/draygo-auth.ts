@@ -3,6 +3,18 @@
 // POST /auth/refresh, POST /auth/logout. The session lives in this browser only.
 "use client";
 import { DRAYGO_API_URL } from "@/lib/load-board-api";
+import { SITE_API_URL, isGuestPath } from "@/lib/site-api-url";
+import { phoneToken } from "@/lib/phone-verification";
+
+/**
+ * Where a call goes: with a session, the Draygo API as the user; without one, the site API
+ * (server/site-api.mjs, a service account like DrayageRate's) for the paths it serves.
+ */
+function target(path: string, token: string | undefined): { url: string; guestHeaders: Record<string, string> } {
+  if (token || !isGuestPath(path)) return { url: `${DRAYGO_API_URL}${path}`, guestHeaders: {} };
+  const pt = phoneToken();
+  return { url: `${SITE_API_URL}${path}`, guestHeaders: pt ? { "x-verification-token": pt } : {} };
+}
 
 export interface DraygoUser {
   id: string;
@@ -145,12 +157,13 @@ export async function api<T>(path: string, init: RequestInit = {}, retry = true)
   const s = read();
   if (s && s.expiresAt - Date.now() < 30_000) await refresh();
   const token = read()?.accessToken;
-  const res = await fetch(`${DRAYGO_API_URL}${path}`, {
+  const { url, guestHeaders } = target(path, token);
+  const res = await fetch(url, {
     ...init,
     headers: {
       Accept: "application/json",
       ...(init.body ? { "Content-Type": "application/json" } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : guestHeaders),
       ...(init.headers ?? {}),
     },
   });
@@ -172,11 +185,12 @@ export async function apiRaw(path: string, init: RequestInit = {}, retry = true)
   const s = read();
   if (s && s.expiresAt - Date.now() < 30_000) await refresh();
   const token = read()?.accessToken;
-  const res = await fetch(`${DRAYGO_API_URL}${path}`, {
+  const { url, guestHeaders } = target(path, token);
+  const res = await fetch(url, {
     ...init,
     headers: {
       Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : guestHeaders),
       ...(init.headers ?? {}),
     },
   });

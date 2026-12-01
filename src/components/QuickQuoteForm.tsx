@@ -7,7 +7,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import TerminalPicker from "@/components/TerminalPicker";
-import { useAuth } from "@/components/auth";
 import { apiRaw } from "@/lib/draygo-auth";
 import { addressSuggestions, type AddressSuggestion } from "@/lib/draygo-api";
 import { terminalCoords, type PublicTerminal } from "@/lib/terminals-api";
@@ -188,7 +187,6 @@ function AddressInput({ value, onType, onPick, invalid, live }: {
 
 export default function QuickQuoteForm() {
   const router = useRouter();
-  const { signedIn } = useAuth();
   const [shipmentType, setShipmentType] = useState<DraftShipmentType>("import");
   const [terminalType, setTerminalType] = useState("Drayage");
   const [tripType, setTripType] = useState<"one" | "round">("round");
@@ -279,7 +277,7 @@ export default function QuickQuoteForm() {
         </div>
         <div>
           <label htmlFor="qq-address" className={labelCls}>Delivery / pickup address</label>
-          <AddressInput value={addressText} live={signedIn} invalid={!!errors.address}
+          <AddressInput value={addressText} live invalid={!!errors.address}
             onType={(v) => { setAddressText(v); setAddress(null); }}
             onPick={(s) => { setAddressText(s.label); setAddress(s); setErrors((e) => ({ ...e, address: undefined })); }} />
           {errors.address && <p className="mt-1 text-[12px] text-[#ff6b66]">{errors.address}</p>}

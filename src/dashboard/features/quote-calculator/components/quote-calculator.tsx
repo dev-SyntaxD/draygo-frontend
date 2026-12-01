@@ -35,6 +35,9 @@ import { useQueryClient } from '@tanstack/react-query';
 import { takeQuoteDraft, type QuoteDraft } from '@/lib/quote-draft';
 import { fetchTerminals, terminalCoords } from '@/lib/terminals-api';
 import { addressSuggestions } from '@/lib/draygo-api';
+import { isSignedIn } from '@/lib/draygo-auth';
+import { clearPhoneToken, phoneToken } from '@/lib/phone-verification';
+import PhoneVerifyModal from '@/components/PhoneVerifyModal';
 
 export function QuoteCalculator() {
   const [shipmentType, setShipmentType] = useState<ShipmentType>('import');
@@ -301,6 +304,14 @@ export function QuoteCalculator() {
     }
   }, [quoteSucceeded, calculateTrigger, queryClient]);
 
+  // The site API refuses a quote without a valid phone token (e.g. expired): verify again.
+  useEffect(() => {
+    if (quoteError instanceof ApiError && quoteError.statusCode === 401 && !isSignedIn()) {
+      clearPhoneToken();
+      setVerifyOpen(true);
+    }
+  }, [quoteError]);
+
   const handleGetQuoteClick = useCallback(() => {
     setQuoteNumber(
       `DRG-2026-${Math.floor(Math.random() * 10000)
@@ -309,6 +320,17 @@ export function QuoteCalculator() {
     );
     setCalculateTrigger((prev) => prev + 1);
   }, []);
+
+  // Visitors who are not signed in verify a phone first (as on DrayageRate); the quote then runs
+  // through the site API with the phone token. Signed-in users quote straight away.
+  const [verifyOpen, setVerifyOpen] = useState(false);
+  const requestQuote = useCallback(() => {
+    if (!isSignedIn() && !phoneToken()) {
+      setVerifyOpen(true);
+      return;
+    }
+    handleGetQuoteClick();
+  }, [handleGetQuoteClick]);
 
   // Fill the form from the home page draft, then run the quote. Names (typed by a signed-out
   // visitor) are matched to the real terminal type, container type, terminal and address here.
@@ -426,7 +448,7 @@ export function QuoteCalculator() {
           : null,
       );
       setPrefill('done');
-      if (term && addr) handleGetQuoteClick();
+      if (term && addr) requestQuote();
     })();
   }, [
     prefill,
@@ -435,7 +457,7 @@ export function QuoteCalculator() {
     chargesFetched,
     accessorialCharges,
     handleAddressLocationSelect,
-    handleGetQuoteClick,
+    requestQuote,
   ]);
 
   const defaultCharges = useMemo(() => {
@@ -628,6 +650,15 @@ export function QuoteCalculator() {
       className="quote-calc-root relative"
       style={{ overflow: 'hidden', height: 'calc(100vh - 120px)' }}
     >
+      {verifyOpen ? (
+        <PhoneVerifyModal
+          onVerified={() => {
+            setVerifyOpen(false);
+            handleGetQuoteClick();
+          }}
+          onClose={() => setVerifyOpen(false)}
+        />
+      ) : null}
       {/* Loading Overlay */}
       {isCalculating && (
         <div
@@ -715,7 +746,7 @@ export function QuoteCalculator() {
               onTripTypeChange={setTripType}
               onFuelSurchargeChange={setFuelSurchargeMode}
               onAccessorialToggle={toggleAccessorial}
-              onGetQuote={handleGetQuoteClick}
+              onGetQuote={requestQuote}
             />
           </div>
 

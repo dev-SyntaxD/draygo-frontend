@@ -1,9 +1,9 @@
 "use client";
 // Instant quote: the Draygo dashboard's quote calculator (copied under src/dashboard), real data
-// only. A Draygo login is required; signed-out visitors get the sign-in popup and nothing else.
+// only. No login needed: signed-out visitors go through the site API (server/site-api.mjs, a
+// Draygo service account like DrayageRate's) and verify a phone before quoting.
 import dynamic from "next/dynamic";
 import { PageShell } from "@/components/marketing/Sections";
-import { RequireAuth } from "@/components/auth";
 
 const QuoteCalculatorApp = dynamic(() => import("@/dashboard/quote-calculator-app"), {
   ssr: false,
@@ -13,9 +13,7 @@ const QuoteCalculatorApp = dynamic(() => import("@/dashboard/quote-calculator-ap
 export default function InstantQuotePage() {
   return (
     <PageShell>
-      <RequireAuth reason="Sign in with your Draygo account to get a live quote with real terminals, routed miles, tolls and your rates.">
-        <QuoteCalculatorApp />
-      </RequireAuth>
+      <QuoteCalculatorApp />
     </PageShell>
   );
 }

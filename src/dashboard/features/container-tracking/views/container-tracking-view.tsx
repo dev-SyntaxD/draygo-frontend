@@ -34,6 +34,7 @@ import {
   type ContainerWatchEvent,
 } from '../api/container-tracking.api';
 import { checkContainer } from '../container-number';
+import { isSignedIn } from '@/lib/draygo-auth';
 import { LinkVesselDialog } from '../components/link-vessel-dialog';
 
 const VesselMap = dynamic(
@@ -441,7 +442,8 @@ function WatchDetail({ id }: { id: string }) {
       <Panel
         title={t('Vessel details')}
         action={
-          w.vessel ? (
+          // Linking a vessel by hand needs a Draygo login (not offered by the site API).
+          w.vessel && isSignedIn() ? (
             <button
               type="button"
               onClick={() => setLinking(true)}

@@ -42,6 +42,19 @@ CSS="$(grep -oE '/_next/static/css/[^"]+\.css' out/index.html | head -1)"
 echo "==> sync out/ to $HOST:$REMOTE_DIR/out"
 rsync -az --delete --human-readable "$ROOT/out/" "$HOST:$REMOTE_DIR/out/"
 
+echo "==> site API (server/site-api.mjs, pm2 draygo-site-api; server/.env stays on the server)"
+ssh "$HOST" "mkdir -p '$REMOTE_DIR/server'"
+rsync -az "$ROOT/server/site-api.mjs" "$ROOT/server/.env.example" "$HOST:$REMOTE_DIR/server/"
+ssh "$HOST" bash -s -- "$REMOTE_DIR" <<'REMOTE'
+set -euo pipefail
+cd "$1"
+if [ ! -f server/.env ]; then echo "server/.env missing on the server: site API not (re)started"; exit 0; fi
+if pm2 describe draygo-site-api >/dev/null 2>&1; then pm2 restart draygo-site-api --update-env >/dev/null
+else pm2 start server/site-api.mjs --name draygo-site-api --cwd "$1" >/dev/null; pm2 save >/dev/null; fi
+sleep 2
+curl -sf http://127.0.0.1:3022/svc/health >/dev/null && echo "site API healthy" || { echo "site API health check failed"; exit 1; }
+REMOTE
+
 echo "==> check"
 ssh "$HOST" bash -s -- "$CSS" <<'REMOTE'
 set -euo pipefail
